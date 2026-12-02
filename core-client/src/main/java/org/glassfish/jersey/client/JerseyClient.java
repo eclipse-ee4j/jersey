@@ -1,4 +1,5 @@
 /*
+ * Copyright (c) 2026 Contributors to the Eclipse Foundation
  * Copyright (c) 2011, 2023 Oracle and/or its affiliates. All rights reserved.
  *
  * This program and the accompanying materials are made available under the
@@ -30,6 +31,7 @@ import java.util.function.Supplier;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
+import jakarta.ws.rs.client.ClientListener;
 import jakarta.ws.rs.core.Configuration;
 import jakarta.ws.rs.core.Link;
 import jakarta.ws.rs.core.UriBuilder;
@@ -191,6 +193,14 @@ public class JerseyClient implements jakarta.ws.rs.client.Client, Initializable<
                 } catch (Throwable t) {
                     LOG.log(Level.WARNING, LocalizationMessages.ERROR_SHUTDOWNHOOK_CLOSE(listenerRef.getClass().getName()), t);
                 }
+            }
+        }
+        final ClientListener listener = config.getListener();
+        if (listener != null) {
+            try {
+                listener.closed(this);
+            } catch (Throwable t) {
+                LOG.log(Level.WARNING, LocalizationMessages.ERROR_CLIENTLISTENER_CLOSE(listener.getClass().getName()), t);
             }
         }
     }
@@ -380,6 +390,18 @@ public class JerseyClient implements jakarta.ws.rs.client.Client, Initializable<
 
     public ScheduledExecutorService getScheduledExecutorService() {
         return config.getScheduledExecutorService();
+    }
+
+    /**
+     * Get the registered client listener.
+     * <p>
+     * May return {@code null} if no client listener has been set.
+     *
+     * @return client listener instance or {@code null} if not set.
+     * @since 5.0
+     */
+    public ClientListener getListener() {
+        return config.getListener();
     }
 
     @Override
