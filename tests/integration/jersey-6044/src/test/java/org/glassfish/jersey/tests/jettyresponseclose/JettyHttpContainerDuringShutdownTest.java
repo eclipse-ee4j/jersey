@@ -35,8 +35,8 @@ import java.util.concurrent.TimeoutException;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.stream.Collectors;
 
-import org.eclipse.jetty.ee10.servlet.ServletContextHandler;
-import org.eclipse.jetty.ee10.servlet.ServletHolder;
+import org.eclipse.jetty.ee11.servlet.ServletContextHandler;
+import org.eclipse.jetty.ee11.servlet.ServletHolder;
 import org.eclipse.jetty.server.HttpConfiguration;
 import org.eclipse.jetty.server.HttpConnectionFactory;
 import org.eclipse.jetty.server.Server;
@@ -130,7 +130,7 @@ public class JettyHttpContainerDuringShutdownTest {
             }
             // invoke them fast as possible.
             List<Future<Response>> waitingResponses = invokers.stream().map(AsyncInvoker::get).collect(Collectors.toList());
-            assertThrows(TimeoutException.class, () -> shutdownServer(100));
+            assertThrows(TimeoutException.class, () -> shutdownServer(10));
             for (Future<Response> responseFuture : waitingResponses) {
                 try (Response response = responseFuture.get(30, TimeUnit.SECONDS)) {
                     assertThat("Unexpected response code", response.getStatus(), equalTo(204));

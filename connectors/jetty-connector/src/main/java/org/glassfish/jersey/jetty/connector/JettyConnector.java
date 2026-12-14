@@ -1,4 +1,5 @@
 /*
+ * Copyright (c) 2026 Contributors to the Eclipse Foundation.
  * Copyright (c) 2013, 2024 Oracle and/or its affiliates. All rights reserved.
  *
  * This program and the accompanying materials are made available under the
@@ -291,13 +292,10 @@ public class JettyConnector implements Connector {
             final ContentResponse jettyResponse;
             if (!syncListenerResponseMaxSize.isPresent()) {
                 jettyResponse = jettyRequest.send();
-            }
-            else {
-                jettyResponse = new CompletableResponseListener(
-                        jettyRequest,
-                        syncListenerResponseMaxSize.get())
-                        .send()
-                        .get();
+            } else {
+                final CompletableResponseListener listener
+                        = new CompletableResponseListener(jettyRequest, syncListenerResponseMaxSize.get());
+                jettyResponse = listener.send().get();
             }
             HeaderUtils.checkHeaderChanges(clientHeadersSnapshot, jerseyRequest.getHeaders(),
                     JettyConnector.this.getClass().getName(), jerseyRequest.getConfiguration());

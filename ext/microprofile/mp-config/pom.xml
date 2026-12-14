@@ -67,6 +67,12 @@
         </dependency>
 
         <dependency>
+            <groupId>jakarta.enterprise</groupId>
+            <artifactId>jakarta.enterprise.cdi-api</artifactId>
+            <scope>provided</scope>
+        </dependency>
+
+        <dependency>
             <groupId>org.glassfish.jersey.inject</groupId>
             <artifactId>jersey-hk2</artifactId>
             <version>${project.version}</version>
@@ -109,7 +115,7 @@
                 <configuration>
                     <instructions>
                         <Export-Package>
-                            org.glassfish.jersey.microprofile.config.*;version=${project.version}
+                            org.glassfish.jersey.microprofile.config.*;version=$${project.version.osgi}
                         </Export-Package>
                         <Import-Package>
                             org.eclipse.microprofile.config.*;version="!",
