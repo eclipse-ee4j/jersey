@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2015, 2019 Oracle and/or its affiliates. All rights reserved.
+ * Copyright (c) 2015, 2026 Oracle and/or its affiliates. All rights reserved.
  *
  * This program and the accompanying materials are made available under the
  * terms of the Eclipse Public License v. 2.0, which is available at
@@ -15,6 +15,8 @@
  */
 
 package org.glassfish.jersey.jdk.connector.internal;
+
+import org.glassfish.jersey.jdk.connector.internal.l10n.LocalizationMessages;
 
 import java.net.URI;
 import java.nio.ByteBuffer;
@@ -50,10 +52,18 @@ class HttpRequestEncoder {
     }
 
     private static void appendHeader(StringBuilder request, String key, String value) {
+        if (containsLineBreak(key) || containsLineBreak(value)) {
+            throw new IllegalArgumentException(LocalizationMessages.ILLEGAL_HEADER_VALUE(key));
+        }
+
         request.append(key);
         request.append(": ");
         request.append(value);
         request.append(LINE_SEPARATOR);
+    }
+
+    private static boolean containsLineBreak(String value) {
+        return value != null && (value.indexOf('\r') != -1 || value.indexOf('\n') != -1);
     }
 
     private static void appendFirstLine(StringBuilder request, HttpRequest httpRequest) {
