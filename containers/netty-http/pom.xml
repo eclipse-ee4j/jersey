@@ -28,8 +28,8 @@
 
     <artifactId>jersey-container-netty-http</artifactId>
     <packaging>jar</packaging>
-    <name>jersey-container-netty-http</name>
 
+    <name>jersey-container-netty-http</name>
     <description>Netty Http Container.</description>
 
     <dependencies>
@@ -74,5 +74,4 @@
             </plugin>
         </plugins>
     </build>
-
 </project>

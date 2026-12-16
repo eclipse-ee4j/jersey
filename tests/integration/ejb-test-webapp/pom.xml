@@ -19,6 +19,7 @@
 
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
+
     <parent>
         <groupId>org.glassfish.jersey.tests.integration</groupId>
         <artifactId>project</artifactId>
@@ -27,9 +28,16 @@
 
     <artifactId>ejb-test-webapp</artifactId>
     <packaging>war</packaging>
-    <name>jersey-tests-ejb-webapp</name>
 
+    <name>jersey-tests-ejb-webapp</name>
     <description>Jersey EJB test web application</description>
+
+    <properties>
+        <failOnMissingWebXml>false</failOnMissingWebXml>
+        <skipTests>true</skipTests>
+        <testContainerFactory>org.glassfish.jersey.test.external.ExternalTestContainerFactory</testContainerFactory>
+        <testContainerPort>8080</testContainerPort>
+    </properties>
 
     <dependencies>
         <dependency>
@@ -75,6 +83,7 @@
           <scope>test</scope>
         </dependency>
    </dependencies>
+
     <build>
         <finalName>${project.artifactId}</finalName>
         <plugins>
@@ -90,10 +99,4 @@
             </plugin>
         </plugins>
     </build>
-    <properties>
-        <failOnMissingWebXml>false</failOnMissingWebXml>
-        <skipTests>true</skipTests>
-        <testContainerFactory>org.glassfish.jersey.test.external.ExternalTestContainerFactory</testContainerFactory>
-        <testContainerPort>8080</testContainerPort>
-    </properties>
 </project>

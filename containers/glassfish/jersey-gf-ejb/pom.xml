@@ -28,12 +28,12 @@
 
     <artifactId>jersey-gf-ejb</artifactId>
     <packaging>jar</packaging>
-    <name>jersey-gf-ejb</name>
 
+    <name>jersey-gf-ejb</name>
     <description>Jersey EJB for GlassFish integration</description>
 
     <properties>
-        <glassfish.version>7.1.0</glassfish.version>
+        <glassfish.version>9.0.0-M4</glassfish.version>
     </properties>
 
     <dependencies>

@@ -28,8 +28,8 @@
 
     <artifactId>servlet-3-init-5</artifactId>
     <packaging>war</packaging>
-    <name>jersey-tests-integration-servlet-3-init-5</name>
 
+    <name>jersey-tests-integration-servlet-3-init-5</name>
     <description>Servlet integration test - servlet-3-init-5 - no Application subclass is present;
         dynamically add a servlet and set its name to jakarta.ws.rs.core.Application</description>
 

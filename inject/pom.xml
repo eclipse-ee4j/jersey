@@ -29,8 +29,8 @@
     <groupId>org.glassfish.jersey.inject</groupId>
     <artifactId>project</artifactId>
     <packaging>pom</packaging>
-    <name>jersey-inject</name>
 
+    <name>jersey-inject</name>
     <description>Contains InjectionManager implementations</description>
 
     <modules>

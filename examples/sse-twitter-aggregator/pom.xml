@@ -22,8 +22,8 @@
 
     <artifactId>sse-twitter-aggregator</artifactId>
     <packaging>jar</packaging>
-    <name>jersey-examples-sse-twitter-aggregator</name>
 
+    <name>jersey-examples-sse-twitter-aggregator</name>
     <description>Jersey SSE Twitter Message Aggregator Example.</description>
 
     <dependencies>
@@ -88,5 +88,4 @@
             </build>
         </profile>
     </profiles>
-
 </project>

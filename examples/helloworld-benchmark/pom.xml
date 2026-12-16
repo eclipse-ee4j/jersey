@@ -22,26 +22,28 @@
 
     <artifactId>helloworld-benchmark</artifactId>
     <packaging>jar</packaging>
-    <name>jersey-examples-helloworld-benchmark</name>
 
+    <name>jersey-examples-helloworld-benchmark</name>
     <description>Jersey "Hello World" benchmark example.</description>
+
+    <properties>
+        <uberjar.name>benchmark</uberjar.name>
+    </properties>
 
     <dependencyManagement>
         <dependencies>
             <dependency>
                 <groupId>org.glassfish.jersey</groupId>
                 <artifactId>jersey-bom</artifactId>
-                <type>pom</type>
-                <scope>import</scope>
-
                 <!-- Comment this line to use Jersey 2.15. Un-comment to use the current version. -->
                 <version>${project.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
                 <!-- Comment this line to use the current version. Un-comment to use Jersey 2.15. -->
                 <!--<version>2.15</version>-->
             </dependency>
         </dependencies>
     </dependencyManagement>
-
     <dependencies>
         <dependency>
             <groupId>org.glassfish.jersey.core</groupId>
@@ -150,8 +152,4 @@
             </build>
         </profile>
     </profiles>
-
-    <properties>
-        <uberjar.name>benchmark</uberjar.name>
-    </properties>
 </project>

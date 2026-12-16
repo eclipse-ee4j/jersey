@@ -16,17 +16,17 @@
     SPDX-License-Identifier: EPL-2.0 OR GPL-2.0 WITH Classpath-exception-2.0
 
 -->
-<project xmlns="http://maven.apache.org/POM/4.0.0"
-         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
-    <parent>
-        <artifactId>project</artifactId>
-        <groupId>org.glassfish.jersey.ext.cdi</groupId>
-        <version>${revision}</version>
-    </parent>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
+    <parent>
+        <groupId>org.glassfish.jersey.ext.cdi</groupId>
+        <artifactId>project</artifactId>
+        <version>${revision}</version>
+    </parent>
+
     <artifactId>jersey-cdi-rs-inject</artifactId>
+
     <name>jersey-ext-cdi-rs-inject</name>
     <description>Allow to annotate by Inject instead of Context</description>
 
@@ -58,13 +58,6 @@
             <artifactId>jakarta.enterprise.cdi-api</artifactId>
             <scope>provided</scope>
         </dependency>
-        <dependency>
-            <groupId>jakarta.servlet</groupId>
-            <artifactId>jakarta.servlet-api</artifactId>
-            <version>${servlet6.version}</version>
-            <scope>provided</scope>
-            <optional>true</optional>
-        </dependency>
     </dependencies>
 
     <build>
@@ -87,7 +80,6 @@
                         <Import-Package>
                             ${cdi.osgi.version},
                             ${jakarta.decorator.osgi.version},
-                            jakarta.servlet.*;version="[6.0, 7.0)";resolution:=optional,
                             ${jakarta.rest.osgi.version},
                             *
                         </Import-Package>
@@ -96,5 +88,4 @@
             </plugin>
         </plugins>
     </build>
-
 </project>

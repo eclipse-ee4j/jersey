@@ -28,8 +28,8 @@
 
     <artifactId>jersey-test-framework-provider-external</artifactId>
     <packaging>jar</packaging>
-    <name>jersey-test-framework-provider-external</name>
 
+    <name>jersey-test-framework-provider-external</name>
     <description>Jersey Test Framework - External container</description>
 
     <dependencies>

@@ -28,8 +28,8 @@
 
     <artifactId>jersey-1667</artifactId>
     <packaging>war</packaging>
-    <name>jersey-tests-integration-jersey-1667</name>
 
+    <name>jersey-tests-integration-jersey-1667</name>
     <description>Servlet integration test - JERSEY-1667 - Incorrect handling of file upload errors when temp files cannot be written</description>
 
     <dependencies>
@@ -65,5 +65,4 @@
             </plugin>
         </plugins>
     </build>
-
 </project>

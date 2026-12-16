@@ -21,8 +21,8 @@
 
     <artifactId>jersey-micrometer-webapp</artifactId>
     <packaging>jar</packaging>
-    <name>jersey-micrometer-example-webapp</name>
 
+    <name>jersey-micrometer-example-webapp</name>
     <description>Micrometer/Jersey metrics basic example</description>
 
     <dependencies>
@@ -88,5 +88,4 @@
             </build>
         </profile>
     </profiles>
-
 </project>

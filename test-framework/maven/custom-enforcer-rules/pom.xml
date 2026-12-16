@@ -27,6 +27,7 @@
     </parent>
 
     <artifactId>custom-enforcer-rules</artifactId>
+
     <name>jersey-test-framework-maven-custom-enforcer-rules</name>
 
     <dependencies>
@@ -72,8 +73,8 @@
             <artifactId>junit-jupiter</artifactId>
             <scope>compile</scope>
         </dependency>
-
     </dependencies>
+
     <build>
         <plugins>
             <plugin>
@@ -88,5 +89,4 @@
             </plugin>
         </plugins>
     </build>
-
 </project>

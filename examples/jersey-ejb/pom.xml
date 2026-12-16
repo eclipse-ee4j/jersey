@@ -12,19 +12,23 @@
 -->
 
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
-
     <modelVersion>4.0.0</modelVersion>
 
     <parent>
         <groupId>org.glassfish.jersey.examples</groupId>
         <artifactId>webapp-example-parent</artifactId>
-        <relativePath>../webapp-example-parent/pom.xml</relativePath>
         <version>${revision}</version>
+        <relativePath>../webapp-example-parent/pom.xml</relativePath>
     </parent>
 
     <artifactId>jersey-ejb</artifactId>
-    <name>jersey-examples-ejb</name>
     <packaging>war</packaging>
+
+    <name>jersey-examples-ejb</name>
+
+    <properties>
+        <maven.test.skip>true</maven.test.skip>
+    </properties>
 
     <dependencies>
         <dependency>
@@ -91,8 +95,4 @@
             </build>
         </profile>
     </profiles>
-
-    <properties>
-        <maven.test.skip>true</maven.test.skip>
-    </properties>
 </project>

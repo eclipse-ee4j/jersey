@@ -28,8 +28,8 @@
 
     <artifactId>servlet-3-init-9</artifactId>
     <packaging>war</packaging>
-    <name>jersey-tests-integration-servlet-3-init-9</name>
 
+    <name>jersey-tests-integration-servlet-3-init-9</name>
     <description>Servlet integration test - servlet-3-init-9 - no Application subclass is present;
         dynamically add a servlet for class-name=org.glassfish.jersey.servlet.ServletContainer
         servlet-mapping in web.xml</description>

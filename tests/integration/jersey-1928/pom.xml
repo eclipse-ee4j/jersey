@@ -18,20 +18,20 @@
 -->
 
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
     <parent>
-        <artifactId>project</artifactId>
         <groupId>org.glassfish.jersey.tests.integration</groupId>
+        <artifactId>project</artifactId>
         <version>${revision}</version>
     </parent>
-    <modelVersion>4.0.0</modelVersion>
+
     <artifactId>jersey-1928</artifactId>
     <packaging>war</packaging>
+
     <name>jersey-tests-integration-jersey-1928</name>
-    <url>http://maven.apache.org</url>
-
-
     <description>Servlet integration test - JERSEY-1928 - Odd behaviour with empty "path info"</description>
-
+    <url>http://maven.apache.org</url>
 
     <dependencies>
         <dependency>

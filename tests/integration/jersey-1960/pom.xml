@@ -28,8 +28,8 @@
 
     <artifactId>jersey-1960</artifactId>
     <packaging>war</packaging>
-    <name>jersey-tests-integration-jersey-1960</name>
 
+    <name>jersey-tests-integration-jersey-1960</name>
     <description>Servlet integration test - JERSEY-1960 - Servlet artifact injection into singleton providers.</description>
 
     <dependencies>
@@ -67,5 +67,4 @@
             </plugin>
         </plugins>
     </build>
-
 </project>

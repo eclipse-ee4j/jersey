@@ -21,12 +21,10 @@
     </parent>
 
     <artifactId>declarative-linking</artifactId>
-
     <packaging>jar</packaging>
+
     <name>jersey-examples-declarative-linking</name>
-
     <description>Declarative Hyperlinking - Jersey Sample</description>
-
 
     <dependencies>
         <dependency>
@@ -77,7 +75,6 @@
         </dependency>
     </dependencies>
 
-
     <build>
         <plugins>
             <plugin>
@@ -103,5 +100,4 @@
             </build>
         </profile>
     </profiles>
-
 </project>

@@ -28,8 +28,8 @@
 
     <artifactId>servlet-2.5-init-6</artifactId>
     <packaging>war</packaging>
-    <name>jersey-tests-integration-servlet-2.5-init-6</name>
 
+    <name>jersey-tests-integration-servlet-2.5-init-6</name>
     <description>Servlet integration test - servlet-2.5-init-6 - filter - configured using package scanning</description>
 
     <dependencies>
@@ -61,5 +61,4 @@
             </plugin>
         </plugins>
     </build>
-
 </project>

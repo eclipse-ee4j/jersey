@@ -29,10 +29,9 @@
     <groupId>org.glassfish.jersey.core</groupId>
     <artifactId>jersey-server</artifactId>
     <packaging>jar</packaging>
+
     <name>jersey-core-server</name>
-
     <description>Jersey core server implementation</description>
-
     <licenses>
         <license>
             <name>EPL 2.0</name>
@@ -62,110 +61,15 @@
         </license>
     </licenses>
 
-    <build>
-        <testResources>
-            <testResource>
-                <directory>${basedir}/src/test/resources</directory>
-                <filtering>true</filtering>
-            </testResource>
-        </testResources>
-
-        <plugins>
-            <plugin>
-                <groupId>com.sun.istack</groupId>
-                <artifactId>istack-commons-maven-plugin</artifactId>
-                <inherited>true</inherited>
-            </plugin>
-            <plugin>
-                <groupId>org.codehaus.mojo</groupId>
-                <artifactId>build-helper-maven-plugin</artifactId>
-                <inherited>true</inherited>
-            </plugin>
-            <plugin>
-                <groupId>org.apache.felix</groupId>
-                <artifactId>maven-bundle-plugin</artifactId>
-                <inherited>true</inherited>
-                <extensions>true</extensions>
-                <configuration>
-                    <instructions>
-                        <!-- Note: When you're changing these properties change them also in bundles/jaxrs-ri/pom.xml. -->
-                        <Export-Package>
-                            org.glassfish.jersey.server.*;version=$${project.version.osgi},
-                            com.sun.research.ws.wadl.*;version=$${project.version.osgi}
-                        </Export-Package>
-                        <Import-Package>
-                            ${jakarta.annotation.osgi.version},
-                            jakarta.xml.bind;version="!";resolution:=optional,
-                            jakarta.xml.bind.annotation;version="!";resolution:=optional,
-                            jakarta.xml.bind.annotation.adapters;version="!";resolution:=optional,
-                            javax.xml.namespace;resolution:=optional,
-                            javax.xml.parsers;resolution:=optional,
-                            javax.xml.transform;resolution:=optional,
-                            javax.xml.transform.sax;resolution:=optional,
-                            javax.xml.transform.stream;resolution:=optional,
-                            jakarta.validation.*;resolution:=optional;version="[3,4)",
-                            ${jakarta.rest.osgi.version},
-                            *
-                        </Import-Package>
-                    </instructions>
-                    <unpackBundle>true</unpackBundle>
-                </configuration>
-            </plugin>
-            <plugin>
-                <!--
-                Note: If you need to re-generate WADL classes do so by invoking:
-
-                    mvn com.sun.tools.xjc.maven2:maven-jaxb-plugin:generate
-                -->
-                <groupId>com.sun.tools.xjc.maven2</groupId>
-                <artifactId>maven-jaxb-plugin</artifactId>
-                <dependencies>
-                    <dependency>
-                        <groupId>jakarta.xml.bind</groupId>
-                        <artifactId>jakarta.xml.bind-api</artifactId>
-                        <version>${jakarta.jaxb.api.version}</version>
-                    </dependency>
-                    <dependency>
-                        <groupId>com.sun.xml.bind</groupId>
-                        <artifactId>jaxb-impl</artifactId>
-                        <version>${jaxb.ri.version}</version>
-                    </dependency>
-                    <dependency>
-                        <groupId>com.sun.xml.bind</groupId>
-                        <artifactId>jaxb-xjc</artifactId>
-                        <version>${jaxb.ri.version}</version>
-                    </dependency>
-                </dependencies>
-                <configuration>
-                    <generateDirectory>${basedir}/src/main/java</generateDirectory>
-                    <generatePackage>com.sun.research.ws.wadl</generatePackage>
-                    <catalog>${basedir}/etc/catalog.xml</catalog>
-                    <schemaDirectory>${basedir}/etc</schemaDirectory>
-                    <includeSchemas>
-                        <includeSchema>wadl.xsd</includeSchema>
-                    </includeSchemas>
-                    <removeOldOutput>true</removeOldOutput>
-                </configuration>
-            </plugin>
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-surefire-plugin</artifactId>
-                <configuration>
-                    <!-- Execute test classes in parallel - 1 thread per CPU core. -->
-                    <parallel>classes</parallel>
-                    <perCoreThreadCount>true</perCoreThreadCount>
-                    <threadCount>1</threadCount>
-                    <forkCount>1</forkCount>
-                    <reuseForks>true</reuseForks>
-                    <systemPropertiesFile>${project.basedir}/etc/systemPropertiesFile</systemPropertiesFile>
-                    <argLine>
-                        ${surefire.coverage.argline}
-                        ${surefire.security.argline}
-                    </argLine>
-                </configuration>
-            </plugin>
-        </plugins>
-    </build>
+    <properties>
+        <surefire.security.argline>-Djava.security.manager -Djava.security.policy=${project.build.directory}/test-classes/server.policy</surefire.security.argline>
+        <surefire.coverage.argline>
+            --add-opens org.glassfish.jersey.core.server/org.glassfish.jersey.server.internal.inject=jakarta.xml.bind
+            --add-reads org.glassfish.jersey.core.server=org.glassfish.hk2.api
+            --add-reads org.glassfish.jersey.core.server=org.glassfish.hk2.locator
+            --add-reads org.glassfish.jersey.core.server=org.glassfish.jersey.inject.hk2
+        </surefire.coverage.argline>
+    </properties>
 
     <dependencies>
 
@@ -263,6 +167,110 @@
         </dependency>
     </dependencies>
 
+    <build>
+        <testResources>
+            <testResource>
+                <directory>${basedir}/src/test/resources</directory>
+                <filtering>true</filtering>
+            </testResource>
+        </testResources>
+        <plugins>
+            <plugin>
+                <groupId>com.sun.istack</groupId>
+                <artifactId>istack-commons-maven-plugin</artifactId>
+                <inherited>true</inherited>
+            </plugin>
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>build-helper-maven-plugin</artifactId>
+                <inherited>true</inherited>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.felix</groupId>
+                <artifactId>maven-bundle-plugin</artifactId>
+                <inherited>true</inherited>
+                <extensions>true</extensions>
+                <configuration>
+                    <instructions>
+                        <!-- Note: When you're changing these properties change them also in bundles/jaxrs-ri/pom.xml. -->
+                        <Export-Package>
+                            org.glassfish.jersey.server.*;version=$${project.version.osgi},
+                            com.sun.research.ws.wadl.*;version=$${project.version.osgi}
+                        </Export-Package>
+                        <Import-Package>
+                            ${jakarta.annotation.osgi.version},
+                            jakarta.xml.bind;version="!";resolution:=optional,
+                            jakarta.xml.bind.annotation;version="!";resolution:=optional,
+                            jakarta.xml.bind.annotation.adapters;version="!";resolution:=optional,
+                            javax.xml.namespace;resolution:=optional,
+                            javax.xml.parsers;resolution:=optional,
+                            javax.xml.transform;resolution:=optional,
+                            javax.xml.transform.sax;resolution:=optional,
+                            javax.xml.transform.stream;resolution:=optional,
+                            jakarta.validation.*;resolution:=optional;version="[3,5)",
+                            ${jakarta.rest.osgi.version},
+                            *
+                        </Import-Package>
+                    </instructions>
+                    <unpackBundle>true</unpackBundle>
+                </configuration>
+            </plugin>
+            <plugin>
+                <!--
+                Note: If you need to re-generate WADL classes do so by invoking:
+
+                    mvn com.sun.tools.xjc.maven2:maven-jaxb-plugin:generate
+                -->
+                <groupId>com.sun.tools.xjc.maven2</groupId>
+                <artifactId>maven-jaxb-plugin</artifactId>
+                <dependencies>
+                    <dependency>
+                        <groupId>jakarta.xml.bind</groupId>
+                        <artifactId>jakarta.xml.bind-api</artifactId>
+                        <version>${jakarta.jaxb.api.version}</version>
+                    </dependency>
+                    <dependency>
+                        <groupId>com.sun.xml.bind</groupId>
+                        <artifactId>jaxb-impl</artifactId>
+                        <version>${jaxb.ri.version}</version>
+                    </dependency>
+                    <dependency>
+                        <groupId>com.sun.xml.bind</groupId>
+                        <artifactId>jaxb-xjc</artifactId>
+                        <version>${jaxb.ri.version}</version>
+                    </dependency>
+                </dependencies>
+                <configuration>
+                    <generateDirectory>${basedir}/src/main/java</generateDirectory>
+                    <generatePackage>com.sun.research.ws.wadl</generatePackage>
+                    <catalog>${basedir}/etc/catalog.xml</catalog>
+                    <schemaDirectory>${basedir}/etc</schemaDirectory>
+                    <includeSchemas>
+                        <includeSchema>wadl.xsd</includeSchema>
+                    </includeSchemas>
+                    <removeOldOutput>true</removeOldOutput>
+                </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <configuration>
+                    <!-- Execute test classes in parallel - 1 thread per CPU core. -->
+                    <parallel>classes</parallel>
+                    <perCoreThreadCount>true</perCoreThreadCount>
+                    <threadCount>1</threadCount>
+                    <forkCount>1</forkCount>
+                    <reuseForks>true</reuseForks>
+                    <systemPropertiesFile>${project.basedir}/etc/systemPropertiesFile</systemPropertiesFile>
+                    <argLine>
+                        ${surefire.coverage.argline}
+                        ${surefire.security.argline}
+                    </argLine>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+
     <profiles>
         <profile>
             <id>securityOff</id>
@@ -313,15 +321,4 @@
             </build>
         </profile>
     </profiles>
-
-    <properties>
-        <surefire.security.argline>-Djava.security.manager -Djava.security.policy=${project.build.directory}/test-classes/server.policy</surefire.security.argline>
-        <surefire.coverage.argline>
-            --add-opens org.glassfish.jersey.core.server/org.glassfish.jersey.server.internal.inject=jakarta.xml.bind
-            --add-reads org.glassfish.jersey.core.server=org.glassfish.hk2.api
-            --add-reads org.glassfish.jersey.core.server=org.glassfish.hk2.locator
-            --add-reads org.glassfish.jersey.core.server=org.glassfish.jersey.inject.hk2
-        </surefire.coverage.argline>
-    </properties>
-
 </project>

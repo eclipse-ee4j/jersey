@@ -28,8 +28,8 @@
 
     <artifactId>jersey-2322</artifactId>
     <packaging>war</packaging>
-    <name>jersey-tests-integration-jersey-2322</name>
 
+    <name>jersey-tests-integration-jersey-2322</name>
     <description>Servlet integration test - JERSEY-2322 - No way to configure auto-discovered Jackson 2.x ObjectMapper</description>
 
     <dependencies>
@@ -69,5 +69,4 @@
             </plugin>
         </plugins>
     </build>
-
 </project>

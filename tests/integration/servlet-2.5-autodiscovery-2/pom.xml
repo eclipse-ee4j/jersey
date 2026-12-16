@@ -28,8 +28,8 @@
 
     <artifactId>servlet-2.5-autodiscovery-2</artifactId>
     <packaging>war</packaging>
-    <name>jersey-tests-integration-servlet-2.5-autodiscovery-2</name>
 
+    <name>jersey-tests-integration-servlet-2.5-autodiscovery-2</name>
     <description>Servlet integration test - servlet-2.5-autodiscovery-2 - auto-discovery of Bean Validation (JAX-RS bundle)</description>
 
     <dependencies>
@@ -71,5 +71,4 @@
             </plugin>
         </plugins>
     </build>
-
 </project>

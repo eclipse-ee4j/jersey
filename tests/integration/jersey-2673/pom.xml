@@ -19,6 +19,7 @@
 
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
+
     <parent>
         <groupId>org.glassfish.jersey.tests.integration</groupId>
         <artifactId>project</artifactId>
@@ -27,8 +28,8 @@
 
     <artifactId>jersey-2673</artifactId>
     <packaging>war</packaging>
-    <name>jersey-tests-integration-jersey-2673</name>
 
+    <name>jersey-tests-integration-jersey-2673</name>
     <description>Jersey test web application - servlet/filter, JERSEY-2673 reproducer</description>
 
     <dependencies>

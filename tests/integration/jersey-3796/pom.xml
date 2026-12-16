@@ -28,8 +28,8 @@
 
     <artifactId>jersey-3796</artifactId>
     <packaging>war</packaging>
-    <name>jersey-tests-integration-jersey-3796</name>
 
+    <name>jersey-tests-integration-jersey-3796</name>
     <description>
         Reproducer of JERSEY-3796.
     </description>
@@ -80,5 +80,4 @@
             </plugin>
         </plugins>
     </build>
-
 </project>

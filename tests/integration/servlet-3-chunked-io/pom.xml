@@ -28,8 +28,8 @@
 
     <artifactId>servlet-3-chunked-io</artifactId>
     <packaging>war</packaging>
-    <name>jersey-tests-integration-servlet-3-chunked-io</name>
 
+    <name>jersey-tests-integration-servlet-3-chunked-io</name>
     <description>Servlet integration test - servlet-3-chunked-io</description>
 
     <dependencies>

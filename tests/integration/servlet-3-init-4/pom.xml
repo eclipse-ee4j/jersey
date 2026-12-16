@@ -28,8 +28,8 @@
 
     <artifactId>servlet-3-init-4</artifactId>
     <packaging>war</packaging>
-    <name>jersey-tests-integration-servlet-3-init-4</name>
 
+    <name>jersey-tests-integration-servlet-3-init-4</name>
     <description>
         Servlet integration test - servlet-3-init-4 - both Application.getClasses and Application.getSingletons return an empty
         collection, @ApplicationPath present

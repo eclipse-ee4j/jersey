@@ -27,37 +27,11 @@
     </parent>
 
     <artifactId>jersey-mvc-mustache</artifactId>
-    <name>jersey-ext-mvc-mustache</name>
 
+    <name>jersey-ext-mvc-mustache</name>
     <description>
         Jersey extension module providing support for Mustache templates.
     </description>
-
-    <build>
-        <plugins>
-            <plugin>
-                <groupId>org.apache.felix</groupId>
-                <artifactId>maven-bundle-plugin</artifactId>
-                <inherited>true</inherited>
-                <extensions>true</extensions>
-                <configuration>
-                    <instructions>
-                        <Import-Package>
-                            ${jakarta.rest.osgi.version},
-                            *
-                        </Import-Package>
-                        <Export-Package>org.glassfish.jersey.server.mvc.mustache.*;version=$${project.version.osgi}</Export-Package>
-                    </instructions>
-                    <unpackBundle>true</unpackBundle>
-                </configuration>
-            </plugin>
-        </plugins>
-        <resources>
-            <resource>
-                <directory>${project.build.directory}/legal</directory>
-            </resource>
-        </resources>
-    </build>
 
     <dependencies>
         <dependency>
@@ -98,4 +72,29 @@
         </dependency>
     </dependencies>
 
+    <build>
+        <resources>
+            <resource>
+                <directory>${project.build.directory}/legal</directory>
+            </resource>
+        </resources>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.felix</groupId>
+                <artifactId>maven-bundle-plugin</artifactId>
+                <inherited>true</inherited>
+                <extensions>true</extensions>
+                <configuration>
+                    <instructions>
+                        <Import-Package>
+                            ${jakarta.rest.osgi.version},
+                            *
+                        </Import-Package>
+                        <Export-Package>org.glassfish.jersey.server.mvc.mustache.*;version=$${project.version.osgi}</Export-Package>
+                    </instructions>
+                    <unpackBundle>true</unpackBundle>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
 </project>

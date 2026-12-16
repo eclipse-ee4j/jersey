@@ -12,7 +12,6 @@
 -->
 
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
-
     <modelVersion>4.0.0</modelVersion>
 
     <parent>
@@ -23,8 +22,8 @@
 
     <artifactId>json-with-padding</artifactId>
     <packaging>jar</packaging>
-    <name>jersey-examples-json-with-padding</name>
 
+    <name>jersey-examples-json-with-padding</name>
     <description>Jersey JSON with Padding example.</description>
 
     <dependencies>
@@ -83,5 +82,4 @@
             </build>
         </profile>
     </profiles>
-
 </project>

@@ -22,8 +22,8 @@
 
     <artifactId>server-async-managed</artifactId>
     <packaging>jar</packaging>
-    <name>jersey-examples-server-async-managed</name>
 
+    <name>jersey-examples-server-async-managed</name>
     <description>Jersey JAX-RS asynchronous server-side example with custom Jersey executor providers.</description>
 
     <dependencies>
@@ -76,5 +76,4 @@
             </build>
         </profile>
     </profiles>
-
 </project>

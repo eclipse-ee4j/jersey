@@ -19,6 +19,7 @@
 
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
+
     <parent>
         <groupId>org.glassfish.jersey</groupId>
         <artifactId>project</artifactId>
@@ -28,10 +29,12 @@
     <groupId>org.glassfish.jersey.archetypes</groupId>
     <artifactId>project</artifactId>
     <packaging>pom</packaging>
+
     <name>jersey-archetypes</name>
     <description>
         A module containing archetypes for generating Jersey-based applications.
     </description>
+
     <!-- List of available modules -->
     <modules>
         <module>jersey-heroku-webapp</module>
@@ -40,15 +43,11 @@
         <module>jersey-example-java8-webapp</module>
     </modules>
 
-    <build>
-        <extensions>
-            <extension>
-                <groupId>org.apache.maven.archetype</groupId>
-                <artifactId>archetype-packaging</artifactId>
-                <version>${archetype.mvn.plugin.version}</version>
-            </extension>
-        </extensions>
+    <properties>
+        <maven.resources.plugin.version>3.2.0</maven.resources.plugin.version>
+    </properties>
 
+    <build>
         <plugins>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
@@ -56,8 +55,12 @@
                 <version>${archetype.mvn.plugin.version}</version>
             </plugin>
         </plugins>
+        <extensions>
+            <extension>
+                <groupId>org.apache.maven.archetype</groupId>
+                <artifactId>archetype-packaging</artifactId>
+                <version>${archetype.mvn.plugin.version}</version>
+            </extension>
+        </extensions>
     </build>
-    <properties>
-        <maven.resources.plugin.version>3.2.0</maven.resources.plugin.version>
-    </properties>
 </project>

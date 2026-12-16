@@ -17,31 +17,20 @@
 
 -->
 
-<project xmlns="http://maven.apache.org/POM/4.0.0"
-         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
     <parent>
-        <artifactId>project</artifactId>
         <groupId>org.glassfish.jersey.tests.integration</groupId>
+        <artifactId>project</artifactId>
         <version>${revision}</version>
     </parent>
-    <modelVersion>4.0.0</modelVersion>
-    <packaging>pom</packaging>
 
     <groupId>org.glassfish.jersey.tests.integration.cdi</groupId>
     <artifactId>cdi-integration-project</artifactId>
+    <packaging>pom</packaging>
+
     <name>cdi-integration-project</name>
-
-    <properties>
-        <surefire.coverage.argline>
-            --add-opens weld.core.impl/org.jboss.weld.logging=org.jboss.logging
-            --add-reads org.jboss.logging=weld.core.impl
-            --add-reads org.jboss.logging=weld.environment.common
-            --add-reads org.jboss.logging=weld.se.core
-            --add-modules=ALL-MODULE-PATH
-        </surefire.coverage.argline>
-    </properties>
-
 
     <modules>
         <module>cdi-beanvalidation-webapp</module>
@@ -64,6 +53,16 @@
         <module>context-inject-on-server</module>
     </modules>
 
+    <properties>
+        <surefire.coverage.argline>
+            --add-opens weld.core.impl/org.jboss.weld.logging=org.jboss.logging
+            --add-reads org.jboss.logging=weld.core.impl
+            --add-reads org.jboss.logging=weld.environment.common
+            --add-reads org.jboss.logging=weld.se.core
+            --add-modules=ALL-MODULE-PATH
+        </surefire.coverage.argline>
+    </properties>
+
     <build>
         <plugins>
             <plugin>
@@ -75,6 +74,7 @@
             </plugin>
         </plugins>
     </build>
+
     <profiles>
         <profile>
             <id>gf-inject</id>

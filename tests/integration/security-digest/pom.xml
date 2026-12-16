@@ -18,20 +18,20 @@
 -->
 
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
     <parent>
-        <artifactId>project</artifactId>
         <groupId>org.glassfish.jersey.tests.integration</groupId>
+        <artifactId>project</artifactId>
         <version>${revision}</version>
     </parent>
-    <modelVersion>4.0.0</modelVersion>
+
     <artifactId>security-digest</artifactId>
     <packaging>war</packaging>
+
     <name>jersey-tests-integration-jersey-security-digest</name>
-    <url>http://maven.apache.org</url>
-
-
     <description>Test of DIGEST authentication</description>
-
+    <url>http://maven.apache.org</url>
 
     <dependencies>
         <dependency>
@@ -44,7 +44,6 @@
             <artifactId>jersey-test-framework-provider-external</artifactId>
             <scope>test</scope>
         </dependency>
-
     </dependencies>
 
     <build>
@@ -60,7 +59,6 @@
             <plugin>
                 <groupId>org.eclipse.jetty.ee11</groupId>
                 <artifactId>jetty-ee11-maven-plugin</artifactId>
-
                 <configuration>
                     <webApp>
                         <parentLoaderPriority>true</parentLoaderPriority>
@@ -76,7 +74,6 @@
                     </loginServices>
                 </configuration>
             </plugin>
-
         </plugins>
     </build>
 </project>

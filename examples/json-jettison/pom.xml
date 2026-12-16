@@ -22,8 +22,8 @@
 
     <artifactId>json-jettison</artifactId>
     <packaging>jar</packaging>
-    <name>jersey-examples-json-jettison</name>
 
+    <name>jersey-examples-json-jettison</name>
     <description>Jersey JSON with Jettison JAXB example.</description>
 
     <dependencies>
@@ -88,5 +88,4 @@
             </build>
         </profile>
     </profiles>
-
 </project>

@@ -28,8 +28,8 @@
 
     <artifactId>jersey-cdi1x-validation</artifactId>
     <packaging>jar</packaging>
-    <name>jersey-ext-cdi1x-validation</name>
 
+    <name>jersey-ext-cdi1x-validation</name>
     <description>Jersey CDI 1.x Bean Validation Support</description>
 
     <dependencies>
@@ -72,7 +72,6 @@
                 </exclusion>
             </exclusions>
         </dependency>
-
     </dependencies>
 
     <build>
@@ -92,6 +91,17 @@
             </plugins>
         </pluginManagement>
         <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <configuration>
+                    <compilerArgs combine.children="append">
+                        <!-- Hibernate Validator 9 does not export the package of its @MethodValidated interceptor binding -->
+                        <arg>--add-exports</arg>
+                        <arg>org.hibernate.validator.cdi/org.hibernate.validator.cdi.interceptor.internal=org.glassfish.jersey.ext.cdi1x.validation</arg>
+                    </compilerArgs>
+                </configuration>
+            </plugin>
             <plugin>
                 <groupId>com.sun.istack</groupId>
                 <artifactId>istack-commons-maven-plugin</artifactId>
@@ -121,5 +131,4 @@
             </plugin>
         </plugins>
     </build>
-
 </project>

@@ -28,8 +28,8 @@
 
     <artifactId>servlet-3-init-provider</artifactId>
     <packaging>war</packaging>
-    <name>jersey-tests-integration-servlet-3-init-provider</name>
 
+    <name>jersey-tests-integration-servlet-3-init-provider</name>
     <description>Servlet integration test - servlet-3-init-provider - ServletContainerProviderFactory, ServletContainerProvider</description>
 
     <dependencies>
@@ -72,5 +72,4 @@
             </plugin>
         </plugins>
     </build>
-
 </project>

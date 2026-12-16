@@ -28,8 +28,8 @@
 
     <artifactId>servlet-3-init-8</artifactId>
     <packaging>war</packaging>
-    <name>jersey-tests-integration-servlet-3-init-8</name>
 
+    <name>jersey-tests-integration-servlet-3-init-8</name>
     <description>Servlet integration test - servlet-3-init-8 - more jax-rs applications
         (annotated with @jakarta.ws.rs.ApplicationPath and/or configured in web.xml).
     </description>

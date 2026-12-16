@@ -28,8 +28,8 @@
 
     <artifactId>servlet-request-wrappper-binding</artifactId>
     <packaging>war</packaging>
-    <name>jersey-tests-integration-servlet-request-wrapper-binding</name>
 
+    <name>jersey-tests-integration-servlet-request-wrapper-binding</name>
     <description>Servlet integration test - Request wrapper binding - ServletContainerProviderFactory, ServletContainerProvider</description>
 
     <dependencies>
@@ -72,5 +72,4 @@
             </plugin>
         </plugins>
     </build>
-
 </project>

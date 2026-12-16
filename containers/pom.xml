@@ -29,8 +29,8 @@
     <groupId>org.glassfish.jersey.containers</groupId>
     <artifactId>project</artifactId>
     <packaging>pom</packaging>
-    <name>jersey-containers</name>
 
+    <name>jersey-containers</name>
     <description>Jersey container providers umbrella project module</description>
 
     <modules>
@@ -92,5 +92,4 @@
             </modules>
         </profile>
     </profiles>
-
 </project>

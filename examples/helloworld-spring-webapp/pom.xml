@@ -30,17 +30,9 @@
 
     <artifactId>helloworld-spring-webapp</artifactId>
     <packaging>war</packaging>
+
     <name>jersey-examples-helloworld-spring-webapp</name>
-
     <description>Spring 6 Integration Jersey Example</description>
-
-    <repositories>
-        <repository>
-            <name>Spring Repository</name>
-            <id>spring-repository</id>
-            <url>https://repo.spring.io/milestone</url>
-        </repository>
-    </repositories>
 
     <dependencies>
         <dependency>
@@ -55,13 +47,13 @@
         <dependency>
             <groupId>org.springframework</groupId>
             <artifactId>spring-web</artifactId>
+            <version>${spring6.version}</version>
             <exclusions>
                 <exclusion>
                     <groupId>io.micrometer</groupId>
                     <artifactId>micrometer-observation</artifactId>
                 </exclusion>
             </exclusions>
-            <version>${spring6.version}</version>
         </dependency>
         <dependency>
             <groupId>org.springframework</groupId>
@@ -76,13 +68,13 @@
         <dependency>
             <groupId>org.springframework</groupId>
             <artifactId>spring-context</artifactId>
+            <version>${spring6.version}</version>
             <exclusions>
                 <exclusion>
                     <groupId>io.micrometer</groupId>
                     <artifactId>micrometer-observation</artifactId>
                 </exclusion>
             </exclusions>
-            <version>${spring6.version}</version>
         </dependency>
         <dependency>
             <groupId>org.springframework</groupId>
@@ -121,6 +113,14 @@
         </dependency>
     </dependencies>
 
+    <repositories>
+        <repository>
+            <name>Spring Repository</name>
+            <id>spring-repository</id>
+            <url>https://repo.spring.io/milestone</url>
+        </repository>
+    </repositories>
+
     <build>
         <plugins>
             <!-- Run the application using "mvn jetty:run" to deploy to Jetty-->
@@ -153,5 +153,4 @@
             </build>
         </profile>
     </profiles>
-
 </project>

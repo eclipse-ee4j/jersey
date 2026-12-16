@@ -28,8 +28,8 @@
 
     <artifactId>servlet-2.5-init-8</artifactId>
     <packaging>war</packaging>
-    <name>jersey-tests-integration-servlet-2.5-init-8</name>
 
+    <name>jersey-tests-integration-servlet-2.5-init-8</name>
     <description>Servlet integration test - servlet-2.5-init-8 - filter - configured by explicitly set resource and provider class name</description>
 
     <dependencies>
@@ -61,5 +61,4 @@
             </plugin>
         </plugins>
     </build>
-
 </project>

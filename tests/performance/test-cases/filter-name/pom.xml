@@ -48,7 +48,6 @@
             <artifactId>jersey-test-framework-provider-grizzly2</artifactId>
             <scope>test</scope>
         </dependency>
-
     </dependencies>
 
     <build>

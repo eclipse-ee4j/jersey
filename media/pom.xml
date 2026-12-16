@@ -29,8 +29,8 @@
     <groupId>org.glassfish.jersey.media</groupId>
     <artifactId>project</artifactId>
     <packaging>pom</packaging>
-    <name>jersey-media</name>
 
+    <name>jersey-media</name>
     <description>
         Contains entity media type provider modules.
     </description>

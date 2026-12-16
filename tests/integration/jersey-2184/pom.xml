@@ -28,8 +28,8 @@
 
     <artifactId>jersey-2184</artifactId>
     <packaging>war</packaging>
-    <name>jersey-tests-integration-jersey-2184</name>
 
+    <name>jersey-tests-integration-jersey-2184</name>
     <description>
         Servlet integration test - JERSEY-2184 - ServletContext injection into Application subclass constructor.
     </description>
@@ -68,5 +68,4 @@
             </plugin>
         </plugins>
     </build>
-
 </project>

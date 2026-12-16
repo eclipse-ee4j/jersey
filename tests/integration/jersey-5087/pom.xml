@@ -17,21 +17,25 @@
 
 -->
 
-<project xmlns="http://maven.apache.org/POM/4.0.0"
-         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
     <parent>
-        <artifactId>project</artifactId>
         <groupId>org.glassfish.jersey.tests.integration</groupId>
+        <artifactId>project</artifactId>
         <version>${revision}</version>
     </parent>
-    <modelVersion>4.0.0</modelVersion>
 
     <artifactId>jersey-5087</artifactId>
     <packaging>war</packaging>
-    <name>jersey-tests-integration-jersey-5087</name>
 
+    <name>jersey-tests-integration-jersey-5087</name>
     <description>dependencyConvergence rule check</description>
+
+    <properties>
+        <maven.test.skip>true</maven.test.skip> <!-- do not run any tests here, it's useless,
+        dependencies clash is being tested even before compilation. -->
+    </properties>
 
     <dependencyManagement>
         <dependencies>
@@ -44,7 +48,6 @@
             </dependency>
         </dependencies>
     </dependencyManagement>
-
     <dependencies>
         <dependency>
             <groupId>org.glassfish.jersey.core</groupId>
@@ -305,11 +308,5 @@
             <groupId>org.glassfish.jersey.test-framework</groupId>
             <artifactId>jersey-test-framework-util</artifactId>
         </dependency>
-
     </dependencies>
-
-    <properties>
-        <maven.test.skip>true</maven.test.skip> <!-- do not run any tests here, it's useless,
-        dependencies clash is being tested even before compilation. -->
-    </properties>
 </project>

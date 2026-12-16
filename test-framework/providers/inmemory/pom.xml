@@ -28,8 +28,8 @@
 
     <artifactId>jersey-test-framework-provider-inmemory</artifactId>
     <packaging>jar</packaging>
-    <name>jersey-test-framework-provider-inmemory</name>
 
+    <name>jersey-test-framework-provider-inmemory</name>
     <description>Jersey Test Framework - InMemory container</description>
 
     <dependencies>

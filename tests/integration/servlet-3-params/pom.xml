@@ -28,8 +28,8 @@
 
     <artifactId>servlet-3-params</artifactId>
     <packaging>war</packaging>
-    <name>jersey-tests-integration-servlet-3-params</name>
 
+    <name>jersey-tests-integration-servlet-3-params</name>
     <description>Servlet integration test - servlet-3-params</description>
 
     <dependencies>

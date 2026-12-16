@@ -22,8 +22,8 @@
 
     <artifactId>helloworld-helidon</artifactId>
     <packaging>jar</packaging>
-    <name>jersey-examples-helloworld-helidon</name>
 
+    <name>jersey-examples-helloworld-helidon</name>
     <description>Jersey "Hello world" example on Helidon container.</description>
 
     <dependencies>
@@ -57,7 +57,6 @@
             <version>${helidon.connector.version}</version>
             <scope>test</scope>
         </dependency>
-
     </dependencies>
 
     <build>
@@ -88,5 +87,4 @@
             </build>
         </profile>
     </profiles>
-
 </project>

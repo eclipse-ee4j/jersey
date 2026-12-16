@@ -28,8 +28,8 @@
 
     <artifactId>jersey-cdi1x-servlet</artifactId>
     <packaging>jar</packaging>
-    <name>jersey-ext-cdi1x-servlet</name>
 
+    <name>jersey-ext-cdi1x-servlet</name>
     <description>Jersey CDI 1.x Servlet Support</description>
 
     <dependencies>
@@ -101,5 +101,4 @@
             </plugin>
         </plugins>
     </build>
-
 </project>

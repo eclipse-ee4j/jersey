@@ -28,8 +28,8 @@
 
     <artifactId>jersey-cdi1x-ban-custom-hk2-binding</artifactId>
     <packaging>jar</packaging>
-    <name>jersey-ext-cdi1x-ban-custom-hk2-binding</name>
 
+    <name>jersey-ext-cdi1x-ban-custom-hk2-binding</name>
     <description>Jersey CDI integration - this module disables custom HK2 bindings</description>
 
     <dependencies>
@@ -43,7 +43,7 @@
             <groupId>org.glassfish.jersey.core</groupId>
             <artifactId>jersey-common</artifactId>
             <version>${project.version}</version>
-<!--            <scope>test</scope>-->
+            <!--            <scope>test</scope>-->
         </dependency>
         <dependency>
             <groupId>org.glassfish.jersey.core</groupId>

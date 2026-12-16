@@ -28,8 +28,8 @@
 
     <artifactId>jersey-netty-connector</artifactId>
     <packaging>jar</packaging>
-    <name>jersey-connectors-netty</name>
 
+    <name>jersey-connectors-netty</name>
     <description>Jersey Client Transport via Netty</description>
 
     <properties>
@@ -75,7 +75,7 @@
             <groupId>org.glassfish.jersey.core</groupId>
             <artifactId>jersey-server</artifactId>
             <version>${project.version}</version>
-<!--            <scope>test</scope>-->
+            <!--            <scope>test</scope>-->
         </dependency>
         <dependency>
             <groupId>org.glassfish.jersey.test-framework.providers</groupId>

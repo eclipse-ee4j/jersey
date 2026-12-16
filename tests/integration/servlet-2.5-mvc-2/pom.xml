@@ -28,8 +28,8 @@
 
     <artifactId>servlet-2.5-mvc-2</artifactId>
     <packaging>war</packaging>
-    <name>jersey-tests-integration-servlet-2.5-mvc-2</name>
 
+    <name>jersey-tests-integration-servlet-2.5-mvc-2</name>
     <description>Servlet integration test - servlet-2.5-mvc-2 - filter - MVC - jersey.config.servlet.jsp.disableJspTemplateProcessor</description>
 
     <dependencies>

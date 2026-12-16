@@ -28,8 +28,8 @@
 
     <artifactId>ejb-multimodule</artifactId>
     <packaging>pom</packaging>
-    <name>jersey-tests-integration-ejb-multimodule</name>
 
+    <name>jersey-tests-integration-ejb-multimodule</name>
     <description>
         EJB Multi-Module
     </description>

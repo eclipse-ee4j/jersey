@@ -29,7 +29,15 @@
 
     <artifactId>cdi-multimodule-war1</artifactId>
     <packaging>war</packaging>
+
     <name>jersey-tests-integration-cdi-multimodule-war</name>
+
+    <properties>
+        <failOnMissingWebXml>false</failOnMissingWebXml>
+        <skipTests>true</skipTests>
+        <testContainerFactory>org.glassfish.jersey.test.external.ExternalTestContainerFactory</testContainerFactory>
+        <testContainerPort>8080</testContainerPort>
+    </properties>
 
     <dependencies>
         <dependency>
@@ -100,11 +108,4 @@
             </plugin>
         </plugins>
     </build>
-
-    <properties>
-        <failOnMissingWebXml>false</failOnMissingWebXml>
-        <skipTests>true</skipTests>
-        <testContainerFactory>org.glassfish.jersey.test.external.ExternalTestContainerFactory</testContainerFactory>
-        <testContainerPort>8080</testContainerPort>
-    </properties>
 </project>

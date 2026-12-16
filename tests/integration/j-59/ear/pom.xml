@@ -29,11 +29,27 @@
 
     <artifactId>j-59-ear</artifactId>
     <packaging>ear</packaging>
+
     <name>jersey-tests-integration-j-59-ear</name>
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
+
+    <dependencies>
+        <dependency>
+            <groupId>org.glassfish.jersey.tests.integration</groupId>
+            <artifactId>j-59-cdi-war</artifactId>
+            <version>${project.version}</version>
+            <type>war</type>
+        </dependency>
+        <dependency>
+            <groupId>org.glassfish.jersey.tests.integration</groupId>
+            <artifactId>j-59-ejb-lib</artifactId>
+            <version>${project.version}</version>
+            <type>ejb</type>
+        </dependency>
+    </dependencies>
 
     <build>
         <plugins>
@@ -57,19 +73,4 @@
             </plugin>
         </plugins>
     </build>
-
-    <dependencies>
-        <dependency>
-            <groupId>org.glassfish.jersey.tests.integration</groupId>
-            <artifactId>j-59-cdi-war</artifactId>
-            <type>war</type>
-            <version>${project.version}</version>
-        </dependency>
-        <dependency>
-            <groupId>org.glassfish.jersey.tests.integration</groupId>
-            <artifactId>j-59-ejb-lib</artifactId>
-            <type>ejb</type>
-            <version>${project.version}</version>
-        </dependency>
-    </dependencies>
 </project>

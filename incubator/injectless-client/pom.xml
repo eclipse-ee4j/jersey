@@ -28,8 +28,8 @@
 
     <artifactId>jersey-injectless-client</artifactId>
     <packaging>jar</packaging>
-    <name>jersey-inject-injectless-client</name>
 
+    <name>jersey-inject-injectless-client</name>
     <description>Client side support of no injection mechanism</description>
 
     <dependencies>

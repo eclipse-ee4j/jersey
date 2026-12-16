@@ -17,10 +17,7 @@
 
 -->
 
-<project xmlns="http://maven.apache.org/POM/4.0.0"
-    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-    xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd"
-    child.project.url.inherit.append.path="false">
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd" child.project.url.inherit.append.path="false">
     <modelVersion>4.0.0</modelVersion>
 
     <parent>
@@ -32,144 +29,20 @@
 
     <groupId>org.glassfish.jersey</groupId>
     <artifactId>project</artifactId>
-    <packaging>pom</packaging>
     <version>${revision}</version>
+    <packaging>pom</packaging>
+
     <name>jersey</name>
     <description>
         Eclipse Jersey is the open source (under dual EPL+GPL license) Jakarta RESTful WebServices 3.0
         production quality Reference Implementation for building RESTful Web Services.
     </description>
-
     <url>https://projects.eclipse.org/projects/ee4j.jersey</url>
-
-    <issueManagement>
-        <system>IssueTracker</system>
-        <url>https://github.com/eclipse-ee4j/jersey/issues</url>
-    </issueManagement>
-
-    <ciManagement>
-        <system>Jenkins</system>
-        <url>https://ci.eclipse.org/jersey</url>
-    </ciManagement>
-
-    <repositories>
-        <repository>
-            <id>central</id>
-            <url>https://repo1.maven.org/maven2</url>
-            <releases>
-                <checksumPolicy>fail</checksumPolicy>
-            </releases>
-        </repository>
-        <repository>
-            <id>central-portal-snapshots</id>
-            <url>https://central.sonatype.com/repository/maven-snapshots</url>
-            <releases>
-                <enabled>false</enabled>
-            </releases>
-            <snapshots>
-                <enabled>true</enabled>
-                <checksumPolicy>fail</checksumPolicy>
-            </snapshots>
-        </repository>
-    </repositories>
-
     <inceptionYear>2010</inceptionYear>
-
-    <mailingLists>
-        <mailingList>
-            <name>Users List</name>
-            <post>jersey-dev@eclipse.org</post>
-        </mailingList>
-    </mailingLists>
-
-    <developers>
-        <developer>
-            <name>Jorge Bescos Gascon</name>
-            <organization>Oracle Corporation</organization>
-            <organizationUrl>http://www.oracle.com/</organizationUrl>
-        </developer>
-        <developer>
-            <name>Lukas Jungmann</name>
-            <organization>Oracle Corporation</organization>
-            <organizationUrl>http://www.oracle.com/</organizationUrl>
-        </developer>
-        <developer>
-            <name>Dmitry Kornilov</name>
-            <organization>Oracle Corporation</organization>
-            <organizationUrl>http://www.oracle.com/</organizationUrl>
-            <url>https://dmitrykornilov.net</url>
-        </developer>
-        <developer>
-            <name>David Kral</name>
-            <organization>Oracle Corporation</organization>
-            <organizationUrl>http://www.oracle.com/</organizationUrl>
-        </developer>
-        <developer>
-            <name>Tomas Kraus</name>
-            <organization>Oracle Corporation</organization>
-            <organizationUrl>http://www.oracle.com/</organizationUrl>
-        </developer>
-        <developer>
-            <name>Tomas Langer</name>
-            <organization>Oracle Corporation</organization>
-            <organizationUrl>http://www.oracle.com/</organizationUrl>
-        </developer>
-        <developer>
-            <name>Maxim Nesen</name>
-            <organization>Oracle Corporation</organization>
-            <organizationUrl>http://www.oracle.com/</organizationUrl>
-        </developer>
-        <developer>
-            <name>Santiago Pericas-Geertsen</name>
-            <organization>Oracle Corporation</organization>
-            <organizationUrl>http://www.oracle.com/</organizationUrl>
-        </developer>
-        <developer>
-            <name>Jan Supol</name>
-            <organization>Oracle Corporation</organization>
-            <organizationUrl>http://www.oracle.com/</organizationUrl>
-            <url>http://blog.supol.info</url>
-        </developer>
-    </developers>
-
-    <contributors>
-        <contributor>
-            <name>Petr Bouda</name>
-        </contributor>
-        <contributor>
-            <name>Pavel Bucek</name>
-            <organization>Oracle Corporation</organization>
-            <url>http://u-modreho-kralika.net/</url>
-        </contributor>
-        <contributor>
-            <name>Michal Gajdos</name>
-            <url>http://blog.dejavu.sk</url>
-        </contributor>
-        <contributor>
-            <name>Petr Janouch</name>
-        </contributor>
-        <contributor>
-            <name>Libor Kramolis</name>
-        </contributor>
-        <contributor>
-            <name>Adam Lindenthal</name>
-        </contributor>
-        <contributor>
-            <name>Jakub Podlesak</name>
-            <organization>Oracle Corporation</organization>
-            <organizationUrl>http://www.oracle.com/</organizationUrl>
-        </contributor>
-        <contributor>
-            <name>Marek Potociar</name>
-        </contributor>
-        <contributor>
-            <name>Stepan Vavra</name>
-        </contributor>
-        <contributor>
-            <name>Dmytro Dovnar</name>
-        </contributor>
-    </contributors>
-
+    <organization>
+        <name>Eclipse Foundation</name>
+        <url>https://www.eclipse.org/org/foundation/</url>
+    </organization>
     <licenses>
         <license>
             <name>EPL 2.0</name>
@@ -240,6 +113,117 @@
         </license>
     </licenses>
 
+    <developers>
+        <developer>
+            <name>Jorge Bescos Gascon</name>
+            <organization>Oracle Corporation</organization>
+            <organizationUrl>http://www.oracle.com/</organizationUrl>
+        </developer>
+        <developer>
+            <name>Lukas Jungmann</name>
+            <organization>Oracle Corporation</organization>
+            <organizationUrl>http://www.oracle.com/</organizationUrl>
+        </developer>
+        <developer>
+            <name>Dmitry Kornilov</name>
+            <organization>Oracle Corporation</organization>
+            <organizationUrl>http://www.oracle.com/</organizationUrl>
+            <url>https://dmitrykornilov.net</url>
+        </developer>
+        <developer>
+            <name>David Kral</name>
+            <organization>Oracle Corporation</organization>
+            <organizationUrl>http://www.oracle.com/</organizationUrl>
+        </developer>
+        <developer>
+            <name>Tomas Kraus</name>
+            <organization>Oracle Corporation</organization>
+            <organizationUrl>http://www.oracle.com/</organizationUrl>
+        </developer>
+        <developer>
+            <name>Tomas Langer</name>
+            <organization>Oracle Corporation</organization>
+            <organizationUrl>http://www.oracle.com/</organizationUrl>
+        </developer>
+        <developer>
+            <name>Maxim Nesen</name>
+            <organization>Oracle Corporation</organization>
+            <organizationUrl>http://www.oracle.com/</organizationUrl>
+        </developer>
+        <developer>
+            <name>Santiago Pericas-Geertsen</name>
+            <organization>Oracle Corporation</organization>
+            <organizationUrl>http://www.oracle.com/</organizationUrl>
+        </developer>
+        <developer>
+            <name>Jan Supol</name>
+            <organization>Oracle Corporation</organization>
+            <organizationUrl>http://www.oracle.com/</organizationUrl>
+            <url>http://blog.supol.info</url>
+        </developer>
+    </developers>
+    <contributors>
+        <contributor>
+            <name>Petr Bouda</name>
+        </contributor>
+        <contributor>
+            <name>Pavel Bucek</name>
+            <organization>Oracle Corporation</organization>
+            <url>http://u-modreho-kralika.net/</url>
+        </contributor>
+        <contributor>
+            <name>Michal Gajdos</name>
+            <url>http://blog.dejavu.sk</url>
+        </contributor>
+        <contributor>
+            <name>Petr Janouch</name>
+        </contributor>
+        <contributor>
+            <name>Libor Kramolis</name>
+        </contributor>
+        <contributor>
+            <name>Adam Lindenthal</name>
+        </contributor>
+        <contributor>
+            <name>Jakub Podlesak</name>
+            <organization>Oracle Corporation</organization>
+            <organizationUrl>http://www.oracle.com/</organizationUrl>
+        </contributor>
+        <contributor>
+            <name>Marek Potociar</name>
+        </contributor>
+        <contributor>
+            <name>Stepan Vavra</name>
+        </contributor>
+        <contributor>
+            <name>Dmytro Dovnar</name>
+        </contributor>
+    </contributors>
+
+    <mailingLists>
+        <mailingList>
+            <name>Users List</name>
+            <post>jersey-dev@eclipse.org</post>
+        </mailingList>
+    </mailingLists>
+
+    <modules>
+        <module>archetypes</module>
+        <module>bom</module>
+        <module>connectors</module>
+        <module>containers</module>
+
+        <module>core-common</module>
+        <module>core-server</module>
+        <module>core-client</module>
+
+        <module>ext</module>
+        <module>incubator</module>
+        <module>inject</module>
+        <module>media</module>
+        <module>security</module>
+    </modules>
+
     <scm child.scm.connection.inherit.append.path="false"
      child.scm.developerConnection.inherit.append.path="false"
      child.scm.url.inherit.append.path="false">
@@ -248,11 +232,853 @@
         <url>https://github.com/eclipse-ee4j/jersey</url>
         <tag>HEAD</tag>
     </scm>
+    <issueManagement>
+        <system>IssueTracker</system>
+        <url>https://github.com/eclipse-ee4j/jersey/issues</url>
+    </issueManagement>
+    <ciManagement>
+        <system>Jenkins</system>
+        <url>https://ci.eclipse.org/jersey</url>
+    </ciManagement>
 
-    <organization>
-        <name>Eclipse Foundation</name>
-        <url>https://www.eclipse.org/org/foundation/</url>
-    </organization>
+    <properties>
+        <revision>4.0.99-SNAPSHOT</revision>
+        <!-- 17+ Can be used for testing, 21+ for releases -->
+        <java.version.min>17</java.version.min>
+        <archetype.mvn.plugin.version>3.4.1</archetype.mvn.plugin.version>
+
+        <findbugs.skip>false</findbugs.skip>
+        <findbugs.threshold>Low</findbugs.threshold>
+        <!-- the exclude file cannot be here directly, as FindBugs would interpret the path as relative to
+        each module; the default exclude filter file is at etc/config/findbugs-exclude.xml -->
+        <findbugs.exclude />
+        <findbugs.glassfish.logging.validLoggerPrefixes>
+            jakarta.enterprise
+        </findbugs.glassfish.logging.validLoggerPrefixes>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+        <skip.tests>false</skip.tests>
+        <xdk.absolute.path />
+        <surefire.security.argline />
+        <surefire.coverage.argline />
+        <surefire.maxmem.argline>1024</surefire.maxmem.argline>
+        <failsafe.coverage.argline />
+        <server.coverage.argline>${failsafe.coverage.argline}</server.coverage.argline>
+
+        <!-- Versions of Maven plugins -->
+        <antrun.mvn.plugin.version>3.2.0</antrun.mvn.plugin.version>
+        <mvn.ant.version>1.10.18</mvn.ant.version>
+        <assembly.mvn.plugin.version>3.8.0</assembly.mvn.plugin.version>
+        <clean.mvn.plugin.version>3.5.0</clean.mvn.plugin.version>
+        <enforcer.mvn.plugin.version>3.7.0</enforcer.mvn.plugin.version>
+        <exec.mvn.plugin.version>3.8.0</exec.mvn.plugin.version>
+        <buildhelper.mvn.plugin.version>3.9.0</buildhelper.mvn.plugin.version>
+        <buildnumber.mvn.plugin.version>3.4.1</buildnumber.mvn.plugin.version>
+        <checkstyle.mvn.plugin.version>3.6.0</checkstyle.mvn.plugin.version>
+        <checkstyle.version>10.26.1</checkstyle.version>
+        <compiler.mvn.plugin.version>3.16.0</compiler.mvn.plugin.version>
+        <!-- Applies automatically to several plugins: compiler, javadoc -->
+        <maven.compiler.release>17</maven.compiler.release>
+        <!-- Used by Jenkins to compile with 21 but test with 17 too -->
+        <skipCompileMain>false</skipCompileMain>
+
+        <cyclonedx.mvn.plugin.version>2.8.1</cyclonedx.mvn.plugin.version>
+        <dependency.mvn.plugin.version>3.11.0</dependency.mvn.plugin.version>
+        <deploy.mvn.plugin.version>3.1.4</deploy.mvn.plugin.version>
+        <ear.mvn.plugin.version>3.4.0</ear.mvn.plugin.version>
+        <felix.mvn.plugin.version>6.2.0</felix.mvn.plugin.version>
+        <findbugs.mvn.plugin.version>3.0.5</findbugs.mvn.plugin.version>
+        <gfembedded.mvn.plugin.version>5.1</gfembedded.mvn.plugin.version>
+        <install.mvn.plugin.version>3.2.0</install.mvn.plugin.version>
+        <istack.mvn.plugin.version>4.2.1</istack.mvn.plugin.version>
+        <jar.mvn.plugin.version>3.5.1</jar.mvn.plugin.version>
+        <javadoc.mvn.plugin.version>3.12.0</javadoc.mvn.plugin.version>
+        <jxr.mvn.plugin.version>3.6.0</jxr.mvn.plugin.version>
+        <paxexam.mvn.plugin.version>1.2.4</paxexam.mvn.plugin.version>
+        <project.info.reports.mvn.plugin.version>3.9.0</project.info.reports.mvn.plugin.version>
+        <resources.mvn.plugin.version>3.5.0</resources.mvn.plugin.version>
+        <shade.mvn.plugin.version>3.6.2</shade.mvn.plugin.version>
+        <source.mvn.plugin.version>3.4.0</source.mvn.plugin.version>
+        <surefire.mvn.plugin.version>3.7.0</surefire.mvn.plugin.version>
+        <failsafe.mvn.plugin.version>${surefire.mvn.plugin.version}</failsafe.mvn.plugin.version>
+        <war.mvn.plugin.version>3.5.1</war.mvn.plugin.version>
+        <wiremock.mvn.plugin.version>2.11.0</wiremock.mvn.plugin.version>
+        <xml.mvn.plugin.version>1.4.1</xml.mvn.plugin.version>
+        <harness.testing.mvn.plugin.version>3.5.1</harness.testing.mvn.plugin.version>
+        <!-- END of Versions of Maven plugins -->
+
+        <!-- Dependency versions -->
+        <jersey.version>${project.version}</jersey.version>
+        <arquillian.version>1.10.2.Final</arquillian.version>
+        <arquillian.weld.version>4.0.1.Final</arquillian.weld.version> <!-- 3.0.2.Final fails microprofile TCK tests -->
+        <!-- asm is now source integrated - keeping this property to see the version -->
+        <!-- see core-server/src/main/java/jersey/repackaged/asm/.. -->
+        <asm.version>9.10.1</asm.version>
+        <!--required for spring (ext) modules integration -->
+        <aspectj.weaver.version>1.9.27</aspectj.weaver.version>
+        <bouncycastle.version>1.70</bouncycastle.version>
+        <commons.codec.version>1.18.0</commons.codec.version>
+        <commons.logging.version>1.4.0</commons.logging.version>
+        <fasterxml.classmate.version>1.8.0</fasterxml.classmate.version>
+        <felix.eventadmin.version>1.6.4</felix.eventadmin.version>
+        <felix.framework.security.version>2.8.4</felix.framework.security.version>
+        <felix.framework.version>7.0.5</felix.framework.version>
+        <findbugs.glassfish.version>1.7</findbugs.glassfish.version>
+        <freemarker.version>2.3.35</freemarker.version>
+        <gae.version>2.0.39</gae.version>
+        <groovy.version>5.1.4</groovy.version>
+        <gson.version>2.15.0</gson.version>
+
+        <jaeger.version>1.8.1</jaeger.version>
+        <org.codehaus.gmavenplus.version>4.3.1</org.codehaus.gmavenplus.version>
+
+        <!-- micrometer -->
+        <micrometer.version>1.18.0</micrometer.version>
+        <micrometer-tracing.version>1.8.0</micrometer-tracing.version>
+        <micrometer-semconv.version>1.45.0</micrometer-semconv.version>
+
+        <!-- microprofile -->
+        <!-- 3.1.2 changed module name and helidon 4.5.5 requires the old one. -->
+        <microprofile.config.version>3.0.3</microprofile.config.version>
+        <microprofile.rest.client3.version>3.0.1</microprofile.rest.client3.version>
+        <microprofile.rest.client.version>4.0</microprofile.rest.client.version>
+        <helidon.config.version>4.5.7</helidon.config.version>
+        <helidon.container.version>4.5.7</helidon.container.version>
+        <helidon3.connector.version>3.2.21</helidon3.connector.version>
+        <helidon.connector.version>${helidon.container.version}</helidon.connector.version>
+        <smallrye.config.version>3.18.3</smallrye.config.version>
+
+        <guava.version>33.8.0-jre</guava.version>
+        <hamcrest.version>3.0</hamcrest.version>
+        <xmlunit.version>2.14.0</xmlunit.version>
+        <httpclient.version>4.5.14</httpclient.version>
+        <httpclient5.version>5.6.6</httpclient5.version>
+        <jackson.version>2.23.1</jackson.version>
+        <jackson3.version>3.3.1</jackson3.version>
+        <jackson.annotation.version>2.23</jackson.annotation.version>
+        <javassist.version>3.33.0-GA</javassist.version>
+        <jettison.version>1.5.8</jettison.version>
+        <jboss.vfs.version>3.3.2.Final</jboss.vfs.version>
+        <jboss.logging.version>3.6.3.Final</jboss.logging.version>
+        <jmh.version>1.37</jmh.version>
+        <jmockit.version>1.50</jmockit.version>
+        <junit4.version>4.13.2</junit4.version>
+        <junit5.version>5.14.5</junit5.version>
+        <junit-platform-suite.version>1.14.5</junit-platform-suite.version>
+        <junit-platform-suite.legacy.version>1.10.0</junit-platform-suite.legacy.version>
+        <kryo.version>4.0.3</kryo.version>
+        <mockito.version>4.11.0</mockito.version> <!-- CQ 17673 -->
+        <mustache.version>0.9.14</mustache.version>
+        <netty.version>4.2.22.Final</netty.version>
+        <opentracing.version>0.33.0</opentracing.version>
+        <osgi.version>6.0.0</osgi.version>
+        <osgi.framework.version>1.10.0</osgi.framework.version>
+        <osgi.compendium.version>5.0.0</osgi.compendium.version>
+        <osgi.service.cm.version>1.6.1</osgi.service.cm.version>
+        <pax.exam.version>4.14.0</pax.exam.version>
+        <pax.exam.legacy.version>4.14.0</pax.exam.legacy.version>
+        <pax.web.version>0.8.1</pax.web.version>
+        <pax.url.aether.version>2.7.1</pax.url.aether.version>
+        <pax.logging.api.version>2.3.5</pax.logging.api.version>
+        <reactive.streams.version>1.0.4</reactive.streams.version>
+        <rxjava.version>1.3.8</rxjava.version>
+        <rxjava2.version>2.2.21</rxjava2.version>
+
+        <servlet4.version>4.0.4</servlet4.version>
+        <servlet6.version>6.2.0-M2</servlet6.version>
+
+        <slf4j.version>2.0.20</slf4j.version>
+        <spring6.version>6.2.19</spring6.version>
+        <testng.version>7.12.0</testng.version>
+        <testng6.version>6.14.3</testng6.version>
+        <thymeleaf.version>3.1.7.RELEASE</thymeleaf.version>
+        <weld.api.version>7.0.Final</weld.api.version>
+        <weld.version>7.0.1.Final</weld.version>
+        <validation.impl.version>9.2.0.Final</validation.impl.version>
+        <wiremock.jetty9.version>2.27.2</wiremock.jetty9.version>
+        <wiremock.jetty11.version>3.10.0</wiremock.jetty11.version> <!-- Do not update, newer versions fail jersey-rest-client-tck -->
+        <xerces.version>2.12.2</xerces.version>
+
+        <!-- Graal VM       -->
+        <graalvm.version>20.3.17</graalvm.version>
+
+        <cdi.api.version>5.0.0</cdi.api.version>
+        <cdi.osgi.version>jakarta.enterprise.*;version="[4.0,6)"</cdi.osgi.version>
+        <ejb.version>4.0.1</ejb.version>
+        <grizzly2.version>5.0.4</grizzly2.version>
+        <grizzly.client.version>5.0.0</grizzly.client.version>
+        <grizzly.npn.version>2.0.1</grizzly.npn.version>
+        <hk2.version>4.0.3</hk2.version>
+        <hk2.osgi.version>org.glassfish.hk2.*;version="[4.0,5)"</hk2.osgi.version>
+        <hk2.jvnet.osgi.version>org.jvnet.hk2.*;version="[4.0,5)"</hk2.jvnet.osgi.version>
+        <jsp.version>4.1.0-M2</jsp.version>
+        <jstl.version>3.1.0-M2</jstl.version>
+        <jta.api.version>2.0.1</jta.api.version>
+        <istack.commons.runtime.version>4.2.1</istack.commons.runtime.version>
+        <jakarta.activation-api.version>2.2.0-M3</jakarta.activation-api.version>
+        <jakarta.activation.version>2.1.0-M1</jakarta.activation.version>
+        <jakarta.el.version>6.1.0-M3</jakarta.el.version>
+        <jakarta.el.impl.version>6.0.0</jakarta.el.impl.version>
+        <jakarta.annotation.osgi.version>jakarta.annotation.*;version="[3.0,4)"</jakarta.annotation.osgi.version>
+        <jakarta.annotation.version>3.0.0</jakarta.annotation.version>
+        <jakarta.decorator.osgi.version>jakarta.decorator.*;version="[4.0,6)"</jakarta.decorator.osgi.version> <!-- CDI -->
+        <jakarta.inject.version>2.0.1</jakarta.inject.version>
+        <jakarta.interceptor.version>2.2.0</jakarta.interceptor.version>
+        <jakarta.jsonp.version>2.2.0-M1</jakarta.jsonp.version>
+        <jakarta.persistence.version>4.0.0-M8</jakarta.persistence.version>
+        <jakarta.validation.api.version>4.0.0-M1</jakarta.validation.api.version>
+        <jakarta.jaxb.api.version>4.1.0-M2</jakarta.jaxb.api.version>
+        <jaxb.ri.version>4.0.10</jaxb.ri.version>
+        <jaxrs.api.spec.version>5.0.0</jaxrs.api.spec.version>
+        <jaxrs.api.impl.version>5.0.0-M2</jaxrs.api.impl.version>
+        <jakarta.rest.osgi.version>jakarta.ws.rs;version="[3.1,6)",jakarta.ws.rs.client;version="[3.1,6)",jakarta.ws.rs.container;version="[3.1,6)",jakarta.ws.rs.core;version="[3.1,6)",jakarta.ws.rs.ext;version="[3.1,6)",jakarta.ws.rs.sse;version="[3.1,6)"</jakarta.rest.osgi.version>
+        <jetty.osgi.version>org.eclipse.jetty.*;version="[11,15)"</jetty.osgi.version>
+        <jetty.version>12.1.16</jetty.version>
+        <jetty9.version>9.4.58.v20250814</jetty9.version>
+        <jetty.servlet.api.version>5.0.2</jetty.servlet.api.version>
+        <jetty11.version>11.0.26</jetty11.version>
+        <jetty.plugin.version>12.1.16</jetty.plugin.version>
+        <jsonb.api.version>3.1.0-M2</jsonb.api.version>
+        <jsonp.ri.version>1.1.9</jsonp.ri.version>
+        <jsonp.jaxrs.version>1.1.9</jsonp.jaxrs.version>
+        <moxy.version>6.0.0-M1</moxy.version>
+        <moxy.asm.version>9.11.0</moxy.asm.version>
+        <yasson.version>3.0.5</yasson.version>
+
+        <javax.annotation.version>1.3.2</javax.annotation.version> <!--Deprecated, used only for @generated annotation in perf tests -->
+        <mimepull.version>1.11.0</mimepull.version>
+    </properties>
+
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>jakarta.ws.rs</groupId>
+                <artifactId>jakarta.ws.rs-api</artifactId>
+                <version>${jaxrs.api.impl.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>jakarta.annotation</groupId>
+                <artifactId>jakarta.annotation-api</artifactId>
+                <version>${jakarta.annotation.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>jakarta.enterprise</groupId>
+                <artifactId>jakarta.enterprise.cdi-api</artifactId>
+                <version>${cdi.api.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>jakarta.interceptor</groupId>
+                <artifactId>jakarta.interceptor-api</artifactId>
+                <version>${jakarta.interceptor.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>jakarta.transaction</groupId>
+                <artifactId>jakarta.transaction-api</artifactId>
+                <version>${jta.api.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>jakarta.activation</groupId>
+                <artifactId>jakarta.activation-api</artifactId>
+                <version>${jakarta.activation-api.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>jakarta.servlet</groupId>
+                <artifactId>jakarta.servlet-api</artifactId>
+                <version>${servlet6.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>org.eclipse.angus</groupId>
+                <artifactId>angus-activation</artifactId>
+                <version>${jakarta.activation.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>org.glassfish.hk2</groupId>
+                <artifactId>hk2-locator</artifactId>
+                <version>${hk2.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.glassfish.hk2</groupId>
+                <artifactId>hk2-utils</artifactId>
+                <version>${hk2.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>org.glassfish.hk2</groupId>
+                <artifactId>hk2-api</artifactId>
+                <version>${hk2.version}</version>
+                <exclusions>
+                    <exclusion>
+                        <groupId>jakarta.inject</groupId>
+                        <artifactId>jakarta.inject-api</artifactId>
+                    </exclusion>
+                </exclusions>
+            </dependency>
+            <dependency>
+                <groupId>org.glassfish.hk2</groupId>
+                <artifactId>class-model</artifactId>
+                <version>${hk2.version}</version>
+                <exclusions>
+                    <exclusion>
+                        <groupId>org.ow2.asm</groupId>
+                        <artifactId>*</artifactId>
+                    </exclusion>
+                </exclusions>
+            </dependency>
+            <dependency>
+                <groupId>org.glassfish.hk2</groupId>
+                <artifactId>osgi-resource-locator</artifactId>
+                <version>3.0.0</version>
+            </dependency>
+            <dependency>
+                <groupId>jakarta.inject</groupId>
+                <artifactId>jakarta.inject-api</artifactId>
+                <version>${jakarta.inject.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.glassfish.hk2.external</groupId>
+                <artifactId>aopalliance-repackaged</artifactId>
+                <version>${hk2.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.javassist</groupId>
+                <artifactId>javassist</artifactId>
+                <version>${javassist.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>org.glassfish.grizzly</groupId>
+                <artifactId>grizzly-http-server</artifactId>
+                <version>${grizzly2.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.glassfish.grizzly</groupId>
+                <artifactId>grizzly-http2</artifactId>
+                <version>${grizzly2.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.glassfish.grizzly</groupId>
+                <artifactId>grizzly-http-servlet</artifactId>
+                <version>${grizzly2.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.glassfish.grizzly</groupId>
+                <artifactId>grizzly-websockets</artifactId>
+                <version>${grizzly2.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.glassfish.grizzly</groupId>
+                <artifactId>connection-pool</artifactId>
+                <version>${grizzly2.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.glassfish.grizzly</groupId>
+                <artifactId>grizzly-http-client</artifactId>
+                <version>${grizzly.client.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.glassfish.grizzly</groupId>
+                <artifactId>grizzly-npn-api</artifactId>
+                <version>${grizzly.npn.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>io.netty</groupId>
+                <artifactId>netty-all</artifactId>
+                <version>${netty.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>org.apache.httpcomponents.client5</groupId>
+                <artifactId>httpclient5</artifactId>
+                <version>${httpclient5.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>org.eclipse.jetty</groupId>
+                <artifactId>jetty-util</artifactId>
+                <version>${jetty.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.eclipse.jetty</groupId>
+                <artifactId>jetty-client</artifactId>
+                <version>${jetty.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.eclipse.jetty.http2</groupId>
+                <artifactId>jetty-http2-client</artifactId>
+                <version>${jetty.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.eclipse.jetty.http2</groupId>
+                <artifactId>jetty-http2-client-transport</artifactId>
+                <version>${jetty.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.eclipse.jetty</groupId>
+                <artifactId>jetty-server</artifactId>
+                <version>${jetty.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.eclipse.jetty</groupId>
+                <artifactId>jetty-security</artifactId>
+                <version>${jetty.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.eclipse.jetty.http2</groupId>
+                <artifactId>jetty-http2-server</artifactId>
+                <version>${jetty.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.eclipse.jetty</groupId>
+                <artifactId>jetty-alpn-conscrypt-server</artifactId>
+                <version>${jetty.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.eclipse.jetty.ee11</groupId>
+                <artifactId>jetty-ee11-webapp</artifactId>
+                <version>${jetty.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>org.codehaus.jettison</groupId>
+                <artifactId>jettison</artifactId>
+                <version>${jettison.version}</version>
+                <exclusions>
+                    <exclusion>
+                        <groupId>stax</groupId>
+                        <artifactId>stax-api</artifactId>
+                    </exclusion>
+                </exclusions>
+            </dependency>
+
+            <dependency>
+                <groupId>jakarta.xml.bind</groupId>
+                <artifactId>jakarta.xml.bind-api</artifactId>
+                <version>${jakarta.jaxb.api.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>com.sun.xml.bind</groupId>
+                <artifactId>jaxb-impl</artifactId>
+                <version>${jaxb.ri.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.sun.xml.bind</groupId>
+                <artifactId>jaxb-osgi</artifactId>
+                <version>${jaxb.ri.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>org.eclipse.persistence</groupId>
+                <artifactId>org.eclipse.persistence.moxy</artifactId>
+                <version>${moxy.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>jakarta.persistence</groupId>
+                <artifactId>jakarta.persistence-api</artifactId>
+                <version>${jakarta.persistence.version}</version>
+                <scope>provided</scope>
+            </dependency>
+
+            <dependency>
+                <groupId>jakarta.ejb</groupId>
+                <artifactId>jakarta.ejb-api</artifactId>
+                <version>${ejb.version}</version>
+                <scope>provided</scope>
+            </dependency>
+
+            <dependency>
+                <groupId>com.fasterxml.jackson.jaxrs</groupId>
+                <artifactId>jackson-jaxrs-json-provider</artifactId>
+                <version>${jackson.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>com.fasterxml.jackson.jaxrs</groupId>
+                <artifactId>jackson-jaxrs-base</artifactId>
+                <version>${jackson.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>com.fasterxml.jackson.core</groupId>
+                <artifactId>jackson-core</artifactId>
+                <version>${jackson.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>com.fasterxml.jackson.core</groupId>
+                <artifactId>jackson-databind</artifactId>
+                <version>${jackson.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>com.fasterxml.jackson.core</groupId>
+                <artifactId>jackson-annotations</artifactId>
+                <version>${jackson.annotation.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>com.fasterxml.jackson.module</groupId>
+                <artifactId>jackson-module-jaxb-annotations</artifactId>
+                <version>${jackson.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>com.fasterxml.jackson.module</groupId>
+                <artifactId>jackson-module-jakarta-xmlbind-annotations</artifactId>
+                <version>${jackson.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>tools.jackson.jakarta.rs</groupId>
+                <artifactId>jackson-jakarta-rs-json-provider</artifactId>
+                <version>${jackson3.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>tools.jackson.jakarta.rs</groupId>
+                <artifactId>jackson-jakarta-rs-base</artifactId>
+                <version>${jackson3.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>tools.jackson.core</groupId>
+                <artifactId>jackson-core</artifactId>
+                <version>${jackson3.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>tools.jackson.core</groupId>
+                <artifactId>jackson-databind</artifactId>
+                <version>${jackson3.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>tools.jackson.module</groupId>
+                <artifactId>jackson-module-jakarta-xmlbind-annotations</artifactId>
+                <version>${jackson3.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>tools.jackson.module</groupId>
+                <artifactId>jackson-module-no-ctor-deser</artifactId>
+                <version>${jackson3.version}</version>
+                <scope>test</scope>
+            </dependency>
+            <dependency>
+                <groupId>tools.jackson.module</groupId>
+                <artifactId>jackson-module-mrbean</artifactId>
+                <version>${jackson3.version}</version>
+                <scope>test</scope>
+            </dependency>
+
+            <dependency>
+                <groupId>xerces</groupId>
+                <artifactId>xercesImpl</artifactId>
+                <version>${xerces.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>org.osgi</groupId>
+                <artifactId>org.osgi.core</artifactId>
+                <version>${osgi.version}</version>
+                <scope>provided</scope>
+            </dependency>
+
+            <dependency>
+                <groupId>org.osgi</groupId>
+                <artifactId>org.osgi.compendium</artifactId>
+                <version>${osgi.compendium.version}</version>
+                <scope>provided</scope>
+            </dependency>
+
+            <dependency>
+                <groupId>org.osgi</groupId>
+                <artifactId>org.osgi.service.cm</artifactId>
+                <version>${osgi.service.cm.version}</version>
+                <scope>provided</scope>
+            </dependency>
+
+            <!-- HV OSGi dependencies. -->
+            <dependency>
+                <groupId>com.fasterxml</groupId>
+                <artifactId>classmate</artifactId>
+                <version>${fasterxml.classmate.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>jakarta.el</groupId>
+                <artifactId>jakarta.el-api</artifactId>
+                <version>${jakarta.el.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.glassfish.expressly</groupId>
+                <artifactId>expressly</artifactId>
+                <version>${jakarta.el.impl.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>jakarta.json</groupId>
+                <artifactId>jakarta.json-api</artifactId>
+                <version>${jakarta.jsonp.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.eclipse.parsson</groupId>
+                <artifactId>parsson</artifactId>
+                <version>${jsonp.ri.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.eclipse.parsson</groupId>
+                <artifactId>parsson-media</artifactId>
+                <version>${jsonp.jaxrs.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>org.hibernate.validator</groupId>
+                <artifactId>hibernate-validator</artifactId>
+                <version>${validation.impl.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>org.hibernate.validator</groupId>
+                <artifactId>hibernate-validator-cdi</artifactId>
+                <version>${validation.impl.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>org.ops4j.pax.web</groupId>
+                <artifactId>pax-web-jetty-bundle</artifactId>
+                <version>${pax.web.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.ops4j.pax.web</groupId>
+                <artifactId>pax-web-extender-war</artifactId>
+                <version>${pax.web.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.openjdk.jmh</groupId>
+                <artifactId>jmh-core</artifactId>
+                <version>${jmh.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.openjdk.jmh</groupId>
+                <artifactId>jmh-generator-annprocess</artifactId>
+                <version>${jmh.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.esotericsoftware</groupId>
+                <artifactId>kryo</artifactId>
+                <version>${kryo.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>commons-logging</groupId>
+                <artifactId>commons-logging</artifactId>
+                <version>${commons.logging.version}</version>
+            </dependency>
+
+            <!-- Weld -->
+            <dependency>
+                <groupId>org.jboss.weld</groupId>
+                <artifactId>weld-api</artifactId>
+                <version>${weld.api.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.jboss.weld.se</groupId>
+                <artifactId>weld-se-core</artifactId>
+                <version>${weld.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.jboss.weld.servlet</groupId>
+                <artifactId>weld-servlet</artifactId>
+                <version>${weld.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>jakarta.validation</groupId>
+                <artifactId>jakarta.validation-api</artifactId>
+                <version>${jakarta.validation.api.version}</version>
+            </dependency>
+
+            <!-- Test scope -->
+
+            <dependency>
+                <groupId>org.ops4j.pax.exam</groupId>
+                <artifactId>pax-exam</artifactId>
+                <version>${pax.exam.version}</version>
+                <scope>test</scope>
+            </dependency>
+
+            <dependency>
+                <groupId>org.ops4j.pax.exam</groupId>
+                <artifactId>pax-exam-junit4</artifactId>
+                <version>${pax.exam.version}</version>
+                <scope>test</scope>
+            </dependency>
+
+            <dependency>
+                <groupId>org.ops4j.pax.exam</groupId>
+                <artifactId>pax-exam-container-forked</artifactId>
+                <version>${pax.exam.version}</version>
+                <scope>test</scope>
+            </dependency>
+
+            <dependency>
+                <groupId>org.ops4j.pax.exam</groupId>
+                <artifactId>pax-exam-junit-extender-impl</artifactId>
+                <version>1.2.4</version>
+                <scope>test</scope>
+            </dependency>
+
+            <dependency>
+                <groupId>org.ops4j.pax.exam</groupId>
+                <artifactId>pax-exam-link-mvn</artifactId>
+                <version>${pax.exam.version}</version>
+                <scope>test</scope>
+            </dependency>
+
+            <dependency>
+                <groupId>org.junit</groupId>
+                <artifactId>junit-bom</artifactId>
+                <version>${junit5.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+            <dependency>
+                <groupId>org.testng</groupId>
+                <artifactId>testng</artifactId>
+                <version>${testng.version}</version>
+                <scope>test</scope>
+            </dependency>
+            <dependency>
+                <groupId>org.assertj</groupId>
+                <artifactId>assertj-core</artifactId>
+                <version>3.27.7</version>
+                <scope>test</scope>
+            </dependency>
+
+            <dependency>
+                <groupId>org.awaitility</groupId>
+                <artifactId>awaitility</artifactId>
+                <version>4.4.0</version>
+                <scope>test</scope>
+            </dependency>
+
+            <dependency>
+                <groupId>org.hamcrest</groupId>
+                <artifactId>hamcrest</artifactId>
+                <version>${hamcrest.version}</version>
+                <scope>test</scope>
+            </dependency>
+            <dependency>
+                <groupId>org.jmockit</groupId>
+                <artifactId>jmockit</artifactId>
+                <version>${jmockit.version}</version>
+                <scope>test</scope>
+            </dependency>
+            <dependency>
+                <groupId>org.mockito</groupId>
+                <artifactId>mockito-core</artifactId>
+                <version>${mockito.version}</version>
+                <scope>test</scope>
+            </dependency>
+            <dependency>
+                <groupId>org.xmlunit</groupId>
+                <artifactId>xmlunit-core</artifactId>
+                <version>${xmlunit.version}</version>
+                <scope>test</scope>
+            </dependency>
+            <dependency>
+                <groupId>org.bouncycastle</groupId>
+                <artifactId>bcprov-jdk15on</artifactId>
+                <version>${bouncycastle.version}</version>
+                <scope>test</scope>
+            </dependency>
+            <dependency>
+                <groupId>org.bouncycastle</groupId>
+                <artifactId>bcmail-jdk15on</artifactId>
+                <version>${bouncycastle.version}</version>
+                <scope>test</scope>
+            </dependency>
+
+            <dependency>
+                <groupId>org.apache.felix</groupId>
+                <artifactId>org.apache.felix.framework</artifactId>
+                <version>${felix.framework.version}</version>
+                <scope>test</scope>
+            </dependency>
+
+            <dependency>
+                <groupId>org.apache.felix</groupId>
+                <artifactId>org.apache.felix.eventadmin</artifactId>
+                <version>${felix.eventadmin.version}</version>
+                <scope>test</scope>
+            </dependency>
+
+            <dependency>
+                <groupId>org.apache.felix</groupId>
+                <artifactId>org.apache.felix.framework.security</artifactId>
+                <version>${felix.framework.security.version}</version>
+                <scope>test</scope>
+            </dependency>
+
+            <dependency>
+                <groupId>jakarta.json.bind</groupId>
+                <artifactId>jakarta.json.bind-api</artifactId>
+                <version>${jsonb.api.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>org.eclipse</groupId>
+                <artifactId>yasson</artifactId>
+                <version>${yasson.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>com.google.code.gson</groupId>
+                <artifactId>gson</artifactId>
+                <version>${gson.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>io.opentracing</groupId>
+                <artifactId>opentracing-api</artifactId>
+                <version>${opentracing.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>io.opentracing</groupId>
+                <artifactId>opentracing-util</artifactId>
+                <version>${opentracing.version}</version>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+    <repositories>
+        <repository>
+            <id>central</id>
+            <url>https://repo1.maven.org/maven2</url>
+            <releases>
+                <checksumPolicy>fail</checksumPolicy>
+            </releases>
+        </repository>
+        <repository>
+            <id>central-portal-snapshots</id>
+            <url>https://central.sonatype.com/repository/maven-snapshots</url>
+            <releases>
+                <enabled>false</enabled>
+            </releases>
+            <snapshots>
+                <enabled>true</enabled>
+                <checksumPolicy>fail</checksumPolicy>
+            </snapshots>
+        </repository>
+    </repositories>
 
     <build>
         <pluginManagement>
@@ -785,25 +1611,24 @@
                             <configuration>
                                 <ruleSet>
                                     <rules>
+                                        <!--
+                                            Helidon 27 and later follow the JDK version, need that JDK (27 needs Java 27)
+                                            and dropped MicroProfile. Ignore them while GlassFish targets Java 21.
+                                            A groupId without wildcards also matches its subgroups (io.helidon.common, ...);
+                                            a "*" would lose to the catch-all rule above.
+                                        -->
                                         <rule>
-                                            <!-- Don't update to experimental releases -->
+                                            <groupId>io.helidon</groupId>
                                             <ignoreVersions>
                                                 <ignoreVersion>
-                                                    <type>regex</type>
-                                                    <version>.*-M.*</version>
+                                                    <type>range</type>
+                                                    <!-- 27-alpha is the lowest 27 version, so this also covers the 27 milestones -->
+                                                    <version>[27-alpha,)</version>
                                                 </ignoreVersion>
-                                                <ignoreVersion>
-                                                    <type>regex</type>
-                                                    <version>.*-alpha.*</version>
-                                                </ignoreVersion>
-                                                <ignoreVersion>
-                                                    <type>regex</type>
-                                                    <version>.*-beta.*</version>
-                                                </ignoreVersion>
-                                                <ignoreVersion>
-                                                    <type>regex</type>
-                                                    <version>.*(-RC|rc).*</version>
-                                                </ignoreVersion>
+                                            </ignoreVersions>
+                                        </rule>
+                                        <rule>
+                                            <ignoreVersions>
                                                 <ignoreVersion>
                                                     <type>regex</type>
                                                     <version>.*payara.*</version>
@@ -843,7 +1668,7 @@
             <plugin>
                 <groupId>org.codehaus.mojo</groupId>
                 <artifactId>flatten-maven-plugin</artifactId>
-                <version>1.8.0</version>
+                <version>1.10.1</version>
                 <configuration>
                     <updatePomFile>true</updatePomFile>
                     <flattenMode>resolveCiFriendliesOnly</flattenMode>
@@ -968,6 +1793,127 @@
             </extension>
         </extensions>
     </build>
+
+    <reporting>
+        <excludeDefaults>true</excludeDefaults>
+        <plugins>
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>findbugs-maven-plugin</artifactId>
+                <version>${findbugs.mvn.plugin.version}</version>
+                <reportSets>
+                    <reportSet>
+                        <configuration>
+                            <skip>${findbugs.skip}</skip>
+                            <threshold>${findbugs.threshold}</threshold>
+                            <excludeFilterFile>${findbugs.exclude}</excludeFilterFile>
+                            <findbugsXmlWithMessages>true</findbugsXmlWithMessages>
+                            <!-- findbugs detector configuration -->
+                            <jvmArgs>-Dfindbugs.glassfish.logging.validLoggerPrefixes=${findbugs.glassfish.logging.validLoggerPrefixes}</jvmArgs>
+                            <plugins>
+                                <plugin>
+                                    <groupId>org.glassfish.findbugs</groupId>
+                                    <artifactId>findbugs-logging-detectors</artifactId>
+                                    <version>${findbugs.glassfish.version}</version>
+                                </plugin>
+                            </plugins>
+                        </configuration>
+                        <reports>
+                            <report>findbugs</report>
+                        </reports>
+                    </reportSet>
+                </reportSets>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-javadoc-plugin</artifactId>
+                <version>${javadoc.mvn.plugin.version}</version>
+                <!-- Run this plugin report sets only in the main Jersey pom -->
+                <inherited>false</inherited>
+                <configuration>
+                    <doctitle>Jersey ${jersey.version} API Documentation</doctitle>
+                    <windowtitle>Jersey ${jersey.version} API</windowtitle>
+                    <bottom>
+                        <![CDATA[Copyright &#169; 2007-2024,
+                            <a href="http://www.oracle.com">Oracle</a>
+                            and/or its affiliates.
+                            All Rights Reserved. Use is subject to license terms.]]>
+                    </bottom>
+                    <excludePackageNames>
+                        com.sun.ws.rs.ext:*.examples.*:*.innate:*.innate.*:*.tests:*.tests.*
+                    </excludePackageNames>
+                    <links>
+                        <link>https://jakartaee.github.io/rest/apidocs/</link>
+                        <link>https://eclipse-ee4j.github.io/glassfish-hk2/apidocs/</link>
+                    </links>
+                    <doclint>none</doclint>
+                    <sourceFileExcludes>
+                        <fileExclude>module-info.java</fileExclude>
+                    </sourceFileExcludes>
+                </configuration>
+                <reportSets>
+                    <reportSet>
+                        <reports>
+                            <report>aggregate</report>
+                        </reports>
+                    </reportSet>
+                </reportSets>
+            </plugin>
+
+            <!--plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-report-plugin</artifactId>
+                <version>2.12</version>
+            </plugin-->
+            <!--plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>cobertura-maven-plugin</artifactId>
+                <version>2.4</version>
+                <configuration>
+                    <formats>
+                        <format>xml</format>
+                        <format>html</format>
+                    </formats>
+                </configuration>
+            </plugin-->
+
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-jxr-plugin</artifactId>
+                <version>${jxr.mvn.plugin.version}</version>
+                <reportSets>
+                    <reportSet>
+                        <reports>
+                            <report>jxr</report>
+                        </reports>
+                    </reportSet>
+                    <reportSet>
+                        <!-- Run this report set only in the main Jersey pom -->
+                        <inherited>false</inherited>
+                        <reports>
+                            <report>aggregate</report>
+                        </reports>
+                    </reportSet>
+                </reportSets>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-checkstyle-plugin</artifactId>
+                <version>${checkstyle.mvn.plugin.version}</version>
+                <configuration>
+                    <configLocation>etc/config/checkstyle.xml</configLocation>
+                    <suppressionsLocation>etc/config/checkstyle-suppressions.xml</suppressionsLocation>
+                </configuration>
+                <reportSets>
+                    <reportSet>
+                        <reports>
+                            <report>checkstyle</report>
+                        </reports>
+                    </reportSet>
+                </reportSets>
+            </plugin>
+        </plugins>
+    </reporting>
 
     <profiles>
         <profile>
@@ -1371,7 +2317,7 @@
                     <plugin>
                         <groupId>org.owasp</groupId>
                         <artifactId>dependency-check-maven</artifactId>
-                        <version>12.1.1</version>
+                        <version>12.2.2</version>
                         <!-- mvn -Pscan org.owasp:dependency-check-maven:check -->
                         <executions>
                             <execution>
@@ -1385,962 +2331,4 @@
             </build>
         </profile>
     </profiles>
-
-    <reporting>
-        <excludeDefaults>true</excludeDefaults>
-        <plugins>
-            <plugin>
-                <groupId>org.codehaus.mojo</groupId>
-                <artifactId>findbugs-maven-plugin</artifactId>
-                <version>${findbugs.mvn.plugin.version}</version>
-                <reportSets>
-                    <reportSet>
-                        <configuration>
-                            <skip>${findbugs.skip}</skip>
-                            <threshold>${findbugs.threshold}</threshold>
-                            <excludeFilterFile>${findbugs.exclude}</excludeFilterFile>
-                            <findbugsXmlWithMessages>true</findbugsXmlWithMessages>
-                            <!-- findbugs detector configuration -->
-                            <jvmArgs>-Dfindbugs.glassfish.logging.validLoggerPrefixes=${findbugs.glassfish.logging.validLoggerPrefixes}</jvmArgs>
-                            <plugins>
-                                <plugin>
-                                    <groupId>org.glassfish.findbugs</groupId>
-                                    <artifactId>findbugs-logging-detectors</artifactId>
-                                    <version>${findbugs.glassfish.version}</version>
-                                </plugin>
-                            </plugins>
-                        </configuration>
-                        <reports>
-                            <report>findbugs</report>
-                        </reports>
-                    </reportSet>
-                </reportSets>
-            </plugin>
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-javadoc-plugin</artifactId>
-                <version>${javadoc.mvn.plugin.version}</version>
-                <!-- Run this plugin report sets only in the main Jersey pom -->
-                <inherited>false</inherited>
-                <configuration>
-                    <doctitle>Jersey ${jersey.version} API Documentation</doctitle>
-                    <windowtitle>Jersey ${jersey.version} API</windowtitle>
-                    <bottom>
-                        <![CDATA[Copyright &#169; 2007-2024,
-                            <a href="http://www.oracle.com">Oracle</a>
-                            and/or its affiliates.
-                            All Rights Reserved. Use is subject to license terms.]]>
-                    </bottom>
-                    <excludePackageNames>
-                        com.sun.ws.rs.ext:*.examples.*:*.innate:*.innate.*:*.tests:*.tests.*
-                    </excludePackageNames>
-                    <links>
-                        <link>https://jakartaee.github.io/rest/apidocs/</link>
-                        <link>https://eclipse-ee4j.github.io/glassfish-hk2/apidocs/</link>
-                    </links>
-                    <doclint>none</doclint>
-                    <sourceFileExcludes>
-                        <fileExclude>module-info.java</fileExclude>
-                    </sourceFileExcludes>
-                </configuration>
-                <reportSets>
-                    <reportSet>
-                        <reports>
-                            <report>aggregate</report>
-                        </reports>
-                    </reportSet>
-                </reportSets>
-            </plugin>
-
-            <!--plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-surefire-report-plugin</artifactId>
-                <version>2.12</version>
-            </plugin-->
-            <!--plugin>
-                <groupId>org.codehaus.mojo</groupId>
-                <artifactId>cobertura-maven-plugin</artifactId>
-                <version>2.4</version>
-                <configuration>
-                    <formats>
-                        <format>xml</format>
-                        <format>html</format>
-                    </formats>
-                </configuration>
-            </plugin-->
-
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-jxr-plugin</artifactId>
-                <version>${jxr.mvn.plugin.version}</version>
-                <reportSets>
-                    <reportSet>
-                        <reports>
-                            <report>jxr</report>
-                        </reports>
-                    </reportSet>
-                    <reportSet>
-                        <!-- Run this report set only in the main Jersey pom -->
-                        <inherited>false</inherited>
-                        <reports>
-                            <report>aggregate</report>
-                        </reports>
-                    </reportSet>
-                </reportSets>
-            </plugin>
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-checkstyle-plugin</artifactId>
-                <version>${checkstyle.mvn.plugin.version}</version>
-                <configuration>
-                    <configLocation>etc/config/checkstyle.xml</configLocation>
-                    <suppressionsLocation>etc/config/checkstyle-suppressions.xml</suppressionsLocation>
-                </configuration>
-                <reportSets>
-                    <reportSet>
-                        <reports>
-                            <report>checkstyle</report>
-                        </reports>
-                    </reportSet>
-                </reportSets>
-            </plugin>
-        </plugins>
-    </reporting>
-
-    <modules>
-        <module>archetypes</module>
-        <module>bom</module>
-        <module>connectors</module>
-        <module>containers</module>
-
-        <module>core-common</module>
-        <module>core-server</module>
-        <module>core-client</module>
-
-        <module>ext</module>
-        <module>incubator</module>
-        <module>inject</module>
-        <module>media</module>
-        <module>security</module>
-    </modules>
-
-    <dependencyManagement>
-        <dependencies>
-            <dependency>
-                <groupId>jakarta.ws.rs</groupId>
-                <artifactId>jakarta.ws.rs-api</artifactId>
-                <version>${jaxrs.api.impl.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>jakarta.annotation</groupId>
-                <artifactId>jakarta.annotation-api</artifactId>
-                <version>${jakarta.annotation.version}</version>
-            </dependency>
-
-            <dependency>
-                <groupId>jakarta.enterprise</groupId>
-                <artifactId>jakarta.enterprise.cdi-api</artifactId>
-                <version>${cdi.api.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>jakarta.interceptor</groupId>
-                <artifactId>jakarta.interceptor-api</artifactId>
-                <version>${jakarta.interceptor.version}</version>
-            </dependency>
-
-            <dependency>
-                <groupId>jakarta.transaction</groupId>
-                <artifactId>jakarta.transaction-api</artifactId>
-                <version>${jta.api.version}</version>
-            </dependency>
-
-            <dependency>
-                <groupId>jakarta.activation</groupId>
-                <artifactId>jakarta.activation-api</artifactId>
-                <version>${jakarta.activation-api.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>jakarta.servlet</groupId>
-                <artifactId>jakarta.servlet-api</artifactId>
-                <version>${servlet6.version}</version>
-            </dependency>
-
-            <dependency>
-                <groupId>org.eclipse.angus</groupId>
-                <artifactId>angus-activation</artifactId>
-                <version>${jakarta.activation.version}</version>
-            </dependency>
-
-            <dependency>
-                <groupId>org.glassfish.hk2</groupId>
-                <artifactId>hk2-locator</artifactId>
-                <version>${hk2.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.glassfish.hk2</groupId>
-                <artifactId>hk2-utils</artifactId>
-                <version>${hk2.version}</version>
-            </dependency>
-
-            <dependency>
-                <groupId>org.glassfish.hk2</groupId>
-                <artifactId>hk2-api</artifactId>
-                <version>${hk2.version}</version>
-                <exclusions>
-                    <exclusion>
-                        <groupId>jakarta.inject</groupId>
-                        <artifactId>jakarta.inject-api</artifactId>
-                    </exclusion>
-                </exclusions>
-            </dependency>
-            <dependency>
-                <groupId>org.glassfish.hk2</groupId>
-                <artifactId>class-model</artifactId>
-                <version>${hk2.version}</version>
-                <exclusions>
-                    <exclusion>
-                        <groupId>org.ow2.asm</groupId>
-                        <artifactId>*</artifactId>
-                    </exclusion>
-                </exclusions>
-            </dependency>
-            <dependency>
-                <groupId>org.glassfish.hk2</groupId>
-                <artifactId>osgi-resource-locator</artifactId>
-                <version>3.0.0</version>
-            </dependency>
-            <dependency>
-                <groupId>jakarta.inject</groupId>
-                <artifactId>jakarta.inject-api</artifactId>
-                <version>${jakarta.inject.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.glassfish.hk2.external</groupId>
-                <artifactId>aopalliance-repackaged</artifactId>
-                <version>${hk2.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.javassist</groupId>
-                <artifactId>javassist</artifactId>
-                <version>${javassist.version}</version>
-            </dependency>
-
-            <dependency>
-                <groupId>org.glassfish.grizzly</groupId>
-                <artifactId>grizzly-http-server</artifactId>
-                <version>${grizzly2.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.glassfish.grizzly</groupId>
-                <artifactId>grizzly-http2</artifactId>
-                <version>${grizzly2.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.glassfish.grizzly</groupId>
-                <artifactId>grizzly-http-servlet</artifactId>
-                <version>${grizzly2.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.glassfish.grizzly</groupId>
-                <artifactId>grizzly-websockets</artifactId>
-                <version>${grizzly2.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.glassfish.grizzly</groupId>
-                <artifactId>connection-pool</artifactId>
-                <version>${grizzly2.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.glassfish.grizzly</groupId>
-                <artifactId>grizzly-http-client</artifactId>
-                <version>${grizzly.client.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.glassfish.grizzly</groupId>
-                <artifactId>grizzly-npn-api</artifactId>
-                <version>${grizzly.npn.version}</version>
-            </dependency>
-
-            <dependency>
-                <groupId>io.netty</groupId>
-                <artifactId>netty-all</artifactId>
-                <version>${netty.version}</version>
-            </dependency>
-
-            <dependency>
-                <groupId>org.apache.httpcomponents.client5</groupId>
-                <artifactId>httpclient5</artifactId>
-                <version>${httpclient5.version}</version>
-            </dependency>
-
-            <dependency>
-                <groupId>org.eclipse.jetty</groupId>
-                <artifactId>jetty-util</artifactId>
-                <version>${jetty.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.eclipse.jetty</groupId>
-                <artifactId>jetty-client</artifactId>
-                <version>${jetty.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.eclipse.jetty.http2</groupId>
-                <artifactId>jetty-http2-client</artifactId>
-                <version>${jetty.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.eclipse.jetty.http2</groupId>
-                <artifactId>jetty-http2-client-transport</artifactId>
-                <version>${jetty.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.eclipse.jetty</groupId>
-                <artifactId>jetty-server</artifactId>
-                <version>${jetty.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.eclipse.jetty</groupId>
-                <artifactId>jetty-security</artifactId>
-                <version>${jetty.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.eclipse.jetty.http2</groupId>
-                <artifactId>jetty-http2-server</artifactId>
-                <version>${jetty.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.eclipse.jetty</groupId>
-                <artifactId>jetty-alpn-conscrypt-server</artifactId>
-                <version>${jetty.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.eclipse.jetty.ee11</groupId>
-                <artifactId>jetty-ee11-webapp</artifactId>
-                <version>${jetty.version}</version>
-            </dependency>
-
-            <dependency>
-                <groupId>org.codehaus.jettison</groupId>
-                <artifactId>jettison</artifactId>
-                <version>${jettison.version}</version>
-                <exclusions>
-                    <exclusion>
-                        <groupId>stax</groupId>
-                        <artifactId>stax-api</artifactId>
-                    </exclusion>
-                </exclusions>
-            </dependency>
-
-            <dependency>
-                <groupId>jakarta.xml.bind</groupId>
-                <artifactId>jakarta.xml.bind-api</artifactId>
-                <version>${jakarta.jaxb.api.version}</version>
-            </dependency>
-
-            <dependency>
-                <groupId>com.sun.xml.bind</groupId>
-                <artifactId>jaxb-impl</artifactId>
-                <version>${jaxb.ri.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.sun.xml.bind</groupId>
-                <artifactId>jaxb-osgi</artifactId>
-                <version>${jaxb.ri.version}</version>
-            </dependency>
-
-            <dependency>
-                <groupId>org.eclipse.persistence</groupId>
-                <artifactId>org.eclipse.persistence.moxy</artifactId>
-                <version>${moxy.version}</version>
-            </dependency>
-
-            <dependency>
-                <groupId>jakarta.persistence</groupId>
-                <artifactId>jakarta.persistence-api</artifactId>
-                <version>${jakarta.persistence.version}</version>
-                <scope>provided</scope>
-            </dependency>
-
-            <dependency>
-                <groupId>jakarta.ejb</groupId>
-                <artifactId>jakarta.ejb-api</artifactId>
-                <version>${ejb.version}</version>
-                <scope>provided</scope>
-            </dependency>
-
-            <dependency>
-                <groupId>com.fasterxml.jackson.jaxrs</groupId>
-                <artifactId>jackson-jaxrs-json-provider</artifactId>
-                <version>${jackson.version}</version>
-            </dependency>
-
-            <dependency>
-                <groupId>com.fasterxml.jackson.jaxrs</groupId>
-                <artifactId>jackson-jaxrs-base</artifactId>
-                <version>${jackson.version}</version>
-            </dependency>
-
-            <dependency>
-                <groupId>com.fasterxml.jackson.core</groupId>
-                <artifactId>jackson-core</artifactId>
-                <version>${jackson.version}</version>
-            </dependency>
-
-            <dependency>
-                <groupId>com.fasterxml.jackson.core</groupId>
-                <artifactId>jackson-databind</artifactId>
-                <version>${jackson.version}</version>
-            </dependency>
-
-            <dependency>
-                <groupId>com.fasterxml.jackson.core</groupId>
-                <artifactId>jackson-annotations</artifactId>
-                <version>${jackson.annotation.version}</version>
-            </dependency>
-
-            <dependency>
-                <groupId>com.fasterxml.jackson.module</groupId>
-                <artifactId>jackson-module-jaxb-annotations</artifactId>
-                <version>${jackson.version}</version>
-            </dependency>
-
-            <dependency>
-                <groupId>com.fasterxml.jackson.module</groupId>
-                <artifactId>jackson-module-jakarta-xmlbind-annotations</artifactId>
-                <version>${jackson.version}</version>
-            </dependency>
-
-            <dependency>
-                <groupId>tools.jackson.jakarta.rs</groupId>
-                <artifactId>jackson-jakarta-rs-json-provider</artifactId>
-                <version>${jackson3.version}</version>
-            </dependency>
-
-            <dependency>
-                <groupId>tools.jackson.jakarta.rs</groupId>
-                <artifactId>jackson-jakarta-rs-base</artifactId>
-                <version>${jackson3.version}</version>
-            </dependency>
-
-            <dependency>
-                <groupId>tools.jackson.core</groupId>
-                <artifactId>jackson-core</artifactId>
-                <version>${jackson3.version}</version>
-            </dependency>
-
-            <dependency>
-                <groupId>tools.jackson.core</groupId>
-                <artifactId>jackson-databind</artifactId>
-                <version>${jackson3.version}</version>
-            </dependency>
-
-            <dependency>
-                <groupId>tools.jackson.module</groupId>
-                <artifactId>jackson-module-jakarta-xmlbind-annotations</artifactId>
-                <version>${jackson3.version}</version>
-            </dependency>
-
-            <dependency>
-                <groupId>tools.jackson.module</groupId>
-                <artifactId>jackson-module-no-ctor-deser</artifactId>
-                <version>${jackson3.version}</version>
-                <scope>test</scope>
-            </dependency>
-            <dependency>
-                <groupId>tools.jackson.module</groupId>
-                <artifactId>jackson-module-mrbean</artifactId>
-                <version>${jackson3.version}</version>
-                <scope>test</scope>
-            </dependency>
-
-            <dependency>
-                <groupId>xerces</groupId>
-                <artifactId>xercesImpl</artifactId>
-                <version>${xerces.version}</version>
-            </dependency>
-
-            <dependency>
-                <groupId>org.osgi</groupId>
-                <artifactId>org.osgi.core</artifactId>
-                <version>${osgi.version}</version>
-                <scope>provided</scope>
-            </dependency>
-
-            <dependency>
-                <groupId>org.osgi</groupId>
-                <artifactId>org.osgi.compendium</artifactId>
-                <version>${osgi.compendium.version}</version>
-                <scope>provided</scope>
-            </dependency>
-
-            <dependency>
-                <groupId>org.osgi</groupId>
-                <artifactId>org.osgi.service.cm</artifactId>
-                <version>${osgi.service.cm.version}</version>
-                <scope>provided</scope>
-            </dependency>
-
-            <!-- HV OSGi dependencies. -->
-            <dependency>
-                <groupId>com.fasterxml</groupId>
-                <artifactId>classmate</artifactId>
-                <version>${fasterxml.classmate.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>jakarta.el</groupId>
-                <artifactId>jakarta.el-api</artifactId>
-                <version>${jakarta.el.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.glassfish.expressly</groupId>
-                <artifactId>expressly</artifactId>
-                <version>${jakarta.el.impl.version}</version>
-            </dependency>
-
-            <dependency>
-                <groupId>jakarta.json</groupId>
-                <artifactId>jakarta.json-api</artifactId>
-                <version>${jakarta.jsonp.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.eclipse.parsson</groupId>
-                <artifactId>parsson</artifactId>
-                <version>${jsonp.ri.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.eclipse.parsson</groupId>
-                <artifactId>parsson-media</artifactId>
-                <version>${jsonp.jaxrs.version}</version>
-            </dependency>
-
-            <dependency>
-                <groupId>org.hibernate.validator</groupId>
-                <artifactId>hibernate-validator</artifactId>
-                <version>${validation.impl.version}</version>
-            </dependency>
-
-            <dependency>
-                <groupId>org.hibernate.validator</groupId>
-                <artifactId>hibernate-validator-cdi</artifactId>
-                <version>${validation.impl.version}</version>
-            </dependency>
-
-            <dependency>
-                <groupId>org.ops4j.pax.web</groupId>
-                <artifactId>pax-web-jetty-bundle</artifactId>
-                <version>${pax.web.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.ops4j.pax.web</groupId>
-                <artifactId>pax-web-extender-war</artifactId>
-                <version>${pax.web.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.openjdk.jmh</groupId>
-                <artifactId>jmh-core</artifactId>
-                <version>${jmh.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.openjdk.jmh</groupId>
-                <artifactId>jmh-generator-annprocess</artifactId>
-                <version>${jmh.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.esotericsoftware</groupId>
-                <artifactId>kryo</artifactId>
-                <version>${kryo.version}</version>
-            </dependency>
-
-            <dependency>
-                <groupId>commons-logging</groupId>
-                <artifactId>commons-logging</artifactId>
-                <version>${commons.logging.version}</version>
-            </dependency>
-
-            <!-- Weld -->
-            <dependency>
-                <groupId>org.jboss.weld</groupId>
-                <artifactId>weld-api</artifactId>
-                <version>${weld.api.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.jboss.weld.se</groupId>
-                <artifactId>weld-se-core</artifactId>
-                <version>${weld.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.jboss.weld.servlet</groupId>
-                <artifactId>weld-servlet</artifactId>
-                <version>${weld.version}</version>
-            </dependency>
-
-            <dependency>
-                <groupId>jakarta.validation</groupId>
-                <artifactId>jakarta.validation-api</artifactId>
-                <version>${jakarta.validation.api.version}</version>
-            </dependency>
-
-            <!-- Test scope -->
-
-            <dependency>
-                <groupId>org.ops4j.pax.exam</groupId>
-                <artifactId>pax-exam</artifactId>
-                <version>${pax.exam.version}</version>
-                <scope>test</scope>
-            </dependency>
-
-            <dependency>
-                <groupId>org.ops4j.pax.exam</groupId>
-                <artifactId>pax-exam-junit4</artifactId>
-                <version>${pax.exam.version}</version>
-                <scope>test</scope>
-            </dependency>
-
-            <dependency>
-                <groupId>org.ops4j.pax.exam</groupId>
-                <artifactId>pax-exam-container-forked</artifactId>
-                <version>${pax.exam.version}</version>
-                <scope>test</scope>
-            </dependency>
-
-            <dependency>
-                <groupId>org.ops4j.pax.exam</groupId>
-                <artifactId>pax-exam-junit-extender-impl</artifactId>
-                <version>1.2.4</version>
-                <scope>test</scope>
-            </dependency>
-
-            <dependency>
-                <groupId>org.ops4j.pax.exam</groupId>
-                <artifactId>pax-exam-link-mvn</artifactId>
-                <version>${pax.exam.version}</version>
-                <scope>test</scope>
-            </dependency>
-
-            <dependency>
-                <groupId>org.junit</groupId>
-                <artifactId>junit-bom</artifactId>
-                <version>${junit5.version}</version>
-                <type>pom</type>
-                <scope>import</scope>
-            </dependency>
-            <dependency>
-                <groupId>org.testng</groupId>
-                <artifactId>testng</artifactId>
-                <version>${testng.version}</version>
-                <scope>test</scope>
-            </dependency>
-            <dependency>
-                <groupId>org.assertj</groupId>
-                <artifactId>assertj-core</artifactId>
-                <version>3.27.7</version>
-                <scope>test</scope>
-            </dependency>
-
-            <dependency>
-                <groupId>org.awaitility</groupId>
-                <artifactId>awaitility</artifactId>
-                <version>4.3.0</version>
-                <scope>test</scope>
-            </dependency>
-
-            <dependency>
-                <groupId>org.hamcrest</groupId>
-                <artifactId>hamcrest</artifactId>
-                <version>${hamcrest.version}</version>
-                <scope>test</scope>
-            </dependency>
-            <dependency>
-                <groupId>org.jmockit</groupId>
-                <artifactId>jmockit</artifactId>
-                <version>${jmockit.version}</version>
-                <scope>test</scope>
-            </dependency>
-            <dependency>
-                <groupId>org.mockito</groupId>
-                <artifactId>mockito-core</artifactId>
-                <version>${mockito.version}</version>
-                <scope>test</scope>
-            </dependency>
-            <dependency>
-                <groupId>org.xmlunit</groupId>
-                <artifactId>xmlunit-core</artifactId>
-                <version>${xmlunit.version}</version>
-                <scope>test</scope>
-            </dependency>
-            <dependency>
-                <groupId>org.bouncycastle</groupId>
-                <artifactId>bcprov-jdk15on</artifactId>
-                <version>${bouncycastle.version}</version>
-                <scope>test</scope>
-            </dependency>
-            <dependency>
-                <groupId>org.bouncycastle</groupId>
-                <artifactId>bcmail-jdk15on</artifactId>
-                <version>${bouncycastle.version}</version>
-                <scope>test</scope>
-            </dependency>
-
-            <dependency>
-                <groupId>org.apache.felix</groupId>
-                <artifactId>org.apache.felix.framework</artifactId>
-                <version>${felix.framework.version}</version>
-                <scope>test</scope>
-            </dependency>
-
-            <dependency>
-                <groupId>org.apache.felix</groupId>
-                <artifactId>org.apache.felix.eventadmin</artifactId>
-                <version>${felix.eventadmin.version}</version>
-                <scope>test</scope>
-            </dependency>
-
-            <dependency>
-                <groupId>org.apache.felix</groupId>
-                <artifactId>org.apache.felix.framework.security</artifactId>
-                <version>${felix.framework.security.version}</version>
-                <scope>test</scope>
-            </dependency>
-
-            <dependency>
-                <groupId>jakarta.json.bind</groupId>
-                <artifactId>jakarta.json.bind-api</artifactId>
-                <version>${jsonb.api.version}</version>
-            </dependency>
-
-            <dependency>
-                <groupId>org.eclipse</groupId>
-                <artifactId>yasson</artifactId>
-                <version>${yasson.version}</version>
-            </dependency>
-
-            <dependency>
-                <groupId>com.google.code.gson</groupId>
-                <artifactId>gson</artifactId>
-                <version>${gson.version}</version>
-            </dependency>
-
-            <dependency>
-                <groupId>io.opentracing</groupId>
-                <artifactId>opentracing-api</artifactId>
-                <version>${opentracing.version}</version>
-            </dependency>
-
-            <dependency>
-                <groupId>io.opentracing</groupId>
-                <artifactId>opentracing-util</artifactId>
-                <version>${opentracing.version}</version>
-            </dependency>
-        </dependencies>
-    </dependencyManagement>
-
-    <properties>
-        <revision>4.0.99-SNAPSHOT</revision>
-        <!-- 17+ Can be used for testing, 21+ for releases -->
-        <java.version.min>17</java.version.min>
-        <archetype.mvn.plugin.version>3.4.0</archetype.mvn.plugin.version>
-
-        <findbugs.skip>false</findbugs.skip>
-        <findbugs.threshold>Low</findbugs.threshold>
-        <!-- the exclude file cannot be here directly, as FindBugs would interpret the path as relative to
-        each module; the default exclude filter file is at etc/config/findbugs-exclude.xml -->
-        <findbugs.exclude />
-        <findbugs.glassfish.logging.validLoggerPrefixes>
-            jakarta.enterprise
-        </findbugs.glassfish.logging.validLoggerPrefixes>
-        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
-        <skip.tests>false</skip.tests>
-        <xdk.absolute.path />
-        <surefire.security.argline />
-        <surefire.coverage.argline />
-        <surefire.maxmem.argline>1024</surefire.maxmem.argline>
-        <failsafe.coverage.argline />
-        <server.coverage.argline>${failsafe.coverage.argline}</server.coverage.argline>
-
-        <!-- Versions of Maven plugins -->
-        <antrun.mvn.plugin.version>3.1.0</antrun.mvn.plugin.version>
-        <mvn.ant.version>1.10.18</mvn.ant.version>
-        <assembly.mvn.plugin.version>3.7.1</assembly.mvn.plugin.version>
-        <clean.mvn.plugin.version>3.5.0</clean.mvn.plugin.version>
-        <enforcer.mvn.plugin.version>3.6.3</enforcer.mvn.plugin.version>
-        <exec.mvn.plugin.version>3.6.3</exec.mvn.plugin.version>
-        <buildhelper.mvn.plugin.version>3.6.2</buildhelper.mvn.plugin.version>
-        <buildnumber.mvn.plugin.version>3.2.1</buildnumber.mvn.plugin.version>
-        <checkstyle.mvn.plugin.version>3.6.0</checkstyle.mvn.plugin.version>
-        <checkstyle.version>10.26.1</checkstyle.version>
-        <compiler.mvn.plugin.version>3.16.0</compiler.mvn.plugin.version>
-        <!-- Applies automatically to several plugins: compiler, javadoc -->
-        <maven.compiler.release>17</maven.compiler.release>
-        <!-- Used by Jenkins to compile with 21 but test with 17 too -->
-        <skipCompileMain>false</skipCompileMain>
-
-        <cyclonedx.mvn.plugin.version>2.8.1</cyclonedx.mvn.plugin.version>
-        <dependency.mvn.plugin.version>3.8.1</dependency.mvn.plugin.version>
-        <deploy.mvn.plugin.version>3.1.4</deploy.mvn.plugin.version>
-        <ear.mvn.plugin.version>3.4.0</ear.mvn.plugin.version>
-        <felix.mvn.plugin.version>6.2.0</felix.mvn.plugin.version>
-        <findbugs.mvn.plugin.version>3.0.5</findbugs.mvn.plugin.version>
-        <gfembedded.mvn.plugin.version>5.1</gfembedded.mvn.plugin.version>
-        <install.mvn.plugin.version>3.1.4</install.mvn.plugin.version>
-        <istack.mvn.plugin.version>4.2.0</istack.mvn.plugin.version>
-        <jar.mvn.plugin.version>3.4.2</jar.mvn.plugin.version>
-        <javadoc.mvn.plugin.version>3.11.2</javadoc.mvn.plugin.version>
-        <jxr.mvn.plugin.version>3.6.0</jxr.mvn.plugin.version>
-        <paxexam.mvn.plugin.version>1.2.4</paxexam.mvn.plugin.version>
-        <project.info.reports.mvn.plugin.version>3.9.0</project.info.reports.mvn.plugin.version>
-        <resources.mvn.plugin.version>3.3.1</resources.mvn.plugin.version>
-        <shade.mvn.plugin.version>3.6.0</shade.mvn.plugin.version>
-        <source.mvn.plugin.version>3.3.1</source.mvn.plugin.version>
-        <surefire.mvn.plugin.version>3.6.0</surefire.mvn.plugin.version>
-        <failsafe.mvn.plugin.version>${surefire.mvn.plugin.version}</failsafe.mvn.plugin.version>
-        <war.mvn.plugin.version>3.4.0</war.mvn.plugin.version>
-        <wiremock.mvn.plugin.version>2.11.0</wiremock.mvn.plugin.version>
-        <xml.mvn.plugin.version>1.1.0</xml.mvn.plugin.version>
-        <harness.testing.mvn.plugin.version>3.5.1</harness.testing.mvn.plugin.version>
-        <!-- END of Versions of Maven plugins -->
-
-        <!-- Dependency versions -->
-        <jersey.version>${project.version}</jersey.version>
-        <arquillian.version>1.10.2.Final</arquillian.version>
-        <arquillian.weld.version>4.0.0.Final</arquillian.weld.version> <!-- 3.0.2.Final fails microprofile TCK tests -->
-        <!-- asm is now source integrated - keeping this property to see the version -->
-        <!-- see core-server/src/main/java/jersey/repackaged/asm/.. -->
-        <asm.version>9.10.1</asm.version>
-        <!--required for spring (ext) modules integration -->
-        <aspectj.weaver.version>1.9.25.1</aspectj.weaver.version>
-        <bouncycastle.version>1.70</bouncycastle.version>
-        <commons.codec.version>1.18.0</commons.codec.version>
-        <commons.logging.version>1.4.0</commons.logging.version>
-        <fasterxml.classmate.version>1.7.3</fasterxml.classmate.version>
-        <felix.eventadmin.version>1.6.4</felix.eventadmin.version>
-        <felix.framework.security.version>2.8.4</felix.framework.security.version>
-        <felix.framework.version>7.0.5</felix.framework.version>
-        <findbugs.glassfish.version>1.7</findbugs.glassfish.version>
-        <freemarker.version>2.3.35</freemarker.version>
-        <gae.version>2.0.39</gae.version>
-        <groovy.version>5.1.3</groovy.version>
-        <gson.version>2.14.0</gson.version>
-
-        <jaeger.version>1.8.1</jaeger.version>
-        <org.codehaus.gmavenplus.version>4.3.1</org.codehaus.gmavenplus.version>
-
-        <!-- micrometer -->
-        <micrometer.version>1.17.1</micrometer.version>
-        <micrometer-tracing.version>1.7.1</micrometer-tracing.version>
-        <micrometer-semconv.version>1.44.0</micrometer-semconv.version>
-
-        <!-- microprofile -->
-        <!-- 3.1.2 changed module name and helidon 4.5.5 requires the old one. -->
-        <microprofile.config.version>3.0.3</microprofile.config.version>
-        <microprofile.rest.client3.version>3.0.1</microprofile.rest.client3.version>
-        <microprofile.rest.client.version>4.0</microprofile.rest.client.version>
-        <helidon.config.version>4.5.5</helidon.config.version>
-        <helidon.container.version>4.5.5</helidon.container.version>
-        <helidon3.connector.version>3.2.21</helidon3.connector.version>
-        <helidon.connector.version>${helidon.container.version}</helidon.connector.version>
-        <smallrye.config.version>3.18.3</smallrye.config.version>
-
-        <guava.version>33.7.2-jre</guava.version>
-        <hamcrest.version>3.0</hamcrest.version>
-        <xmlunit.version>2.14.0</xmlunit.version>
-        <httpclient.version>4.5.14</httpclient.version>
-        <httpclient5.version>5.6.4</httpclient5.version>
-        <jackson.version>2.22.3</jackson.version>
-        <jackson3.version>3.2.3</jackson3.version>
-        <jackson.annotation.version>2.22</jackson.annotation.version>
-        <javassist.version>3.33.0-GA</javassist.version>
-        <jettison.version>1.5.7</jettison.version>
-        <jboss.vfs.version>3.3.2.Final</jboss.vfs.version>
-        <jboss.logging.version>3.6.3.Final</jboss.logging.version>
-        <jmh.version>1.37</jmh.version>
-        <jmockit.version>1.50</jmockit.version>
-        <junit4.version>4.13.2</junit4.version>
-        <junit5.version>5.14.4</junit5.version>
-        <junit-platform-suite.version>1.14.4</junit-platform-suite.version>
-        <junit-platform-suite.legacy.version>1.10.0</junit-platform-suite.legacy.version>
-        <kryo.version>4.0.3</kryo.version>
-        <mockito.version>4.11.0</mockito.version> <!-- CQ 17673 -->
-        <mustache.version>0.9.14</mustache.version>
-        <netty.version>4.2.18.Final</netty.version>
-        <opentracing.version>0.33.0</opentracing.version>
-        <osgi.version>6.0.0</osgi.version>
-        <osgi.framework.version>1.10.0</osgi.framework.version>
-        <osgi.compendium.version>5.0.0</osgi.compendium.version>
-        <osgi.service.cm.version>1.6.1</osgi.service.cm.version>
-        <pax.exam.version>4.14.0</pax.exam.version>
-        <pax.exam.legacy.version>4.14.0</pax.exam.legacy.version>
-        <pax.web.version>0.8.1</pax.web.version>
-        <pax.url.aether.version>2.7.1</pax.url.aether.version>
-        <pax.logging.api.version>2.3.5</pax.logging.api.version>
-        <reactive.streams.version>1.0.4</reactive.streams.version>
-        <rxjava.version>1.3.8</rxjava.version>
-        <rxjava2.version>2.2.21</rxjava2.version>
-
-        <servlet4.version>4.0.4</servlet4.version>
-        <servlet6.version>6.1.0</servlet6.version>
-
-        <slf4j.version>2.0.20</slf4j.version>
-        <spring6.version>6.2.19</spring6.version>
-        <testng.version>7.12.0</testng.version>
-        <testng6.version>6.14.3</testng6.version>
-        <thymeleaf.version>3.1.5.RELEASE</thymeleaf.version>
-        <weld.api.version>6.0.Final</weld.api.version>
-        <weld.version>6.0.4.Final</weld.version>
-        <validation.impl.version>8.0.5.Final</validation.impl.version>
-        <wiremock.jetty9.version>2.27.2</wiremock.jetty9.version>
-        <wiremock.jetty11.version>3.10.0</wiremock.jetty11.version> <!-- Do not update, newer versions fail jersey-rest-client-tck -->
-        <xerces.version>2.12.2</xerces.version>
-
-        <!-- Graal VM       -->
-        <graalvm.version>20.3.17</graalvm.version>
-
-        <cdi.api.version>4.1.0</cdi.api.version>
-        <cdi.osgi.version>jakarta.enterprise.*;version="[4.0,5)"</cdi.osgi.version>
-        <ejb.version>4.0.1</ejb.version>
-        <grizzly2.version>4.1.0</grizzly2.version>
-        <grizzly.client.version>1.16</grizzly.client.version>
-        <grizzly.npn.version>2.0.1</grizzly.npn.version>
-        <hk2.version>4.0.3</hk2.version>
-        <hk2.osgi.version>org.glassfish.hk2.*;version="[4.0,5)"</hk2.osgi.version>
-        <hk2.jvnet.osgi.version>org.jvnet.hk2.*;version="[4.0,5)"</hk2.jvnet.osgi.version>
-        <jsp.version>4.0.0</jsp.version>
-        <jstl.version>3.0.2</jstl.version>
-        <jta.api.version>2.0.1</jta.api.version>
-        <istack.commons.runtime.version>4.2.0</istack.commons.runtime.version>
-        <jakarta.activation-api.version>2.1.4</jakarta.activation-api.version>
-        <jakarta.activation.version>2.0.3</jakarta.activation.version>
-        <!-- org.hibernate.validator has lookup limitation up to the 6 version of EL API-->
-        <jakarta.el.version>5.0.1</jakarta.el.version> <!-- el6 does not work with OSGi with expressly 5 -->
-        <!-- org.hibernate.validator has lookup limitation up to the 6 version of EL IMPL -->
-        <jakarta.el.impl.version>5.0.0</jakarta.el.impl.version> <!-- EE11 expressly 6 does not work with EE10 BV 8.0.1 (OSGi) -->
-        <jakarta.annotation.osgi.version>jakarta.annotation.*;version="[3.0,4)"</jakarta.annotation.osgi.version>
-        <jakarta.annotation.version>3.0.0</jakarta.annotation.version>
-        <jakarta.decorator.osgi.version>jakarta.decorator.*;version="[4.0,5)"</jakarta.decorator.osgi.version> <!-- CDI -->
-        <jakarta.inject.version>2.0.1</jakarta.inject.version>
-        <jakarta.interceptor.version>2.2.0</jakarta.interceptor.version>
-        <jakarta.jsonp.version>2.1.3</jakarta.jsonp.version>
-        <jakarta.persistence.version>3.2.0</jakarta.persistence.version>
-        <jakarta.validation.api.version>3.1.1</jakarta.validation.api.version>
-        <jakarta.jaxb.api.version>4.0.5</jakarta.jaxb.api.version>
-        <jaxb.ri.version>4.0.9</jaxb.ri.version>
-        <jaxrs.api.spec.version>4.0.0</jaxrs.api.spec.version>
-        <jaxrs.api.impl.version>4.0.0</jaxrs.api.impl.version>
-        <jakarta.rest.osgi.version>jakarta.ws.rs;version="[3.1,5)",jakarta.ws.rs.client;version="[3.1,5)",jakarta.ws.rs.container;version="[3.1,5)",jakarta.ws.rs.core;version="[3.1,5)",jakarta.ws.rs.ext;version="[3.1,5)",jakarta.ws.rs.sse;version="[3.1,5)"</jakarta.rest.osgi.version>
-        <jetty.osgi.version>org.eclipse.jetty.*;version="[11,15)"</jetty.osgi.version>
-        <jetty.version>12.1.13</jetty.version>
-        <jetty9.version>9.4.58.v20250814</jetty9.version>
-        <jetty.servlet.api.version>5.0.2</jetty.servlet.api.version>
-        <jetty11.version>11.0.26</jetty11.version>
-        <jetty.plugin.version>12.1.13</jetty.plugin.version>
-        <jsonb.api.version>3.0.3</jsonb.api.version>
-        <jsonp.ri.version>1.1.9</jsonp.ri.version>
-        <jsonp.jaxrs.version>1.1.9</jsonp.jaxrs.version>
-        <moxy.version>5.0.2</moxy.version>
-        <moxy.asm.version>9.10.0</moxy.asm.version>
-        <yasson.version>3.0.5</yasson.version>
-
-        <javax.annotation.version>1.3.2</javax.annotation.version> <!--Deprecated, used only for @generated annotation in perf tests -->
-        <mimepull.version>1.11.0</mimepull.version>
-    </properties>
 </project>

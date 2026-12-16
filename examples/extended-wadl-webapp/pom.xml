@@ -12,20 +12,19 @@
 -->
 
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
-
     <modelVersion>4.0.0</modelVersion>
 
     <parent>
         <groupId>org.glassfish.jersey.examples</groupId>
         <artifactId>webapp-example-parent</artifactId>
-        <relativePath>../webapp-example-parent/pom.xml</relativePath>
         <version>${revision}</version>
+        <relativePath>../webapp-example-parent/pom.xml</relativePath>
     </parent>
 
     <artifactId>extended-wadl-webapp</artifactId>
-    <name>jersey-examples-extended-wadl-webapp</name>
     <packaging>war</packaging>
 
+    <name>jersey-examples-extended-wadl-webapp</name>
     <description>Extended WADL example.</description>
 
     <dependencies>
@@ -82,8 +81,8 @@
         <dependency>
             <groupId>org.ops4j.pax.tinybundles</groupId>
             <artifactId>tinybundles</artifactId>
-            <scope>test</scope>
             <version>2.0.0</version>
+            <scope>test</scope>
         </dependency>
         <dependency>
             <groupId>org.ops4j.pax.exam</groupId>
@@ -149,7 +148,7 @@
             <plugin>
                 <groupId>org.codehaus.mojo</groupId>
                 <artifactId>jaxb2-maven-plugin</artifactId>
-                <version>3.2.0</version>
+                <version>3.3.0</version>
                 <executions>
                     <execution>
                         <id>xjc</id>
@@ -188,7 +187,6 @@
                         <artifactId>jaxb-impl</artifactId>
                         <version>${jaxb.ri.version}</version>
                     </dependency>
-
                 </dependencies>
             </plugin>
             <!-- Extended Wadl Config: javadoc plugin generates resourcedoc.xml during the compilation using doclet.
@@ -324,7 +322,7 @@
                 <plugin>
                     <groupId>org.jvnet.jaxb2.maven2</groupId>
                     <artifactId>maven-jaxb2-plugin</artifactId>
-                    <version>0.14.0</version>
+                    <version>0.15.3</version>
                     <configuration>
                         <verbose>false</verbose>
                     </configuration>

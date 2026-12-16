@@ -22,9 +22,13 @@
 
     <artifactId>server-async-standalone-client</artifactId>
     <packaging>jar</packaging>
-    <name>jersey-examples-server-async-standalone-client</name>
 
+    <name>jersey-examples-server-async-standalone-client</name>
     <description>Standalone Jersey JAX-RS asynchronous server-side processing example client.</description>
+
+    <properties>
+        <maven.test.skip>true</maven.test.skip>
+    </properties>
 
     <dependencies>
         <dependency>
@@ -129,9 +133,4 @@
             </build>
         </profile>
     </profiles>
-
-    <properties>
-        <maven.test.skip>true</maven.test.skip>
-    </properties>
-
 </project>

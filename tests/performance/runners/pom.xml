@@ -29,8 +29,8 @@
     <groupId>org.glassfish.jersey.tests.performance.runners</groupId>
     <artifactId>project</artifactId>
     <packaging>pom</packaging>
-    <name>jersey-tests-performance-runners</name>
 
+    <name>jersey-tests-performance-runners</name>
     <description>
         Performance test runners.
     </description>

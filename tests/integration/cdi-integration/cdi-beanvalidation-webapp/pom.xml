@@ -19,6 +19,7 @@
 
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
+
     <parent>
         <groupId>org.glassfish.jersey.tests.integration.cdi</groupId>
         <artifactId>cdi-integration-project</artifactId>
@@ -27,8 +28,8 @@
 
     <artifactId>cdi-beanvalidation-webapp</artifactId>
     <packaging>war</packaging>
-    <name>jersey-tests-cdi-beanvalidation-webapp</name>
 
+    <name>jersey-tests-cdi-beanvalidation-webapp</name>
     <description>Jersey CDI/Bean Validation test web application</description>
 
     <properties>
@@ -83,13 +84,25 @@
         <dependency>
             <groupId>org.jboss.weld.se</groupId>
             <artifactId>weld-se-core</artifactId>
-<!--            <scope>provided</scope>-->
+            <!--            <scope>provided</scope>-->
+            <exclusions>
+                <exclusion>
+                    <groupId>org.jboss.logging</groupId>
+                    <artifactId>jboss-logging</artifactId>
+                </exclusion>
+            </exclusions>
         </dependency>
         <dependency>
             <groupId>org.jboss.weld.environment</groupId>
             <artifactId>weld-environment-common</artifactId>
             <version>${weld.version}</version>
-<!--            <scope>provided</scope>-->
+            <!--            <scope>provided</scope>-->
+            <exclusions>
+                <exclusion>
+                    <groupId>org.jboss.logging</groupId>
+                    <artifactId>jboss-logging</artifactId>
+                </exclusion>
+            </exclusions>
         </dependency>
         <dependency>
             <groupId>org.slf4j</groupId>
@@ -144,6 +157,10 @@
         </dependency>
     </dependencies>
 
+    <build>
+        <finalName>${project.artifactId}</finalName>
+    </build>
+
     <profiles>
         <profile>
             <id>run-external-tests</id>
@@ -169,7 +186,4 @@
             </properties>
         </profile>
     </profiles>
-    <build>
-        <finalName>${project.artifactId}</finalName>
-    </build>
 </project>

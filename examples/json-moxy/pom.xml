@@ -22,8 +22,8 @@
 
     <artifactId>json-moxy</artifactId>
     <packaging>jar</packaging>
-    <name>jersey-examples-json-moxy</name>
 
+    <name>jersey-examples-json-moxy</name>
     <description>Jersey JSON with MOXy example.</description>
 
     <dependencies>
@@ -93,5 +93,4 @@
             </build>
         </profile>
     </profiles>
-
 </project>

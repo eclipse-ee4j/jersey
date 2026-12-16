@@ -28,8 +28,8 @@
 
     <artifactId>jersey-2421</artifactId>
     <packaging>war</packaging>
-    <name>jersey-tests-integration-jersey-2421</name>
 
+    <name>jersey-tests-integration-jersey-2421</name>
     <description>Client integration test - JERSEY-2421 - MultiPartFeature requires jersey-server to be on the class-path</description>
 
     <dependencies>
@@ -62,5 +62,4 @@
             </plugin>
         </plugins>
     </build>
-
 </project>

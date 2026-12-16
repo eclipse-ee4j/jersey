@@ -28,8 +28,8 @@
 
     <artifactId>jersey-test-framework-provider-netty</artifactId>
     <packaging>jar</packaging>
-    <name>jersey-test-framework-provider-netty</name>
 
+    <name>jersey-test-framework-provider-netty</name>
     <description>Jersey Test Framework - Netty container</description>
 
     <dependencies>
@@ -66,12 +66,12 @@
         <dependency>
             <groupId>org.bouncycastle</groupId>
             <artifactId>bcpkix-jdk18on</artifactId>
-            <version>1.86</version>
+            <version>1.87</version>
         </dependency>
         <dependency>
             <groupId>com.google.protobuf</groupId>
             <artifactId>protobuf-java</artifactId>
-            <version>4.36.2</version>
+            <version>4.37.0</version>
         </dependency>
         <dependency>
             <groupId>com.google.protobuf.nano</groupId>

@@ -28,8 +28,8 @@
 
     <artifactId>jersey-cdi2-se</artifactId>
     <packaging>jar</packaging>
-    <name>jersey-inject-cdi2-se</name>
 
+    <name>jersey-inject-cdi2-se</name>
     <description>CDI 4 SE InjectionManager implementation</description>
 
     <properties>
@@ -120,7 +120,6 @@
                 <filtering>true</filtering>
             </resource>
         </resources>
-
         <plugins>
             <plugin>
                 <groupId>com.sun.istack</groupId>

@@ -28,8 +28,8 @@
 
     <artifactId>jersey-container-jetty-servlet</artifactId>
     <packaging>jar</packaging>
-    <name>jersey-container-jetty-servlet</name>
 
+    <name>jersey-container-jetty-servlet</name>
     <description>Jetty Servlet Container</description>
 
     <dependencies>

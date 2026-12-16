@@ -28,8 +28,8 @@
 
     <artifactId>e2e-core-common</artifactId>
     <packaging>jar</packaging>
-    <name>jersey-tests-e2e-core-common</name>
 
+    <name>jersey-tests-e2e-core-common</name>
     <description>Jersey E2E Core-Common tests</description>
 
     <dependencies>

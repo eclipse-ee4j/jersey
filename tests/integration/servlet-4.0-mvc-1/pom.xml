@@ -28,8 +28,8 @@
 
     <artifactId>servlet-4.0-mvc-1</artifactId>
     <packaging>war</packaging>
-    <name>jersey-tests-integration-servlet-4.0-mvc-1</name>
 
+    <name>jersey-tests-integration-servlet-4.0-mvc-1</name>
     <description>Servlet integration test - servlet-2.5-mvc-4 - filter - MVC - jersey.config.servlet.JspTemplatesBasePath</description>
 
     <dependencies>

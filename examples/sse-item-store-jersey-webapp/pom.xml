@@ -12,21 +12,24 @@
 -->
 
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
-
     <modelVersion>4.0.0</modelVersion>
 
     <parent>
         <groupId>org.glassfish.jersey.examples</groupId>
         <artifactId>webapp-example-parent</artifactId>
-        <relativePath>../webapp-example-parent/pom.xml</relativePath>
         <version>${revision}</version>
+        <relativePath>../webapp-example-parent/pom.xml</relativePath>
     </parent>
 
     <artifactId>sse-item-store-jersey-webapp</artifactId>
     <packaging>war</packaging>
-    <name>jersey-examples-sse-item-store-jersey-webapp</name>
 
+    <name>jersey-examples-sse-item-store-jersey-webapp</name>
     <description>Jersey SSE API-based item store example.</description>
+
+    <properties>
+        <jersey.config.test.container.port>8080</jersey.config.test.container.port>
+    </properties>
 
     <dependencies>
         <dependency>
@@ -90,8 +93,4 @@
             </build>
         </profile>
     </profiles>
-
-    <properties>
-        <jersey.config.test.container.port>8080</jersey.config.test.container.port>
-    </properties>
 </project>

@@ -28,9 +28,16 @@
 
     <artifactId>servlet-3-gf-async</artifactId>
     <packaging>war</packaging>
-    <name>jersey-tests-integration-servlet-3-gf-async</name>
 
+    <name>jersey-tests-integration-servlet-3-gf-async</name>
     <description>Servlet (GF) integration test - servlet-3-gf-async - configured via jax-rs application annotated with @jakarta.ws.rs.ApplicationPath</description>
+
+    <properties>
+        <failOnMissingWebXml>false</failOnMissingWebXml>
+        <skipTests>true</skipTests>
+        <testContainerFactory>org.glassfish.jersey.test.external.ExternalTestContainerFactory</testContainerFactory>
+        <testContainerPort>8080</testContainerPort>
+    </properties>
 
     <dependencies>
         <dependency>
@@ -61,10 +68,4 @@
             </plugin>
         </plugins>
     </build>
-    <properties>
-        <failOnMissingWebXml>false</failOnMissingWebXml>
-        <skipTests>true</skipTests>
-        <testContainerFactory>org.glassfish.jersey.test.external.ExternalTestContainerFactory</testContainerFactory>
-        <testContainerPort>8080</testContainerPort>
-    </properties>
 </project>

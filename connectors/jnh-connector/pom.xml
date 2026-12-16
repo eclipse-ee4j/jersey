@@ -17,20 +17,19 @@
 
 -->
 
-<project xmlns="http://maven.apache.org/POM/4.0.0"
-         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
     <parent>
-        <artifactId>project</artifactId>
         <groupId>org.glassfish.jersey.connectors</groupId>
+        <artifactId>project</artifactId>
         <version>${revision}</version>
     </parent>
-    <modelVersion>4.0.0</modelVersion>
 
     <artifactId>jersey-jnh-connector</artifactId>
     <packaging>jar</packaging>
-    <name>jersey-connectors-jnh</name>
 
+    <name>jersey-connectors-jnh</name>
     <description>Jersey Client Transport via java.net.http.HttpClient introduced in Java 11</description>
 
     <properties>
@@ -107,5 +106,4 @@
             </plugin>
         </plugins>
     </build>
-
 </project>

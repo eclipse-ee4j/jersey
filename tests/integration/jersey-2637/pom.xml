@@ -28,8 +28,8 @@
 
     <artifactId>jersey-2637</artifactId>
     <packaging>war</packaging>
-    <name>jersey-tests-integration-jersey-2637</name>
 
+    <name>jersey-tests-integration-jersey-2637</name>
     <description>
         Servlet integration test - JERSEY-2637 - sensitive params can be exposed in logs even for POST requests.
     </description>
@@ -68,5 +68,4 @@
             </plugin>
         </plugins>
     </build>
-
 </project>

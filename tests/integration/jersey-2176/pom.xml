@@ -28,8 +28,8 @@
 
     <artifactId>jersey-2176</artifactId>
     <packaging>war</packaging>
-    <name>jersey-tests-integration-jersey-2176</name>
 
+    <name>jersey-tests-integration-jersey-2176</name>
     <description>Servlet integration test - JERSEY-2176 - Problems with calling close() and flush()
         methods on underlying output stream.</description>
 
@@ -67,5 +67,4 @@
             </plugin>
         </plugins>
     </build>
-
 </project>

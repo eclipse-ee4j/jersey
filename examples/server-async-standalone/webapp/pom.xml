@@ -12,7 +12,6 @@
 -->
 
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
-
     <modelVersion>4.0.0</modelVersion>
 
     <parent>
@@ -23,8 +22,8 @@
 
     <artifactId>server-async-standalone-webapp</artifactId>
     <packaging>war</packaging>
-    <name>jersey-examples-server-async-standalone-webapp</name>
 
+    <name>jersey-examples-server-async-standalone-webapp</name>
     <description>Standalone Jersey JAX-RS asynchronous server-side processing example web application.</description>
 
     <dependencies>
@@ -52,5 +51,4 @@
             </build>
         </profile>
     </profiles>
-
 </project>

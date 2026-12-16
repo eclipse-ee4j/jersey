@@ -22,8 +22,8 @@
 
     <artifactId>server-sent-events-jersey</artifactId>
     <packaging>jar</packaging>
-    <name>jersey-examples-server-sent-events-jersey</name>
 
+    <name>jersey-examples-server-sent-events-jersey</name>
     <description>Jersey Server-Sent Events example.</description>
 
     <dependencies>
@@ -73,5 +73,4 @@
             </build>
         </profile>
     </profiles>
-
 </project>

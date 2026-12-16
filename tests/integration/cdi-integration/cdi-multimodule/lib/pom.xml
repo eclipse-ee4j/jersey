@@ -29,6 +29,7 @@
 
     <artifactId>cdi-multimodule-lib</artifactId>
     <packaging>jar</packaging>
+
     <name>jersey-tests-integration-cdi-multimodule-lib</name>
 
     <dependencies>
@@ -65,5 +66,4 @@
             </plugin>
         </plugins>
     </build>
-
 </project>

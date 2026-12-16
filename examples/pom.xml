@@ -12,7 +12,6 @@
 -->
 
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
-
     <modelVersion>4.0.0</modelVersion>
 
     <parent>
@@ -21,6 +20,12 @@
         <version>${revision}</version>
     </parent>
 
+    <groupId>org.glassfish.jersey.examples</groupId>
+    <artifactId>project</artifactId>
+    <packaging>pom</packaging>
+
+    <name>jersey-examples</name>
+    <description>Jersey examples</description>
     <licenses>
         <license>
             <name>Eclipse Distribution License v. 1.0</name>
@@ -43,13 +48,6 @@
                       jQuery Barcode plugin 0.3, KineticJS v4.7.1</comments>
         </license>
     </licenses>
-
-    <groupId>org.glassfish.jersey.examples</groupId>
-    <artifactId>project</artifactId>
-    <packaging>pom</packaging>
-    <name>jersey-examples</name>
-
-    <description>Jersey examples</description>
 
     <modules>
         <module>assemblies</module>
@@ -143,6 +141,14 @@
 
     <build>
         <finalName>${project.artifactId}</finalName>
+        <resources>
+            <resource>
+                <directory>${project.basedir}/src/main/resources</directory>
+            </resource>
+            <resource>
+                <directory>${project.build.directory}/legal</directory>
+            </resource>
+        </resources>
         <pluginManagement>
             <plugins>
                 <plugin>
@@ -273,14 +279,6 @@
                 </plugin>
             </plugins>
         </pluginManagement>
-        <resources>
-            <resource>
-                <directory>${project.basedir}/src/main/resources</directory>
-            </resource>
-            <resource>
-                <directory>${project.build.directory}/legal</directory>
-            </resource>
-        </resources>
     </build>
 
     <profiles>
@@ -295,5 +293,4 @@
             </modules>
         </profile>
     </profiles>
-
 </project>

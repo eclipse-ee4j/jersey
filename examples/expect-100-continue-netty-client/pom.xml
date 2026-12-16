@@ -19,13 +19,15 @@
         <version>${revision}</version>
     </parent>
 
-
-
     <artifactId>jersey-example-expect-100-continue-netty-client</artifactId>
     <packaging>jar</packaging>
-    <name>jersey-example-expect-100-continue-netty-client</name>
 
+    <name>jersey-example-expect-100-continue-netty-client</name>
     <description>Jersey example for Expect: 100-continue header usage with netty connector.</description>
+
+    <properties>
+        <mainClass>org.glassfish.jersey.examples.expect100continue.netty.connector.SocketServer</mainClass>
+    </properties>
 
     <dependencies>
 
@@ -33,7 +35,6 @@
             <groupId>org.glassfish.jersey.connectors</groupId>
             <artifactId>jersey-netty-connector</artifactId>
         </dependency>
-
     </dependencies>
 
     <build>
@@ -57,7 +58,6 @@
             </plugin>
 
             <!-- Run the application using "mvn jetty:run" -->
-
         </plugins>
     </build>
 
@@ -84,8 +84,4 @@
             </build>
         </profile>
     </profiles>
-
-    <properties>
-        <mainClass>org.glassfish.jersey.examples.expect100continue.netty.connector.SocketServer</mainClass>
-    </properties>
 </project>

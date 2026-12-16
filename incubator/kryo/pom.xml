@@ -28,8 +28,8 @@
 
     <groupId>org.glassfish.jersey.media</groupId>
     <artifactId>jersey-media-kryo</artifactId>
-    <name>jersey-media-kryo</name>
 
+    <name>jersey-media-kryo</name>
     <description>
         Jersey/JAX-RS Message Body Writer and Reader using Kryo serialization framework
     </description>
@@ -89,7 +89,6 @@
                 <directory>${project.build.directory}/legal</directory>
             </resource>
         </resources>
-
         <plugins>
             <plugin>
                 <groupId>org.apache.felix</groupId>

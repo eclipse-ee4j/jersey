@@ -28,8 +28,8 @@
 
     <artifactId>jersey-4949</artifactId>
     <packaging>war</packaging>
-    <name>jersey-tests-integration-jersey-4949</name>
 
+    <name>jersey-tests-integration-jersey-4949</name>
     <description>Servlet integration test - JERSEY-4949 - Encoded Jetty Path</description>
 
     <dependencies>
@@ -71,5 +71,4 @@
             </plugin>
         </plugins>
     </build>
-
 </project>

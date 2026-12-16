@@ -27,31 +27,14 @@
     </parent>
 
     <artifactId>e2e-jdk-specifics</artifactId>
-    <name>jersey-tests-e2e-specifics</name>
     <packaging>jar</packaging>
 
+    <name>jersey-tests-e2e-specifics</name>
     <description>Jersey E2E tests for testing JDK 17+ specifics</description>
 
     <properties>
         <http.patch.addopens>--add-opens java.base/java.net=ALL-UNNAMED</http.patch.addopens>
     </properties>
-
-    <build>
-        <plugins>
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-surefire-plugin</artifactId>
-                <configuration>
-                    <forkCount>1</forkCount>
-                    <reuseForks>false</reuseForks>
-                    <enableAssertions>false</enableAssertions>
-                    <argLine>
-                        ${http.patch.addopens}
-                    </argLine>
-                </configuration>
-            </plugin>
-        </plugins>
-    </build>
 
     <dependencies>
         <dependency>
@@ -78,4 +61,20 @@
         </dependency>
     </dependencies>
 
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <configuration>
+                    <forkCount>1</forkCount>
+                    <reuseForks>false</reuseForks>
+                    <enableAssertions>false</enableAssertions>
+                    <argLine>
+                        ${http.patch.addopens}
+                    </argLine>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
 </project>

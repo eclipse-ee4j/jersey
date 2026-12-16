@@ -22,8 +22,8 @@
 
     <artifactId>jaxrs-types-injection</artifactId>
     <packaging>jar</packaging>
-    <name>jersey-examples-jaxrs-types-injection</name>
 
+    <name>jersey-examples-jaxrs-types-injection</name>
     <description>Jersey JAX-RS types injection example.</description>
 
     <dependencies>
@@ -76,5 +76,4 @@
             </build>
         </profile>
     </profiles>
-
 </project>

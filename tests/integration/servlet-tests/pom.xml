@@ -28,8 +28,8 @@
 
     <artifactId>servlet-tests</artifactId>
     <packaging>war</packaging>
-    <name>jersey-tests-integration-servlet-tests</name>
 
+    <name>jersey-tests-integration-servlet-tests</name>
     <description>Set of smaller unrelated servlet-specific tests.</description>
 
     <dependencies>
@@ -68,5 +68,4 @@
             </plugin>
         </plugins>
     </build>
-
 </project>

@@ -28,8 +28,8 @@
 
     <artifactId>jersey-2704</artifactId>
     <packaging>war</packaging>
-    <name>jersey-tests-integration-jersey-2704</name>
 
+    <name>jersey-tests-integration-jersey-2704</name>
     <description>
         This test is to verify if ServiceLocator can be configured within the server context
         in such a way that Jersey can use it as a parent ServiceLocator in the WebComponent.
@@ -68,5 +68,4 @@
             </plugin>
         </plugins>
     </build>
-
 </project>

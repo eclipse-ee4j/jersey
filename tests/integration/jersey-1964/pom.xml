@@ -28,8 +28,8 @@
 
     <artifactId>jersey-1964</artifactId>
     <packaging>war</packaging>
-    <name>jersey-tests-integration-jersey-1964</name>
 
+    <name>jersey-tests-integration-jersey-1964</name>
     <description>Servlet integration test - JERSEY-1964 - NPE with Jersey 1 + Jackson 2 JAX-RS JSON provider</description>
 
     <dependencies>
@@ -74,5 +74,4 @@
             </plugin>
         </plugins>
     </build>
-
 </project>

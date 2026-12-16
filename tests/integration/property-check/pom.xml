@@ -28,9 +28,10 @@
 
     <artifactId>property-check</artifactId>
     <packaging>jar</packaging>
-    <name>jersey-tests-integration-property-check</name>
 
+    <name>jersey-tests-integration-property-check</name>
     <description>Property overlapping/duplicate check test</description>
+
     <!--
     Note that whenever new *Properties.java file is created, it has to be added in the test source file
     in order to be checked for duplicates/overlapping.
@@ -97,8 +98,8 @@
         <dependency>
             <groupId>com.google.guava</groupId>
             <artifactId>guava</artifactId>
-            <scope>test</scope>
             <version>${guava.version}</version>
+            <scope>test</scope>
         </dependency>
     </dependencies>
 

@@ -28,8 +28,8 @@
 
     <artifactId>jersey-2846</artifactId>
     <packaging>war</packaging>
-    <name>jersey-tests-integration-jersey-2846</name>
 
+    <name>jersey-tests-integration-jersey-2846</name>
     <description>
         Reproducer of JERSEY-2846. This test makes sure that temporary files created via mimepull (and moved by Jersey) library
         are deleted right after the request processing (either successful or unsuccessful) and not when the JVM is shut down.
@@ -68,5 +68,4 @@
             </plugin>
         </plugins>
     </build>
-
 </project>

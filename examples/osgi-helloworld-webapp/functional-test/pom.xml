@@ -12,7 +12,6 @@
 -->
 
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
-
     <modelVersion>4.0.0</modelVersion>
 
     <parent>
@@ -24,15 +23,20 @@
     <groupId>org.glassfish.jersey.examples.osgi-helloworld-webapp</groupId>
     <artifactId>functional-test</artifactId>
     <packaging>pom</packaging>
+
     <name>jersey-examples-osgi-helloworld-webapp-test</name>
+
+    <properties>
+        <surefire.security.argline>-Dfelix.policy=${project.build.directory}/test-classes/felix.policy -Druntime.policy=${project.build.directory}/test-classes/runtime.policy</surefire.security.argline>
+    </properties>
 
     <dependencies>
         <!-- example war bundle -->
         <dependency>
             <groupId>org.glassfish.jersey.examples.osgi-helloworld-webapp</groupId>
             <artifactId>war-bundle</artifactId>
-            <type>war</type>
             <version>${project.version}</version>
+            <type>war</type>
             <scope>test</scope>
         </dependency>
 
@@ -263,9 +267,4 @@
             </build>
         </profile>
     </profiles>
-
-    <properties>
-        <surefire.security.argline>-Dfelix.policy=${project.build.directory}/test-classes/felix.policy -Druntime.policy=${project.build.directory}/test-classes/runtime.policy</surefire.security.argline>
-    </properties>
-
 </project>

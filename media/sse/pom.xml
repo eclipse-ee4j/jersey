@@ -28,11 +28,22 @@
 
     <artifactId>jersey-media-sse</artifactId>
     <packaging>jar</packaging>
-    <name>jersey-media-sse</name>
 
+    <name>jersey-media-sse</name>
     <description>
         Jersey Server Sent Events entity providers support module.
     </description>
+
+    <properties>
+        <surefire.coverage.argline>
+            --add-opens org.glassfish.jersey.core.common/org.glassfish.jersey.innate=ALL-UNNAMED
+            --add-opens org.glassfish.jersey.core.common/org.glassfish.jersey.innate.virtual=ALL-UNNAMED
+            --add-reads org.glassfish.jersey.media.sse=org.glassfish.jersey.inject.hk2
+            --add-opens org.glassfish.jersey.core.common/org.glassfish.jersey.innate.inject=ALL-UNNAMED
+            --add-exports org.glassfish.jersey.core.common/org.glassfish.jersey.innate.inject=ALL-UNNAMED
+            --add-modules=ALL-MODULE-PATH
+        </surefire.coverage.argline>
+    </properties>
 
     <dependencies>
         <dependency>
@@ -92,14 +103,4 @@
             </plugin>
         </plugins>
     </build>
-    <properties>
-        <surefire.coverage.argline>
-            --add-opens org.glassfish.jersey.core.common/org.glassfish.jersey.innate=ALL-UNNAMED
-            --add-opens org.glassfish.jersey.core.common/org.glassfish.jersey.innate.virtual=ALL-UNNAMED
-            --add-reads org.glassfish.jersey.media.sse=org.glassfish.jersey.inject.hk2
-            --add-opens org.glassfish.jersey.core.common/org.glassfish.jersey.innate.inject=ALL-UNNAMED
-            --add-exports org.glassfish.jersey.core.common/org.glassfish.jersey.innate.inject=ALL-UNNAMED
-            --add-modules=ALL-MODULE-PATH
-        </surefire.coverage.argline>
-    </properties>
 </project>

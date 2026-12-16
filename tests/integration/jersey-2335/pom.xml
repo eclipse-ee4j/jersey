@@ -28,8 +28,8 @@
 
     <artifactId>jersey-2335</artifactId>
     <packaging>war</packaging>
-    <name>jersey-tests-integration-jersey-2335</name>
 
+    <name>jersey-tests-integration-jersey-2335</name>
     <description>Servlet integration test - JERSEY-2335 - Providers do not get injected properly</description>
 
     <dependencies>
@@ -65,5 +65,4 @@
             </plugin>
         </plugins>
     </build>
-
 </project>

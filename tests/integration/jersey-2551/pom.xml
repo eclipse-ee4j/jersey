@@ -28,8 +28,8 @@
 
     <artifactId>jersey-2551</artifactId>
     <packaging>war</packaging>
-    <name>jersey-tests-integration-jersey-2551</name>
 
+    <name>jersey-tests-integration-jersey-2551</name>
     <description>Servlet integration test - JERSEY-2551 - Injections#generator field is hard coded to ServiceLocatorGeneratorImpl</description>
 
     <dependencies>
@@ -61,5 +61,4 @@
             </plugin>
         </plugins>
     </build>
-
 </project>

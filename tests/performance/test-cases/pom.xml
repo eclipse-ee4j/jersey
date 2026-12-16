@@ -29,8 +29,8 @@
     <groupId>org.glassfish.jersey.tests.performance.testcases</groupId>
     <artifactId>project</artifactId>
     <packaging>pom</packaging>
-    <name>jersey-tests-performance-testcase</name>
 
+    <name>jersey-tests-performance-testcase</name>
     <description>
         Performance test cases.
     </description>
@@ -92,5 +92,4 @@
             </plugins>
         </pluginManagement>
     </build>
-
 </project>

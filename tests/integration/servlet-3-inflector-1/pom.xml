@@ -28,8 +28,8 @@
 
     <artifactId>servlet-3-inflector-1</artifactId>
     <packaging>war</packaging>
-    <name>jersey-tests-integration-servlet-3-inflector-1</name>
 
+    <name>jersey-tests-integration-servlet-3-inflector-1</name>
     <description>
         Servlet integration test - servlet-3-inflector-1 - Check that inflectors in programmatically created resources are
         properly injected.

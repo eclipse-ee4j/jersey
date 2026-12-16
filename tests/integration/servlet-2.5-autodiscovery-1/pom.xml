@@ -28,8 +28,8 @@
 
     <artifactId>servlet-2.5-autodiscovery-1</artifactId>
     <packaging>war</packaging>
-    <name>jersey-tests-integration-servlet-2.5-autodiscovery-1</name>
 
+    <name>jersey-tests-integration-servlet-2.5-autodiscovery-1</name>
     <description>Servlet integration test - servlet-2.5-autodiscovery-1 - auto-discovery of UriConnegFilter</description>
 
     <dependencies>
@@ -61,5 +61,4 @@
             </plugin>
         </plugins>
     </build>
-
 </project>

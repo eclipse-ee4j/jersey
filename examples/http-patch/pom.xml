@@ -22,8 +22,8 @@
 
     <artifactId>http-patch</artifactId>
     <packaging>jar</packaging>
-    <name>jersey-examples-http-patch</name>
 
+    <name>jersey-examples-http-patch</name>
     <description>
         Jersey example for implementing generic PATCH support via JAX-RS reader interceptor.
         Taken from Gerard Davison's blog entry:
@@ -57,7 +57,7 @@
                     <groupId>com.fasterxml.jackson.core</groupId>
                     <artifactId>jackson-databind</artifactId>
                 </exclusion>
-            </exclusions> 
+            </exclusions>
         </dependency>
         <dependency>
             <groupId>com.fasterxml.jackson.core</groupId>
@@ -135,5 +135,4 @@
             </build>
         </profile>
     </profiles>
-
 </project>

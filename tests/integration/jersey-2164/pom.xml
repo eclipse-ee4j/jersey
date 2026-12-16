@@ -28,8 +28,8 @@
 
     <artifactId>jersey-2164</artifactId>
     <packaging>war</packaging>
-    <name>jersey-tests-integration-jersey-2164</name>
 
+    <name>jersey-tests-integration-jersey-2164</name>
     <description>Servlet integration test - JERSEY-2164 - Multi value http headers are not correctly read by the server</description>
 
     <dependencies>
@@ -61,5 +61,4 @@
             </plugin>
         </plugins>
     </build>
-
 </project>

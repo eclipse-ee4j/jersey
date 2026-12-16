@@ -28,9 +28,14 @@
 
     <artifactId>jersey-container-jdk-http</artifactId>
     <packaging>jar</packaging>
-    <name>jersey-container-jdk-http</name>
 
+    <name>jersey-container-jdk-http</name>
     <description>JDK Http Container</description>
+
+    <properties>
+        <!-- https://bugs.openjdk.java.net/browse/JDK-8211426 -->
+        <surefire.security.argline>-Djdk.tls.client.protocols=TLSv1.2</surefire.security.argline>
+    </properties>
 
     <dependencies>
         <dependency>
@@ -41,12 +46,18 @@
         <dependency>
             <groupId>jakarta.xml.bind</groupId>
             <artifactId>jakarta.xml.bind-api</artifactId>
-            <optional>true</optional>
             <scope>provided</scope>
+            <optional>true</optional>
         </dependency>
     </dependencies>
 
     <build>
+        <resources>
+            <resource>
+                <directory>${basedir}/src/main/resources</directory>
+                <filtering>true</filtering>
+            </resource>
+        </resources>
         <plugins>
             <plugin>
                 <groupId>com.sun.istack</groupId>
@@ -71,17 +82,5 @@
                 <artifactId>maven-surefire-plugin</artifactId>
             </plugin>
         </plugins>
-
-        <resources>
-            <resource>
-                <directory>${basedir}/src/main/resources</directory>
-                <filtering>true</filtering>
-            </resource>
-        </resources>
     </build>
-
-    <properties>
-        <!-- https://bugs.openjdk.java.net/browse/JDK-8211426 -->
-        <surefire.security.argline>-Djdk.tls.client.protocols=TLSv1.2</surefire.security.argline>
-    </properties>
 </project>

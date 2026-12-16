@@ -27,8 +27,8 @@
     </parent>
 
     <artifactId>jersey-mvc</artifactId>
-    <name>jersey-ext-mvc</name>
 
+    <name>jersey-ext-mvc</name>
     <description>
         Jersey extension module providing support for MVC.
     </description>

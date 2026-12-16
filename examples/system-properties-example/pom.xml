@@ -22,8 +22,8 @@
 
     <artifactId>system-properties-example</artifactId>
     <packaging>jar</packaging>
-    <name>jersey-examples-system-properties</name>
 
+    <name>jersey-examples-system-properties</name>
     <description>Jersey system properties example.</description>
 
     <dependencies>
@@ -74,5 +74,4 @@
             </build>
         </profile>
     </profiles>
-
 </project>

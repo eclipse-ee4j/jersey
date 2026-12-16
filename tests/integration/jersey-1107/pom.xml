@@ -28,8 +28,8 @@
 
     <artifactId>jersey-1107</artifactId>
     <packaging>war</packaging>
-    <name>jersey-tests-integration-jersey-1107</name>
 
+    <name>jersey-tests-integration-jersey-1107</name>
     <description>Servlet integration test - JERSEY-1107 - Thread gets stucked if no MessageBodyWriter is found in ApplicationHandler#writeResponse</description>
 
     <dependencies>
@@ -61,5 +61,4 @@
             </plugin>
         </plugins>
     </build>
-
 </project>

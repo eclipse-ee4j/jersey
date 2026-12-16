@@ -28,9 +28,13 @@
 
     <artifactId>jersey-2255</artifactId>
     <packaging>war</packaging>
-    <name>jersey-tests-integration-jersey-2255</name>
 
+    <name>jersey-tests-integration-jersey-2255</name>
     <description>Filtering hierarchy test - JERSEY-2255 - Entity Data Filtering should support inherited fields</description>
+
+    <properties>
+        <failsafe.coverage.argline>--add-opens org.eclipse.persistence.moxy/org.eclipse.persistence.jaxb.rs=org.glassfish.hk2.utilities  --add-modules=ALL-MODULE-PATH</failsafe.coverage.argline>
+    </properties>
 
     <dependencies>
         <dependency>
@@ -38,12 +42,12 @@
             <artifactId>jersey-container-servlet</artifactId>
         </dependency>
         <dependency>
-        	<groupId>org.glassfish.jersey.ext</groupId>
-        	<artifactId>jersey-entity-filtering</artifactId>
+          <groupId>org.glassfish.jersey.ext</groupId>
+          <artifactId>jersey-entity-filtering</artifactId>
         </dependency>
         <dependency>
-        	<groupId>org.glassfish.jersey.media</groupId>
-        	<artifactId>jersey-media-moxy</artifactId>
+          <groupId>org.glassfish.jersey.media</groupId>
+          <artifactId>jersey-media-moxy</artifactId>
         </dependency>
 
         <dependency>
@@ -80,7 +84,4 @@
             </plugin>
         </plugins>
     </build>
-    <properties>
-        <failsafe.coverage.argline>--add-opens org.eclipse.persistence.moxy/org.eclipse.persistence.jaxb.rs=org.glassfish.hk2.utilities  --add-modules=ALL-MODULE-PATH</failsafe.coverage.argline>
-    </properties>
 </project>

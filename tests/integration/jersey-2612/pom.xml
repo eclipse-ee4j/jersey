@@ -28,8 +28,8 @@
 
     <artifactId>jersey-2612</artifactId>
     <packaging>war</packaging>
-    <name>jersey-tests-integration-jersey-2612</name>
 
+    <name>jersey-tests-integration-jersey-2612</name>
     <description>Servlet integration test - JERSEY-2612 - SingleValueExtractor makes it impossible to support java.util.Optional (or Guava Optional).</description>
 
     <dependencies>
@@ -61,5 +61,4 @@
             </plugin>
         </plugins>
     </build>
-
 </project>

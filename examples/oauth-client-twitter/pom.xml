@@ -12,22 +12,23 @@
 -->
 
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
-    <parent>
-        <artifactId>project</artifactId>
-        <groupId>org.glassfish.jersey.examples</groupId>
-        <version>${revision}</version>
-    </parent>
     <modelVersion>4.0.0</modelVersion>
 
+    <parent>
+        <groupId>org.glassfish.jersey.examples</groupId>
+        <artifactId>project</artifactId>
+        <version>${revision}</version>
+    </parent>
+
     <artifactId>oauth-client-twitter</artifactId>
-    <name>jersey-examples-oauth1-client-twitter</name>
     <packaging>jar</packaging>
 
-
+    <name>jersey-examples-oauth1-client-twitter</name>
     <description>
         Twitter client using OAuth 1 support for Jersey that retrieves Tweets from the home timeline of a
         registered Twitter account.
     </description>
+
     <dependencies>
         <dependency>
             <groupId>org.glassfish.jersey.core</groupId>
@@ -62,7 +63,6 @@
         </dependency>
     </dependencies>
 
-
     <build>
         <plugins>
             <plugin>
@@ -88,5 +88,4 @@
             </build>
         </profile>
     </profiles>
-
 </project>

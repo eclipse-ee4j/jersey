@@ -28,8 +28,8 @@
 
     <artifactId>jersey-1883</artifactId>
     <packaging>war</packaging>
-    <name>jersey-tests-integration-jersey-1883</name>
 
+    <name>jersey-tests-integration-jersey-1883</name>
     <description>Servlet integration test - JERSEY-1883 - @PostConstruct method called twice on @Singleton</description>
 
     <dependencies>
@@ -61,5 +61,4 @@
             </plugin>
         </plugins>
     </build>
-
 </project>

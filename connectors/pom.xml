@@ -29,8 +29,8 @@
     <groupId>org.glassfish.jersey.connectors</groupId>
     <artifactId>project</artifactId>
     <packaging>pom</packaging>
-    <name>jersey-connectors</name>
 
+    <name>jersey-connectors</name>
     <description>Jersey client connection providers umbrella project module</description>
 
     <modules>
@@ -78,5 +78,4 @@
             <scope>test</scope>
         </dependency>
     </dependencies>
-
 </project>

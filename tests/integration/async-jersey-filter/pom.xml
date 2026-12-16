@@ -28,8 +28,8 @@
 
     <artifactId>async-jersey-filter</artifactId>
     <packaging>war</packaging>
-    <name>jersey-tests-integration-jersey-async-filter</name>
 
+    <name>jersey-tests-integration-jersey-async-filter</name>
     <description>
         This web project reproduces tickets:
         JERSEY-2730
@@ -85,5 +85,4 @@
             </plugin>
         </plugins>
     </build>
-
 </project>

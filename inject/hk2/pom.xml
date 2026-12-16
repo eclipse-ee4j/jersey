@@ -28,8 +28,8 @@
 
     <artifactId>jersey-hk2</artifactId>
     <packaging>jar</packaging>
-    <name>jersey-inject-hk2</name>
 
+    <name>jersey-inject-hk2</name>
     <description>HK2 InjectionManager implementation</description>
 
     <dependencies>
@@ -94,7 +94,6 @@
                 <filtering>true</filtering>
             </resource>
         </resources>
-
         <plugins>
             <plugin>
                 <groupId>com.sun.istack</groupId>

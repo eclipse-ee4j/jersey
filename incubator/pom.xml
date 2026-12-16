@@ -19,6 +19,7 @@
 
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
+
     <parent>
         <groupId>org.glassfish.jersey</groupId>
         <artifactId>project</artifactId>
@@ -28,8 +29,8 @@
     <groupId>org.glassfish.jersey.incubator</groupId>
     <artifactId>project</artifactId>
     <packaging>pom</packaging>
-    <name>jersey-incubator</name>
 
+    <name>jersey-incubator</name>
     <description>
         Jersey incubator for experimental modules that are in a prototyping or research stage,
         not ready to be released as part of Jersey (yet).

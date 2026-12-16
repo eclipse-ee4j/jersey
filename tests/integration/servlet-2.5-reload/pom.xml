@@ -28,8 +28,8 @@
 
     <artifactId>servlet-2.5-reload</artifactId>
     <packaging>war</packaging>
-    <name>jersey-tests-integration-servlet-2.5-reload</name>
 
+    <name>jersey-tests-integration-servlet-2.5-reload</name>
     <description>Servlet integration test - servlet-2.5-reload - reload resource triggers application reload</description>
 
     <dependencies>
@@ -61,5 +61,4 @@
             </plugin>-->
         </plugins>
     </build>
-
 </project>

@@ -22,8 +22,8 @@
 
     <artifactId>clipboard-programmatic</artifactId>
     <packaging>jar</packaging>
-    <name>jersey-examples-clipboard-programmatic</name>
 
+    <name>jersey-examples-clipboard-programmatic</name>
     <description>Jersey programmatic resource API clipboard example.</description>
 
     <dependencies>
@@ -68,5 +68,4 @@
             </build>
         </profile>
     </profiles>
-
 </project>

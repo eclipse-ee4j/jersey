@@ -29,6 +29,7 @@
 
     <artifactId>ejb-multimodule-lib</artifactId>
     <packaging>jar</packaging>
+
     <name>jersey-tests-integration-ejb-multimodule-lib</name>
 
     <dependencies>
@@ -65,5 +66,4 @@
             </plugin>
         </plugins>
     </build>
-
 </project>

@@ -28,8 +28,8 @@
 
     <artifactId>servlet-2.5-mvc-1</artifactId>
     <packaging>war</packaging>
-    <name>jersey-tests-integration-servlet-2.5-mvc-1</name>
 
+    <name>jersey-tests-integration-servlet-2.5-mvc-1</name>
     <description>Servlet integration test - servlet-2.5-mvc-1 - filter - MVC</description>
 
     <dependencies>

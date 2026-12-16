@@ -28,8 +28,8 @@
 
     <artifactId>jersey-2167</artifactId>
     <packaging>war</packaging>
-    <name>jersey-tests-integration-jersey-2167</name>
 
+    <name>jersey-tests-integration-jersey-2167</name>
     <description>JERSEY-2167 reproducer - Injecting a custom parameter type causes REST method to run twice</description>
 
     <dependencies>
@@ -61,5 +61,4 @@
             </plugin>
         </plugins>
     </build>
-
 </project>

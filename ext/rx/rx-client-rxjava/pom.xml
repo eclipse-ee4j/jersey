@@ -27,8 +27,8 @@
     </parent>
 
     <artifactId>jersey-rx-client-rxjava</artifactId>
-    <name>jersey-ext-rx-client-rxjava</name>
 
+    <name>jersey-ext-rx-client-rxjava</name>
     <description>Jersey Reactive Client - RxJava (Observable) provider.</description>
 
     <dependencies>
@@ -44,5 +44,4 @@
             <version>${rxjava.version}</version>
         </dependency>
     </dependencies>
-
 </project>

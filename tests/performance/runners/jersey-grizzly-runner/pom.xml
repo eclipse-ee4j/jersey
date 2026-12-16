@@ -1,3 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
 <!--
     Copyright (c) 2026 Contributors to the Eclipse Foundation.
     Copyright (c) 2015, 2025 Oracle and/or its affiliates. All rights reserved.
@@ -25,7 +26,6 @@
         <version>${revision}</version>
     </parent>
 
-
     <artifactId>jersey-grizzly-runner</artifactId>
     <packaging>jar</packaging>
 
@@ -41,7 +41,6 @@
             <groupId>org.glassfish.jersey.containers</groupId>
             <artifactId>jersey-container-grizzly2-http</artifactId>
         </dependency>
-
     </dependencies>
 
     <build>
@@ -87,7 +86,6 @@
                     </execution>
                 </executions>
             </plugin>
-
         </plugins>
     </build>
 </project>
