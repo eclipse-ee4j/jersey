@@ -105,7 +105,7 @@
             <id>JMOCKIT-MODULE-FOR-PRE-JDK24</id>
             <!-- JMockit 1.50 is still incompatible with Java 24+ -->
             <activation>
-                <jdk>[17,24)</jdk>
+                <jdk>[21,24)</jdk>
             </activation>
             <modules>
                 <module>jmockit</module>

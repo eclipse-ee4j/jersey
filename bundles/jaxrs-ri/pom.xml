@@ -230,8 +230,6 @@
             <plugin>
                 <artifactId>maven-compiler-plugin</artifactId>
                 <configuration>
-                    <!-- Sources contain references to virtual threads and bundle is not multirelease jar. -->
-                    <release>21</release>
                     <compilerArgs>
                         <!-- Do not warn about using sun.misc.Unsafe -->
                         <XDignore.symbol.file />
@@ -290,6 +288,7 @@
                         <Private-Package>
                             com.sun.research.ws.wadl
                         </Private-Package>
+                        <!-- Jersey itself has no versioned classes, but the bundled Yasson does (META-INF/versions/16) -->
                         <Multi-Release>true</Multi-Release>
                     </instructions>
                     <unpackBundle>true</unpackBundle>

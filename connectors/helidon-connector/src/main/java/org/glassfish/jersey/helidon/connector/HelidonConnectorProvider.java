@@ -1,5 +1,6 @@
 /*
- * Copyright (c) 2022, 2025 Oracle and/or its affiliates. All rights reserved.
+ * Copyright (c) 2026 Contributors to the Eclipse Foundation.
+ * Copyright (c) 2020, 2025 Oracle and/or its affiliates. All rights reserved.
  *
  * This program and the accompanying materials are made available under the
  * terms of the Eclipse Public License v. 2.0, which is available at
@@ -16,25 +17,24 @@
 
 package org.glassfish.jersey.helidon.connector;
 
-import org.glassfish.jersey.client.spi.Connector;
-import org.glassfish.jersey.client.spi.ConnectorProvider;
-import org.glassfish.jersey.internal.util.JdkVersion;
-
-import jakarta.ws.rs.ProcessingException;
 import jakarta.ws.rs.client.Client;
 import jakarta.ws.rs.core.Configuration;
+
+import org.glassfish.jersey.Beta;
+import org.glassfish.jersey.client.spi.Connector;
+import org.glassfish.jersey.client.spi.ConnectorProvider;
 import org.glassfish.jersey.internal.util.collection.LazyValue;
 import org.glassfish.jersey.internal.util.collection.Value;
 import org.glassfish.jersey.internal.util.collection.Values;
 
 /**
- * Helidon Connector stub which only throws exception when running on JDK prior to 21.
- * New Helidon 3 does not support JDKs prior to 21.
+ * Provider for the Helidon {@link Connector}. Uses the Helidon 4 {@code WebClient}, or delegates to the
+ * Helidon 3 Jersey connector when Helidon 3 is on the classpath.
  *
  * @since 3.0.5
  */
+@Beta
 public class HelidonConnectorProvider implements ConnectorProvider {
-
     private static final LazyValue<Helidon3ConnectorProvider> helidon3ConnectorProvider =
             Values.lazy((Value<Helidon3ConnectorProvider>) Helidon3ConnectorProvider::new);
 
@@ -42,9 +42,7 @@ public class HelidonConnectorProvider implements ConnectorProvider {
     public Connector getConnector(Client client, Configuration runtimeConfig) {
         if (HelidonVersionChecker.VERSION.get() == HelidonVersionChecker.Version.VERSION_3) {
             return helidon3ConnectorProvider.get().getConnector(client, runtimeConfig);
-        } else if (JdkVersion.getJdkVersion().getMajor() < 21) {
-            throw new ProcessingException(LocalizationMessages.HELIDON_4_NOT_SUPPORTED());
         }
-        return null;
+        return new HelidonConnector(client, runtimeConfig);
     }
 }

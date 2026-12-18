@@ -102,7 +102,6 @@
                                 <arg>--add-exports</arg>
                                 <arg>org.junit.platform.commons/org.junit.platform.commons.util=org.glassfish.jersey.tests.framework.core</arg>
                             </compilerArgs>
-                            <release>11</release>
                         </configuration>
                     </execution>
                 </executions>

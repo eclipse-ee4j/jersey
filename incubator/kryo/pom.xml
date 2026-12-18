@@ -110,8 +110,6 @@
                     <execution>
                         <id>default-compile</id>
                         <configuration>
-                            <!-- compile everything to ensure module-info contains right entries -->
-                            <release>11</release>
                             <compilerArgs>
                                 <arg>--add-opens</arg>
                                 <arg>org.glassfish.jersey.incubator.media.kryo=ALL-UNNAMED</arg>

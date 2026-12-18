@@ -243,8 +243,8 @@
 
     <properties>
         <revision>5.0.99-SNAPSHOT</revision>
-        <!-- 17+ Can be used for testing, 21+ for releases -->
-        <java.version.min>17</java.version.min>
+        <!-- Jakarta EE 12 APIs (e.g. REST 5.0) are Java 21 class files -->
+        <java.version.min>21</java.version.min>
         <archetype.mvn.plugin.version>3.4.1</archetype.mvn.plugin.version>
 
         <findbugs.skip>false</findbugs.skip>
@@ -278,9 +278,7 @@
         <checkstyle.version>10.26.1</checkstyle.version>
         <compiler.mvn.plugin.version>3.16.0</compiler.mvn.plugin.version>
         <!-- Applies automatically to several plugins: compiler, javadoc -->
-        <maven.compiler.release>17</maven.compiler.release>
-        <!-- Used by Jenkins to compile with 21 but test with 17 too -->
-        <skipCompileMain>false</skipCompileMain>
+        <maven.compiler.release>21</maven.compiler.release>
 
         <cyclonedx.mvn.plugin.version>2.8.1</cyclonedx.mvn.plugin.version>
         <dependency.mvn.plugin.version>3.11.0</dependency.mvn.plugin.version>
@@ -1191,7 +1189,6 @@
                     <configuration>
                         <showWarnings>false</showWarnings>
                         <fork>false</fork>
-                        <skipMain>${skipCompileMain}</skipMain>
                     </configuration>
                 </plugin>
                 <plugin>
@@ -2040,8 +2037,6 @@
         <profile>
             <id>oss-release</id>
             <properties>
-                <!-- 17+ Can be used for testing, 21+ for releases -->
-                <java.version.min>21</java.version.min>
                 <release.projectName>Eclipse Jersey</release.projectName>
                 <release.autoPublish>false</release.autoPublish>
                 <release.waitUntil>published</release.waitUntil>

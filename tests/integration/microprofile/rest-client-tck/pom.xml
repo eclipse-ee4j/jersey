@@ -209,7 +209,6 @@
                     <name>skipTests</name>
                     <value>!true</value>
                 </property>
-                <jdk>[17,)</jdk>
             </activation>
             <build>
                 <plugins>

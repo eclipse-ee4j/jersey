@@ -102,7 +102,6 @@
                 <version>3.16.0</version>
                 <inherited>true</inherited>
                 <configuration>
-                    <release>17</release>
                     <showWarnings>false</showWarnings>
                     <fork>false</fork>
                 </configuration>

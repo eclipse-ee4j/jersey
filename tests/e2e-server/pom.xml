@@ -235,7 +235,7 @@
             <id>no.module.path</id>
             <!-- Module org.eclipse.persistence.moxy does not read a module that exports com.sun.tools.xjc' -->
             <!-- Works fine on JDK 25+ -->
-            <activation><jdk>[17,25)</jdk></activation>
+            <activation><jdk>[21,25)</jdk></activation>
             <build>
                 <plugins>
                     <plugin>

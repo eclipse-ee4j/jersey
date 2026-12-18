@@ -37,22 +37,11 @@
         <module>bundle</module>
         <module>external</module>
         <module>grizzly2</module>
+        <module>helidon-http</module>
         <module>inmemory</module>
         <module>jdk-http</module>
         <module>jetty</module>
         <module>jetty-http2</module>
         <module>netty</module>
     </modules>
-
-    <profiles>
-        <profile>
-            <id>helidon-container</id>
-            <activation>
-                <jdk>[21,)</jdk>
-            </activation>
-            <modules>
-                <module>helidon-http</module>
-            </modules>
-        </profile>
-    </profiles>
 </project>

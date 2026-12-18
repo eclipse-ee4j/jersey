@@ -37,6 +37,7 @@
         <module>glassfish</module>
         <module>grizzly2-http</module>
         <module>grizzly2-servlet</module>
+        <module>helidon</module>
         <module>jdk-http</module>
         <module>jersey-servlet</module>
         <module>jetty-http</module>
@@ -80,16 +81,4 @@
             <scope>test</scope>
         </dependency>
     </dependencies>
-
-    <profiles>
-        <profile>
-            <id>helidon-container</id>
-            <activation>
-                <jdk>[21,)</jdk>
-            </activation>
-            <modules>
-                <module>helidon</module>
-            </modules>
-        </profile>
-    </profiles>
 </project>

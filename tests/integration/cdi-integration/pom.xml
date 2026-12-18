@@ -51,6 +51,7 @@
         <module>cdi-with-jersey-injection-custom-hk2-banned-webapp</module>
         <module>cdi-with-jersey-injection-webapp</module>
         <module>context-inject-on-server</module>
+        <module>gf-cdi-inject</module>
     </modules>
 
     <properties>
@@ -74,16 +75,4 @@
             </plugin>
         </plugins>
     </build>
-
-    <profiles>
-        <profile>
-            <id>gf-inject</id>
-            <activation>
-                <jdk>[21,)</jdk>
-            </activation>
-            <modules>
-                <module>gf-cdi-inject</module>
-            </modules>
-        </profile>
-    </profiles>
 </project>

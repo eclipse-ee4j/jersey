@@ -33,11 +33,6 @@ pipeline {
                    export EXCLUDE_ARGS=''
                    bash ${WORKSPACE}/etc/scripts/validation/dependency-convergence.sh
                    '''
-
-                // Tests with JDK17 without recompilation for multirelease jars
-                withEnv(["JAVA_HOME=${tool 'temurin-jdk17-latest'}", "PATH+JDK=${tool 'temurin-jdk17-latest'}/bin"]) {
-                    sh 'mvn -B -e -ntp verify -Dcheckstyle.skip=true -DskipCompileMain=true -pl :jersey-common'
-                }
             }
         }
     }
