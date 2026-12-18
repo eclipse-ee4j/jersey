@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2013, 2022 Oracle and/or its affiliates. All rights reserved.
+ * Copyright (c) 2013, 2026 Oracle and/or its affiliates. All rights reserved.
  *
  * This program and the accompanying materials are made available under the
  * terms of the Eclipse Public License v. 2.0, which is available at
@@ -74,6 +74,17 @@ public class AsyncTest extends JerseyTest {
         public static final long OPERATION_DURATION = 1000;
 
         /**
+         * Upper bound for waiting on the other concurrent requests; only reached when the test fails.
+         */
+        static final long CONCURRENCY_TIMEOUT = 10_000;
+
+        /**
+         * Counts the POST requests that have arrived. Every POST holds its response until all of them
+         * have arrived, so the responses can only complete if the client sends them concurrently.
+         */
+        static volatile CountDownLatch postsArrived = new CountDownLatch(0);
+
+        /**
          * Long-running asynchronous post.
          *
          * @param asyncResponse async response.
@@ -82,6 +93,8 @@ public class AsyncTest extends JerseyTest {
         @POST
         public void asyncPost(@Suspended final AsyncResponse asyncResponse, final String id) {
             LOGGER.info("Long running post operation called with id " + id + " on thread " + Thread.currentThread().getName());
+            final CountDownLatch arrived = postsArrived;
+            arrived.countDown();
             new Thread(new Runnable() {
 
                 @Override
@@ -91,10 +104,9 @@ public class AsyncTest extends JerseyTest {
                 }
 
                 private String veryExpensiveOperation() {
-                    // ... very expensive operation that typically finishes within 1 seconds, simulated using sleep()
+                    // ... very expensive operation that completes once all concurrent requests have arrived
                     try {
-                        Thread.sleep(OPERATION_DURATION);
-                        return "DONE-" + id;
+                        return arrived.await(CONCURRENCY_TIMEOUT, TimeUnit.MILLISECONDS) ? "DONE-" + id : "NOT-CONCURRENT-" + id;
                     } catch (final InterruptedException e) {
                         Thread.currentThread().interrupt();
                         return "INTERRUPTED-" + id;
@@ -165,32 +177,29 @@ public class AsyncTest extends JerseyTest {
     /**
      * Test asynchronous POST.
      *
-     * Send 3 async POST requests and wait to receive the responses. Check the response content and
-     * assert that the operation did not take more than twice as long as a single long operation duration
-     * (this ensures async request execution).
+     * Send 3 async POST requests and wait to receive the responses. The server holds each response until
+     * all 3 requests have arrived, so the expected content is only returned when the client keeps the
+     * requests in flight concurrently. This avoids asserting on wall-clock time, which is brittle on CI.
      *
      * @throws Exception in case of a test error.
      */
     @Test
     public void testAsyncPost() throws Exception {
-        final long tic = System.currentTimeMillis();
+        AsyncResource.postsArrived = new CountDownLatch(3);
 
         // Submit requests asynchronously.
         final Future<Response> rf1 = target(PATH).request().async().post(Entity.text("1"));
         final Future<Response> rf2 = target(PATH).request().async().post(Entity.text("2"));
         final Future<Response> rf3 = target(PATH).request().async().post(Entity.text("3"));
         // get() waits for the response
-        final String r1 = rf1.get().readEntity(String.class);
-        final String r2 = rf2.get().readEntity(String.class);
-        final String r3 = rf3.get().readEntity(String.class);
-
-        final long toc = System.currentTimeMillis();
+        final long timeout = 2 * AsyncResource.CONCURRENCY_TIMEOUT;
+        final String r1 = rf1.get(timeout, TimeUnit.MILLISECONDS).readEntity(String.class);
+        final String r2 = rf2.get(timeout, TimeUnit.MILLISECONDS).readEntity(String.class);
+        final String r3 = rf3.get(timeout, TimeUnit.MILLISECONDS).readEntity(String.class);
 
         assertEquals("DONE-1", r1);
         assertEquals("DONE-2", r2);
         assertEquals("DONE-3", r3);
-
-        assertThat("Async processing took too long.", toc - tic, Matchers.lessThan(3 * AsyncResource.OPERATION_DURATION));
     }
 
     /**
