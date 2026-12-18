@@ -1,4 +1,5 @@
 /*
+ * Copyright (c) 2026 Contributors to the Eclipse Foundation.
  * Copyright (c) 2024, 2025 Oracle and/or its affiliates. All rights reserved.
  *
  * This program and the accompanying materials are made available under the
@@ -28,7 +29,8 @@ import java.util.concurrent.ThreadFactory;
  */
 public final class VirtualThreadSupport {
 
-    private static final LoomishExecutors NON_VIRTUAL = new NonLoomishExecutors(Executors.defaultThreadFactory());
+    private static final LoomishExecutors VIRTUAL_THREADS = new Java21LoomishExecutors(Thread.ofVirtual().factory());
+    private static final LoomishExecutors NON_VIRTUAL_THREADS = new NonLoomishExecutors(Executors.defaultThreadFactory());
 
     /**
      * Do not instantiate.
@@ -42,7 +44,7 @@ public final class VirtualThreadSupport {
      * @return true when the current thread is virtual.
      */
     public static boolean isVirtualThread() {
-        return false;
+        return Thread.currentThread().isVirtual();
     }
 
     /**
@@ -51,7 +53,7 @@ public final class VirtualThreadSupport {
      * @return the {@link LoomishExecutors} instance.
      */
     public static LoomishExecutors allowVirtual(boolean allow) {
-        return NON_VIRTUAL;
+        return allow ? VIRTUAL_THREADS : NON_VIRTUAL_THREADS;
     }
 
     /**
@@ -61,7 +63,7 @@ public final class VirtualThreadSupport {
      * @return the {@link LoomishExecutors} instance.
      */
     public static LoomishExecutors allowVirtual(boolean allow, ThreadFactory threadFactory) {
-        return new NonLoomishExecutors(threadFactory);
+        return allow ? new Java21LoomishExecutors(threadFactory) : new NonLoomishExecutors(threadFactory);
     }
 
     /**
@@ -71,17 +73,20 @@ public final class VirtualThreadSupport {
      * @return the {@link LoomishExecutors} instance.
      */
     public static LoomishExecutors allowVirtual(boolean allow, ThreadFactoryBuilder threadFactoryBuilder) {
-        ThreadFactory threadFactory = new ThreadFactory() {
-            private long index = threadFactoryBuilder.start();
-            @Override
-            public Thread newThread(Runnable r) {
-                return new Thread(r, threadFactoryBuilder.prefix() + index++);
-            }
-        };
-        return new NonLoomishExecutors(threadFactory);
+        return allow ? loomish(threadFactoryBuilder) : nonLoomish(threadFactoryBuilder);
     }
 
-    private static final class NonLoomishExecutors implements LoomishExecutors {
+    private static LoomishExecutors nonLoomish(ThreadFactoryBuilder threadFactoryBuilder) {
+        return new NonLoomishExecutors(
+                Thread.ofPlatform().name(threadFactoryBuilder.prefix(), threadFactoryBuilder.start()).factory());
+    }
+
+    private static LoomishExecutors loomish(ThreadFactoryBuilder threadFactoryBuilder) {
+        return new Java21LoomishExecutors(
+                Thread.ofVirtual().name(threadFactoryBuilder.prefix(), threadFactoryBuilder.start()).factory());
+    }
+
+    private static class NonLoomishExecutors implements LoomishExecutors {
         private final ThreadFactory threadFactory;
 
         private NonLoomishExecutors(ThreadFactory threadFactory) {
@@ -90,12 +95,12 @@ public final class VirtualThreadSupport {
 
         @Override
         public ExecutorService newCachedThreadPool() {
-            return Executors.newCachedThreadPool();
+            return Executors.newCachedThreadPool(getThreadFactory());
         }
 
         @Override
         public ExecutorService newFixedThreadPool(int nThreads) {
-            return Executors.newFixedThreadPool(nThreads);
+            return Executors.newFixedThreadPool(nThreads, getThreadFactory());
         }
 
         @Override
@@ -106,6 +111,35 @@ public final class VirtualThreadSupport {
         @Override
         public boolean isVirtual() {
             return false;
+        }
+    }
+
+    private static class Java21LoomishExecutors implements LoomishExecutors {
+        private final ThreadFactory threadFactory;
+
+        private Java21LoomishExecutors(ThreadFactory threadFactory) {
+            this.threadFactory = threadFactory;
+        }
+
+        @Override
+        public ExecutorService newCachedThreadPool() {
+            return Executors.newThreadPerTaskExecutor(getThreadFactory());
+        }
+
+        @Override
+        public ExecutorService newFixedThreadPool(int nThreads) {
+            ThreadFactory threadFactory = this == VIRTUAL_THREADS ? Executors.defaultThreadFactory() : getThreadFactory();
+            return Executors.newFixedThreadPool(nThreads, threadFactory);
+        }
+
+        @Override
+        public ThreadFactory getThreadFactory() {
+            return threadFactory;
+        }
+
+        @Override
+        public boolean isVirtual() {
+            return true;
         }
     }
 }

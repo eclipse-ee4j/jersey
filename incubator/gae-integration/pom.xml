@@ -63,8 +63,6 @@
                     <execution>
                         <id>default-compile</id>
                         <configuration>
-                            <!-- compile everything to ensure module-info contains right entries -->
-                            <release>11</release>
                             <compilerArgs>
                                 <arg>--add-reads</arg>
                                 <arg>org.glassfish.jersey.incubator.gae.integration=ALL-UNNAMED</arg>
