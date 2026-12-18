@@ -16,6 +16,9 @@
 
 package org.glassfish.jersey.internal.util;
 
+import jakarta.ws.rs.core.GenericEntity;
+import jakarta.ws.rs.core.GenericType;
+
 import java.io.IOException;
 import java.io.InputStream;
 import java.lang.annotation.Annotation;
@@ -51,9 +54,6 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.stream.Collectors;
 
-import jakarta.ws.rs.core.GenericEntity;
-import jakarta.ws.rs.core.GenericType;
-
 import org.glassfish.jersey.internal.LocalizationMessages;
 import org.glassfish.jersey.internal.OsgiRegistry;
 import org.glassfish.jersey.internal.util.collection.ClassTypePair;
@@ -62,6 +62,8 @@ import org.glassfish.jersey.internal.util.collection.Value;
 import org.glassfish.jersey.internal.util.collection.Values;
 import org.osgi.framework.Bundle;
 import org.osgi.framework.FrameworkUtil;
+
+import static java.util.logging.Level.FINER;
 
 /**
  * Utility methods for Java reflection.
@@ -98,11 +100,11 @@ public final class ReflectionHelper {
      *                                  is not supported.
      */
     public static Class<?> getDeclaringClass(final AccessibleObject ao) {
-        if (ao instanceof Member && (ao instanceof Field || ao instanceof Method || ao instanceof Constructor)) {
-            return ((Member) ao).getDeclaringClass();
-        } else {
-            throw new IllegalArgumentException("Unsupported accessible object type: " + ao.getClass().getName());
+        if (ao instanceof Member member && (ao instanceof Field || ao instanceof Method || ao instanceof Constructor)) {
+            return member.getDeclaringClass();
         }
+
+        throw new IllegalArgumentException("Unsupported accessible object type: " + ao.getClass().getName());
     }
 
     /**
@@ -125,6 +127,7 @@ public final class ReflectionHelper {
         if (o == null) {
             return "null";
         }
+
         return o.getClass().getName() + '@' + Integer.toHexString(o.hashCode());
     }
 
@@ -227,33 +230,43 @@ public final class ReflectionHelper {
      * @return privileged action to obtain desired Class. The action could return {@code null} if the class cannot be found.
      * @see AccessController#doPrivileged(java.security.PrivilegedAction)
      */
-    @SuppressWarnings("unchecked")
     public static <T> PrivilegedAction<Class<T>> classForNamePA(final String name, final ClassLoader cl) {
         return new PrivilegedAction<Class<T>>() {
             @Override
             public Class<T> run() {
-                if (cl != null) {
-                    try {
-                        return (Class<T>) Class.forName(name, false, cl);
-                    } catch (final ClassNotFoundException ex) {
-                        if (LOGGER.isLoggable(Level.FINER)) {
-                            LOGGER.log(Level.FINER,
-                                    "Unable to load class " + name + " using the supplied class loader "
-                                            + cl.getClass().getName() + ".", ex);
-                        }
-                    }
-                }
-                try {
-                    return (Class<T>) Class.forName(name);
-                } catch (final ClassNotFoundException ex) {
-                    if (LOGGER.isLoggable(Level.FINER)) {
-                        LOGGER.log(Level.FINER, "Unable to load class " + name + " using the current class loader.", ex);
-                    }
-                }
-
-                return null;
+                return classForName(name, cl);
             }
+
         };
+    }
+
+    public static <T> Class<T> classForName(final String name) {
+        return classForName(name, getContextClassLoader());
+    }
+
+    @SuppressWarnings("unchecked")
+    public static <T> Class<T> classForName(final String name, final ClassLoader cl) {
+        if (cl != null) {
+            try {
+                return (Class<T>) Class.forName(name, false, cl);
+            } catch (final ClassNotFoundException ex) {
+                if (LOGGER.isLoggable(FINER)) {
+                    LOGGER.log(FINER,
+                            "Unable to load class " + name + " using the supplied class loader "
+                                    + cl.getClass().getName() + ".", ex);
+                }
+            }
+        }
+
+        try {
+            return (Class<T>) Class.forName(name);
+        } catch (final ClassNotFoundException ex) {
+            if (LOGGER.isLoggable(FINER)) {
+                LOGGER.log(FINER, "Unable to load class " + name + " using the current class loader.", ex);
+            }
+        }
+
+        return null;
     }
 
     /**

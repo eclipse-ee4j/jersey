@@ -35,6 +35,7 @@
         <glassfish.home>${project.build.directory}/glassfish8</glassfish.home>
         <modules.dir>${glassfish.home}/glassfish/modules</modules.dir>
         <glassfish.version>8.0.4</glassfish.version>
+        <gf.cdi.inject.skip>true</gf.cdi.inject.skip>
     </properties>
 
     <dependencies>
@@ -332,6 +333,12 @@
             <plugin>
                 <artifactId>maven-surefire-plugin</artifactId>
                 <configuration>
+                    <!-- Jersey 5 requires Jakarta REST 5.0 (and CDI 5.0). It cannot replace Jakarta REST 4.0 in GlassFish 8,
+                         nor in GlassFish 9.0.0-M4, whose bundles (e.g. Soteria) import jakarta.ws.rs [4.0,5).
+                         Enable again once a GlassFish release with Jakarta REST 5.0 is available. Until then, run against a local
+                         GlassFish 9 build that includes this Jersey (passes as of 2026-12-18):
+                         mvn verify -Dgf.cdi.inject.skip=false -Dglassfish.version=9.0.0-SNAPSHOT -Dglassfish.home=${project.build.directory}/glassfish9 -->
+                    <skipTests>${gf.cdi.inject.skip}</skipTests>
                     <includes>
                         <include>**/GFTest.java</include>
                     </includes>

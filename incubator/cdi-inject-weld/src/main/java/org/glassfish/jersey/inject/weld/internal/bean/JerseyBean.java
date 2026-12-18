@@ -1,4 +1,5 @@
 /*
+ * Copyright (c) 2026 Contributors to the Eclipse Foundation.
  * Copyright (c) 2021, 2025 Oracle and/or its affiliates. All rights reserved.
  *
  * This program and the accompanying materials are made available under the
@@ -16,14 +17,6 @@
 
 package org.glassfish.jersey.inject.weld.internal.bean;
 
-import java.lang.annotation.Annotation;
-import java.lang.reflect.Type;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.HashSet;
-import java.util.Objects;
-import java.util.Set;
-
 import jakarta.enterprise.context.Dependent;
 import jakarta.enterprise.context.RequestScoped;
 import jakarta.enterprise.context.spi.CreationalContext;
@@ -35,6 +28,15 @@ import jakarta.enterprise.inject.spi.PassivationCapable;
 import jakarta.enterprise.util.AnnotationLiteral;
 import jakarta.inject.Singleton;
 import jakarta.ws.rs.RuntimeType;
+import jakarta.ws.rs.core.Context;
+
+import java.lang.annotation.Annotation;
+import java.lang.reflect.Type;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.Objects;
+import java.util.Set;
 
 import org.glassfish.jersey.JerseyPriorities;
 import org.glassfish.jersey.innate.inject.InternalBinding;
@@ -57,6 +59,8 @@ public abstract class JerseyBean<T> implements Bean<T>, PassivationCapable {
         DEFAULT_QUALIFIERS = new HashSet<>();
         DEFAULT_QUALIFIERS.add(new AnnotationLiteral<Default>() {});
         DEFAULT_QUALIFIERS.add(new AnnotationLiteral<Any>() {});
+        // @Context is a qualifier since Jakarta REST 5.0; it selects any Jersey-provided bean, like @Default does
+        DEFAULT_QUALIFIERS.add(Context.Literal.INSTANCE);
     }
 
     public InternalBinding<T, ?> getBinding() {
@@ -87,11 +91,16 @@ public abstract class JerseyBean<T> implements Bean<T>, PassivationCapable {
     protected static Class<? extends Annotation> transformScope(Class<? extends Annotation> scope) {
         if (scope == PerLookup.class) {
             return Dependent.class;
-        } else if (scope == PerThread.class) {
+        }
+
+        if (scope == PerThread.class) {
             return RequestScoped.class; // ThreadScoped.class;
-        } else if (scope == org.glassfish.jersey.process.internal.RequestScoped.class) {
+        }
+
+        if (scope == org.glassfish.jersey.process.internal.RequestScoped.class) {
             return RequestScoped.class;
         }
+
         return scope;
     }
 
@@ -120,6 +129,7 @@ public abstract class JerseyBean<T> implements Bean<T>, PassivationCapable {
         if (!binding.getAliases().isEmpty()) {
             binding.getAliases().forEach(alias -> qualifiers.addAll(alias.getQualifiers()));
         }
+
         return qualifiers;
     }
 

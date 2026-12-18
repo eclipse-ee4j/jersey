@@ -162,6 +162,11 @@ public class ContainerResponse implements ContainerResponseContext {
         return messageContext.getHeaderString(name);
     }
 
+    @Override
+    public String getHeaderString(final String name, final String separator) {
+        return messageContext.getHeaderString(name, separator);
+    }
+
 //    @Override
     public boolean containsHeaderString(String name, String valueSeparatorRegex, Predicate<String> valuePredicate) {
         return messageContext.containsHeaderString(name, valueSeparatorRegex, valuePredicate);

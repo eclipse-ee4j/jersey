@@ -195,9 +195,15 @@ public class ClassReader {
     this.b = classFileBuffer;
     // Check the class' major_version. This field is after the magic and minor_version fields, which
     // use 4 and 2 bytes respectively.
-    if (checkClassVersion && readShort(classFileOffset + 6) > Opcodes.V27) {
+    short major;
+    if (checkClassVersion
+        && ((major = readShort(classFileOffset + 6)) > Opcodes.V28
+            || (major == Opcodes.V28 && readShort(classFileOffset + 4) != 0))) {
       throw new IllegalArgumentException(
-          "Unsupported class file major version " + readShort(classFileOffset + 6));
+          "Unsupported class file version "
+              + readShort(classFileOffset + 6)
+              + "."
+              + (readShort(classFileOffset + 4) & 0xFFFF));
     }
     // Create the constant pool arrays. The constant_pool_count field is after the magic,
     // minor_version and major_version fields, which use 4, 2 and 2 bytes respectively.
@@ -610,7 +616,8 @@ public class ClassReader {
                 classVisitor.visitAnnotation(annotationDescriptor, /* visible= */ true),
                 currentAnnotationOffset,
                 /* named= */ true,
-                charBuffer);
+                charBuffer,
+                0);
       }
     }
 
@@ -628,7 +635,8 @@ public class ClassReader {
                 classVisitor.visitAnnotation(annotationDescriptor, /* visible= */ false),
                 currentAnnotationOffset,
                 /* named= */ true,
-                charBuffer);
+                charBuffer,
+                0);
       }
     }
 
@@ -652,7 +660,8 @@ public class ClassReader {
                     /* visible= */ true),
                 currentAnnotationOffset,
                 /* named= */ true,
-                charBuffer);
+                charBuffer,
+                0);
       }
     }
 
@@ -676,7 +685,8 @@ public class ClassReader {
                     /* visible= */ false),
                 currentAnnotationOffset,
                 /* named= */ true,
-                charBuffer);
+                charBuffer,
+                0);
       }
     }
 
@@ -970,7 +980,8 @@ public class ClassReader {
                 recordComponentVisitor.visitAnnotation(annotationDescriptor, /* visible= */ true),
                 currentAnnotationOffset,
                 /* named= */ true,
-                charBuffer);
+                charBuffer,
+                0);
       }
     }
 
@@ -988,7 +999,8 @@ public class ClassReader {
                 recordComponentVisitor.visitAnnotation(annotationDescriptor, /* visible= */ false),
                 currentAnnotationOffset,
                 /* named= */ true,
-                charBuffer);
+                charBuffer,
+                0);
       }
     }
 
@@ -1012,7 +1024,8 @@ public class ClassReader {
                     /* visible= */ true),
                 currentAnnotationOffset,
                 /* named= */ true,
-                charBuffer);
+                charBuffer,
+                0);
       }
     }
 
@@ -1036,7 +1049,8 @@ public class ClassReader {
                     /* visible= */ false),
                 currentAnnotationOffset,
                 /* named= */ true,
-                charBuffer);
+                charBuffer,
+                0);
       }
     }
 
@@ -1154,7 +1168,8 @@ public class ClassReader {
                 fieldVisitor.visitAnnotation(annotationDescriptor, /* visible= */ true),
                 currentAnnotationOffset,
                 /* named= */ true,
-                charBuffer);
+                charBuffer,
+                0);
       }
     }
 
@@ -1172,7 +1187,8 @@ public class ClassReader {
                 fieldVisitor.visitAnnotation(annotationDescriptor, /* visible= */ false),
                 currentAnnotationOffset,
                 /* named= */ true,
-                charBuffer);
+                charBuffer,
+                0);
       }
     }
 
@@ -1196,7 +1212,8 @@ public class ClassReader {
                     /* visible= */ true),
                 currentAnnotationOffset,
                 /* named= */ true,
-                charBuffer);
+                charBuffer,
+                0);
       }
     }
 
@@ -1220,7 +1237,8 @@ public class ClassReader {
                     /* visible= */ false),
                 currentAnnotationOffset,
                 /* named= */ true,
-                charBuffer);
+                charBuffer,
+                0);
       }
     }
 
@@ -1395,7 +1413,7 @@ public class ClassReader {
     // Visit the AnnotationDefault attribute.
     if (annotationDefaultOffset != 0) {
       AnnotationVisitor annotationVisitor = methodVisitor.visitAnnotationDefault();
-      readElementValue(annotationVisitor, annotationDefaultOffset, null, charBuffer);
+      readElementValue(annotationVisitor, annotationDefaultOffset, null, charBuffer, 0);
       if (annotationVisitor != null) {
         annotationVisitor.visitEnd();
       }
@@ -1415,7 +1433,8 @@ public class ClassReader {
                 methodVisitor.visitAnnotation(annotationDescriptor, /* visible= */ true),
                 currentAnnotationOffset,
                 /* named= */ true,
-                charBuffer);
+                charBuffer,
+                0);
       }
     }
 
@@ -1433,7 +1452,8 @@ public class ClassReader {
                 methodVisitor.visitAnnotation(annotationDescriptor, /* visible= */ false),
                 currentAnnotationOffset,
                 /* named= */ true,
-                charBuffer);
+                charBuffer,
+                0);
       }
     }
 
@@ -1457,7 +1477,8 @@ public class ClassReader {
                     /* visible= */ true),
                 currentAnnotationOffset,
                 /* named= */ true,
-                charBuffer);
+                charBuffer,
+                0);
       }
     }
 
@@ -1481,7 +1502,8 @@ public class ClassReader {
                     /* visible= */ false),
                 currentAnnotationOffset,
                 /* named= */ true,
-                charBuffer);
+                charBuffer,
+                0);
       }
     }
 
@@ -1540,7 +1562,7 @@ public class ClassReader {
     final int maxLocals = readUnsignedShort(currentOffset + 2);
     final int codeLength = readInt(currentOffset + 4);
     currentOffset += 8;
-    if (codeLength > classFileBuffer.length - currentOffset) {
+    if (codeLength > 65535 || codeLength > classFileBuffer.length - currentOffset) {
       throw new IllegalArgumentException();
     }
 
@@ -1772,7 +1794,7 @@ public class ClassReader {
           }
           break;
         case Opcodes.TABLESWITCH:
-          // Skip 0 to 3 padding bytes.
+          // Skip the opcode, plus 0 to 3 padding bytes.
           currentOffset += 4 - (bytecodeOffset & 3);
           // Read the default label and the number of table entries.
           createLabel(bytecodeOffset + readInt(currentOffset), labels);
@@ -1785,7 +1807,7 @@ public class ClassReader {
           }
           break;
         case Opcodes.LOOKUPSWITCH:
-          // Skip 0 to 3 padding bytes.
+          // Skip the opcode, plus 0 to 3 padding bytes.
           currentOffset += 4 - (bytecodeOffset & 3);
           // Read the default label and the number of switch cases.
           createLabel(bytecodeOffset + readInt(currentOffset), labels);
@@ -2360,7 +2382,7 @@ public class ClassReader {
           break;
         case Opcodes.TABLESWITCH:
           {
-            // Skip 0 to 3 padding bytes.
+            // Skip the opcode, plus 0 to 3 padding bytes.
             currentOffset += 4 - (currentBytecodeOffset & 3);
             // Read the instruction.
             Label defaultLabel = labels[currentBytecodeOffset + readInt(currentOffset)];
@@ -2377,7 +2399,7 @@ public class ClassReader {
           }
         case Opcodes.LOOKUPSWITCH:
           {
-            // Skip 0 to 3 padding bytes.
+            // Skip the opcode, plus 0 to 3 padding bytes.
             currentOffset += 4 - (currentBytecodeOffset & 3);
             // Read the instruction.
             Label defaultLabel = labels[currentBytecodeOffset + readInt(currentOffset)];
@@ -2517,7 +2539,8 @@ public class ClassReader {
                   /* visible= */ true),
               currentAnnotationOffset,
               /* named= */ true,
-              charBuffer);
+              charBuffer,
+              0);
         }
         currentVisibleTypeAnnotationBytecodeOffset =
             getTypeAnnotationBytecodeOffset(
@@ -2545,7 +2568,8 @@ public class ClassReader {
                   /* visible= */ false),
               currentAnnotationOffset,
               /* named= */ true,
-              charBuffer);
+              charBuffer,
+              0);
         }
         currentInvisibleTypeAnnotationBytecodeOffset =
             getTypeAnnotationBytecodeOffset(
@@ -2618,7 +2642,8 @@ public class ClassReader {
                   /* visible= */ true),
               currentOffset,
               /* named= */ true,
-              charBuffer);
+              charBuffer,
+              0);
         }
       }
     }
@@ -2646,7 +2671,8 @@ public class ClassReader {
                   /* visible= */ false),
               currentOffset,
               /* named= */ true,
-              charBuffer);
+              charBuffer,
+              0);
         }
       }
     }
@@ -2819,7 +2845,8 @@ public class ClassReader {
                     targetType & 0xFFFFFF00, path, annotationDescriptor, visible),
                 currentOffset,
                 /* named= */ true,
-                charBuffer);
+                charBuffer,
+                0);
       } else {
         // We don't want to visit the other target_type annotations, so we just skip them (which
         // requires some parsing because the element_value_pairs array has a variable size). First,
@@ -2829,7 +2856,7 @@ public class ClassReader {
         // with a null AnnotationVisitor).
         currentOffset =
             readElementValues(
-                /* annotationVisitor= */ null, currentOffset, /* named= */ true, charBuffer);
+                /* annotationVisitor= */ null, currentOffset, /* named= */ true, charBuffer, 0);
       }
     }
     return typeAnnotationsOffsets;
@@ -2970,7 +2997,8 @@ public class ClassReader {
                 methodVisitor.visitParameterAnnotation(i, annotationDescriptor, visible),
                 currentOffset,
                 /* named= */ true,
-                charBuffer);
+                charBuffer,
+                0);
       }
     }
   }
@@ -2987,13 +3015,18 @@ public class ClassReader {
    *     of a JVMS 'annotation' structure, and false to parse the JVMS 'array_value' of an
    *     annotation's element_value.
    * @param charBuffer the buffer used to read strings in the constant pool.
+   * @param depth the depth of these annotation values in the annotation tree structure.
    * @return the end offset of the JVMS 'annotation' or 'array_value' structure.
    */
   private int readElementValues(
       final AnnotationVisitor annotationVisitor,
       final int annotationOffset,
       final boolean named,
-      final char[] charBuffer) {
+      final char[] charBuffer,
+      final int depth) {
+    if (depth >= 256) {
+      throw new LimitExceededException("Too many nested annotations");
+    }
     int currentOffset = annotationOffset;
     // Read the num_element_value_pairs field (or num_values field for an array_value).
     int numElementValuePairs = readUnsignedShort(currentOffset);
@@ -3003,13 +3036,14 @@ public class ClassReader {
       while (numElementValuePairs-- > 0) {
         String elementName = readUTF8(currentOffset, charBuffer);
         currentOffset =
-            readElementValue(annotationVisitor, currentOffset + 2, elementName, charBuffer);
+            readElementValue(annotationVisitor, currentOffset + 2, elementName, charBuffer, depth);
       }
     } else {
       // Parse the array_value array.
       while (numElementValuePairs-- > 0) {
         currentOffset =
-            readElementValue(annotationVisitor, currentOffset, /* elementName= */ null, charBuffer);
+            readElementValue(
+                annotationVisitor, currentOffset, /* elementName= */ null, charBuffer, depth);
       }
     }
     if (annotationVisitor != null) {
@@ -3026,22 +3060,26 @@ public class ClassReader {
    *     structure to be read.
    * @param elementName the name of the element_value structure to be read, or {@literal null}.
    * @param charBuffer the buffer used to read strings in the constant pool.
+   * @param depth the depth of this element value in the annotation tree structure.
    * @return the end offset of the JVMS 'element_value' structure.
    */
   private int readElementValue(
       final AnnotationVisitor annotationVisitor,
       final int elementValueOffset,
       final String elementName,
-      final char[] charBuffer) {
+      final char[] charBuffer,
+      final int depth) {
     int currentOffset = elementValueOffset;
     if (annotationVisitor == null) {
       switch (classFileBuffer[currentOffset] & 0xFF) {
         case 'e': // enum_const_value
           return currentOffset + 5;
         case '@': // annotation_value
-          return readElementValues(null, currentOffset + 3, /* named= */ true, charBuffer);
+          return readElementValues(
+              null, currentOffset + 3, /* named= */ true, charBuffer, depth + 1);
         case '[': // array_value
-          return readElementValues(null, currentOffset + 1, /* named= */ false, charBuffer);
+          return readElementValues(
+              null, currentOffset + 1, /* named= */ false, charBuffer, depth + 1);
         default:
           return currentOffset + 3;
       }
@@ -3100,7 +3138,8 @@ public class ClassReader {
                 annotationVisitor.visitAnnotation(elementName, readUTF8(currentOffset, charBuffer)),
                 currentOffset + 2,
                 true,
-                charBuffer);
+                charBuffer,
+                depth + 1);
         break;
       case '[': // array_value
         int numValues = readUnsignedShort(currentOffset);
@@ -3110,7 +3149,8 @@ public class ClassReader {
               annotationVisitor.visitArray(elementName),
               currentOffset - 2,
               /* named= */ false,
-              charBuffer);
+              charBuffer,
+              depth + 1);
         }
         switch (classFileBuffer[currentOffset] & 0xFF) {
           case 'B':
@@ -3187,7 +3227,8 @@ public class ClassReader {
                     annotationVisitor.visitArray(elementName),
                     currentOffset - 2,
                     /* named= */ false,
-                    charBuffer);
+                    charBuffer,
+                    depth + 1);
             break;
         }
         break;
@@ -3493,6 +3534,9 @@ public class ClassReader {
       int attributeLength = readInt(currentAttributeOffset + 2);
       currentAttributeOffset += 6;
       if (Constants.BOOTSTRAP_METHODS.equals(attributeName)) {
+        if (attributeLength > classFileBuffer.length - currentAttributeOffset) {
+          throw new IllegalArgumentException();
+        }
         // Read the num_bootstrap_methods field and create an array of this size.
         int[] result = new int[readUnsignedShort(currentAttributeOffset)];
         // Compute and store the offset of each 'bootstrap_methods' array field entry.
@@ -3622,7 +3666,7 @@ public class ClassReader {
    * @return the read value.
    */
   public int readUnsignedShort(final int offset) {
-    byte[] classBuffer = classFileBuffer;
+    final byte[] classBuffer = classFileBuffer;
     return ((classBuffer[offset] & 0xFF) << 8) | (classBuffer[offset + 1] & 0xFF);
   }
 
@@ -3634,7 +3678,7 @@ public class ClassReader {
    * @return the read value.
    */
   public short readShort(final int offset) {
-    byte[] classBuffer = classFileBuffer;
+    final byte[] classBuffer = classFileBuffer;
     return (short) (((classBuffer[offset] & 0xFF) << 8) | (classBuffer[offset + 1] & 0xFF));
   }
 
@@ -3646,7 +3690,7 @@ public class ClassReader {
    * @return the read value.
    */
   public int readInt(final int offset) {
-    byte[] classBuffer = classFileBuffer;
+    final byte[] classBuffer = classFileBuffer;
     return ((classBuffer[offset] & 0xFF) << 24)
         | ((classBuffer[offset + 1] & 0xFF) << 16)
         | ((classBuffer[offset + 2] & 0xFF) << 8)
@@ -3718,7 +3762,7 @@ public class ClassReader {
     int currentOffset = utfOffset;
     int endOffset = currentOffset + utfLength;
     int strLength = 0;
-    byte[] classBuffer = classFileBuffer;
+    final byte[] classBuffer = classFileBuffer;
     while (currentOffset < endOffset) {
       int currentByte = classBuffer[currentOffset++];
       if ((currentByte & 0x80) == 0) {
@@ -3808,10 +3852,14 @@ public class ClassReader {
    *     pool table.
    * @param charBuffer the buffer to be used to read the string. This buffer must be sufficiently
    *     large. It is not automatically resized.
+   * @param depthLimit the maximum allowed depth for further recursive calls.
    * @return the ConstantDynamic corresponding to the specified CONSTANT_Dynamic entry.
    */
   private ConstantDynamic readConstantDynamic(
-      final int constantPoolEntryIndex, final char[] charBuffer) {
+      final int constantPoolEntryIndex, final char[] charBuffer, final int depthLimit) {
+    if (depthLimit == 0) {
+      throw new LimitExceededException("Too many nested ConstantDynamic");
+    }
     ConstantDynamic constantDynamic = constantDynamicValues[constantPoolEntryIndex];
     if (constantDynamic != null) {
       return constantDynamic;
@@ -3821,15 +3869,34 @@ public class ClassReader {
     String name = readUTF8(nameAndTypeCpInfoOffset, charBuffer);
     String descriptor = readUTF8(nameAndTypeCpInfoOffset + 2, charBuffer);
     int bootstrapMethodOffset = bootstrapMethodOffsets[readUnsignedShort(cpInfoOffset)];
-    Handle handle = (Handle) readConst(readUnsignedShort(bootstrapMethodOffset), charBuffer);
+    int handleCpIndex = readUnsignedShort(bootstrapMethodOffset);
+    if (isConstantDynamic(handleCpIndex)) {
+      throw new ClassCastException("ConstantDynamic cannot be cast to Handle");
+    }
+    Handle handle = (Handle) readConst(handleCpIndex, charBuffer);
     Object[] bootstrapMethodArguments = new Object[readUnsignedShort(bootstrapMethodOffset + 2)];
     bootstrapMethodOffset += 4;
     for (int i = 0; i < bootstrapMethodArguments.length; i++) {
-      bootstrapMethodArguments[i] = readConst(readUnsignedShort(bootstrapMethodOffset), charBuffer);
+      int argumentCpIndex = readUnsignedShort(bootstrapMethodOffset);
+      bootstrapMethodArguments[i] =
+          isConstantDynamic(argumentCpIndex)
+              ? readConstantDynamic(argumentCpIndex, charBuffer, depthLimit - 1)
+              : readConst(argumentCpIndex, charBuffer);
       bootstrapMethodOffset += 2;
     }
     return constantDynamicValues[constantPoolEntryIndex] =
         new ConstantDynamic(name, descriptor, handle, bootstrapMethodArguments);
+  }
+
+  /**
+   * Returns whether the given constant pool entry is a CONSTANT_Dynamic entry.
+   *
+   * @param constantPoolEntryIndex the index of a constant pool entry in the class's constant pool.
+   * @return whether the given constant pool entry is a CONSTANT_Dynamic entry.
+   */
+  private boolean isConstantDynamic(final int constantPoolEntryIndex) {
+    int cpInfoOffset = cpInfoOffsets[constantPoolEntryIndex];
+    return classFileBuffer[cpInfoOffset - 1] == Symbol.CONSTANT_DYNAMIC_TAG;
   }
 
   /**
@@ -3874,7 +3941,12 @@ public class ClassReader {
             classFileBuffer[referenceCpInfoOffset - 1] == Symbol.CONSTANT_INTERFACE_METHODREF_TAG;
         return new Handle(referenceKind, owner, name, descriptor, isInterface);
       case Symbol.CONSTANT_DYNAMIC_TAG:
-        return readConstantDynamic(constantPoolEntryIndex, charBuffer);
+        ConstantDynamic result =
+            readConstantDynamic(constantPoolEntryIndex, charBuffer, /* depthLimit= */ 127);
+        if (result.subtractTreeSize(4096) <= 0) {
+          throw new LimitExceededException("Too many nested ConstantDynamic");
+        }
+        return result;
       default:
         throw new IllegalArgumentException();
     }

@@ -1,4 +1,5 @@
 /*
+ * Copyright (c) 2026 Contributors to the Eclipse Foundation.
  * Copyright (c) 2022 Oracle and/or its affiliates. All rights reserved.
  *
  * This program and the accompanying materials are made available under the
@@ -23,37 +24,20 @@ import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
 /**
- * <p>
- *  Qualifier used for injecting the CDI beans using {@code @Inject}. Used only for beans that originate in Specification other
- *  than Jakarta RESTful Web Services (such as Servlet). Such beans must not be produced with {@code @Default} qualifier so that
- *  there is no ambiguity for the CDI injection.
- * </p>
- * <p>
- *     Jakarta REST Spec. Section 11 demands {@code HttpServletRequest}, {@code HttpServletResponse}, {@code ServletContext},
- *     {@code ServletConfig}, and {@code FilterConfig} to be available by injections using {@code @Context}. For CDI, these
- *     servlet classes are available with {@link JerseyContext} qualifier.
- * </p>
- * <p>
- *     Note that {@code @Context} injection is not aware of the qualifier and using {@code &#64;Context} in conjuction with
- *     {@code &#64;JerseyContext} will not work.
- * </p>
- * <p>
- *  Can be used as e.g.
- *
+ * Jersey-specific qualifier for the CDI beans of the Servlet types ({@code HttpServletRequest}, {@code HttpServletResponse},
+ * {@code ServletContext}, {@code ServletConfig} and {@code FilterConfig}) that Jersey provides, e.g.
  * <pre>
  * &#64;Inject
- * &#64;JerseyContext //internal
+ * &#64;JerseyContext
  * HttpServletRequest httpServletRequest;
  * </pre>
- * or as iterable of all {@code HttpServletRequest} beans
- * <pre>
- * &#64;Inject
- * &#64;Any
- * Instance&lt;HttpServletRequest&gt; httpServletRequests;
- * </pre>
- * </p>
+ *
  * @since 2.38
+ * @deprecated Since Jakarta REST 5.0, {@link jakarta.ws.rs.core.Context @Context} is a CDI qualifier that selects the
+ * instances managed by the Jakarta REST implementation. Use {@code @Inject @Context HttpServletRequest} instead. The beans
+ * qualified with {@code @JerseyContext} are the same beans as those qualified with {@code @Context}.
  */
+@Deprecated(since = "5.0")
 @Qualifier
 @Retention(RetentionPolicy.RUNTIME)
 @Target({ElementType.METHOD, ElementType.FIELD, ElementType.PARAMETER, ElementType.TYPE})

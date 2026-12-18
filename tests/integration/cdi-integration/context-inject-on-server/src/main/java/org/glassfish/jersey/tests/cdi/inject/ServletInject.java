@@ -1,4 +1,5 @@
 /*
+ * Copyright (c) 2026 Contributors to the Eclipse Foundation.
  * Copyright (c) 2022 Oracle and/or its affiliates. All rights reserved.
  *
  * This program and the accompanying materials are made available under the
@@ -22,6 +23,7 @@ import jakarta.servlet.ServletConfig;
 import jakarta.servlet.ServletContext;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.ws.rs.core.Context;
 import jakarta.ws.rs.core.Response;
 
 public class ServletInject {
@@ -41,12 +43,38 @@ public class ServletInject {
     @Any
     protected ServletContext injectServletContext;
 
+    // Since Jakarta REST 5.0, @Context is a CDI qualifier that selects the instances managed by the implementation
+    @Inject
+    @Context
+    protected HttpServletRequest contextHttpServletRequest;
+
+    @Inject
+    @Context
+    protected HttpServletResponse contextHttpServletResponse;
+
+    @Inject
+    @Context
+    protected ServletConfig contextServletConfig;
+
+    @Inject
+    @Context
+    protected ServletContext contextServletContext;
+
+    // Produced by a producer method with context types as parameters
+    @Inject
+    protected ContextParameters contextParameters;
+
     public boolean check(StringBuilder sb) {
         boolean injected = true;
         injected &= InjectionChecker.checkHttpServletRequest(injectHttpServletRequest, sb);
         injected &= InjectionChecker.checkHttpServletResponse(injectHttpServletResponse, sb);
         injected &= InjectionChecker.checkServletConfig(injectServletConfig, sb);
         injected &= InjectionChecker.checkServletContext(injectServletContext, sb);
+        injected &= InjectionChecker.checkHttpServletRequest(contextHttpServletRequest, sb);
+        injected &= InjectionChecker.checkHttpServletResponse(contextHttpServletResponse, sb);
+        injected &= InjectionChecker.checkServletConfig(contextServletConfig, sb);
+        injected &= InjectionChecker.checkServletContext(contextServletContext, sb);
+        injected &= contextParameters.check(sb);
         return injected;
     }
 

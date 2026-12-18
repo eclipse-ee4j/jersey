@@ -300,13 +300,15 @@ public abstract class InboundMessageContext extends MessageHeaderMethods impleme
      * delegate is not available.
      *
      * @param name the message header.
+     * @param separator the separator used to join multiple header values.
      * @return the message header value. If the message header is not present then
      * {@code null} is returned. If the message header is present but has no
      * value then the empty string is returned. If the message header is present
-     * more than once then the values of joined together and separated by a ','
-     * character.
+     * more than once then the values of joined together and separated by the
+     * provided separator.
      */
-    public String getHeaderString(String name) {
+    @Override
+    public String getHeaderString(String name, String separator) {
         List<String> values = this.headers.get(name);
         if (values == null) {
             return null;
@@ -322,7 +324,7 @@ public abstract class InboundMessageContext extends MessageHeaderMethods impleme
         }
         StringBuilder buffer = new StringBuilder(next);
         while (valuesIterator.hasNext()) {
-            buffer.append(',').append(valuesIterator.next());
+            buffer.append(separator).append(valuesIterator.next());
         }
 
         return buffer.toString();

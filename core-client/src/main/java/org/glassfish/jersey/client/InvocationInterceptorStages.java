@@ -331,6 +331,11 @@ class InvocationInterceptorStages {
             return clientRequest.getHeaderString(name);
         }
 
+        @Override
+        public String getHeaderString(String name, String separator) {
+            return clientRequest.getHeaderString(name, separator);
+        }
+
 //        @Override
         public boolean containsHeaderString(String name, String valueSeparatorRegex, Predicate<String> valuePredicate) {
             return clientRequest.containsHeaderString(name, valueSeparatorRegex, valuePredicate);
@@ -514,6 +519,11 @@ class InvocationInterceptorStages {
         @Override
         public String getHeaderString(String name) {
             return clientResponse.getHeaderString(name);
+        }
+
+        @Override
+        public String getHeaderString(String name, String separator) {
+            return clientResponse.getHeaderString(name, separator);
         }
 
 //        @Override

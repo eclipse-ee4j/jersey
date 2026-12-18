@@ -36,7 +36,7 @@
     <description>Jersey Bill of Materials (BOM)</description>
 
     <properties>
-        <revision>4.0.99-SNAPSHOT</revision>
+        <revision>5.0.99-SNAPSHOT</revision>
     </properties>
 
     <dependencyManagement>

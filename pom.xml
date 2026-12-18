@@ -242,7 +242,7 @@
     </ciManagement>
 
     <properties>
-        <revision>4.0.99-SNAPSHOT</revision>
+        <revision>5.0.99-SNAPSHOT</revision>
         <!-- 17+ Can be used for testing, 21+ for releases -->
         <java.version.min>17</java.version.min>
         <archetype.mvn.plugin.version>3.4.1</archetype.mvn.plugin.version>
@@ -313,7 +313,7 @@
         <arquillian.weld.version>4.0.1.Final</arquillian.weld.version> <!-- 3.0.2.Final fails microprofile TCK tests -->
         <!-- asm is now source integrated - keeping this property to see the version -->
         <!-- see core-server/src/main/java/jersey/repackaged/asm/.. -->
-        <asm.version>9.10.1</asm.version>
+        <asm.version>9.11.1</asm.version>
         <!--required for spring (ext) modules integration -->
         <aspectj.weaver.version>1.9.27</aspectj.weaver.version>
         <bouncycastle.version>1.70</bouncycastle.version>
@@ -460,6 +460,23 @@
                 <groupId>jakarta.annotation</groupId>
                 <artifactId>jakarta.annotation-api</artifactId>
                 <version>${jakarta.annotation.version}</version>
+            </dependency>
+
+            <!-- ASM, as repackaged in jersey-server; aligns e.g. MOXy's and Kryo's ASM (dependency convergence) -->
+            <dependency>
+                <groupId>org.ow2.asm</groupId>
+                <artifactId>asm</artifactId>
+                <version>${asm.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.ow2.asm</groupId>
+                <artifactId>asm-commons</artifactId>
+                <version>${asm.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.ow2.asm</groupId>
+                <artifactId>asm-tree</artifactId>
+                <version>${asm.version}</version>
             </dependency>
 
             <dependency>
@@ -1672,6 +1689,10 @@
                 <configuration>
                     <updatePomFile>true</updatePomFile>
                     <flattenMode>resolveCiFriendliesOnly</flattenMode>
+                    <!-- Since 1.9.0 the default is ${project.build.directory}. As the flattened POM becomes the project's POM
+                         file, child modules would then resolve paths relative to the parent POM (e.g. etc/config for
+                         checkstyle) against the parent's target directory. -->
+                    <outputDirectory>${project.basedir}</outputDirectory>
                 </configuration>
                 <executions>
                     <execution>

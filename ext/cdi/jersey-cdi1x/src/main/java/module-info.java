@@ -1,4 +1,5 @@
 /*
+ * Copyright (c) 2026 Contributors to the Eclipse Foundation.
  * Copyright (c) 2022, 2025 Oracle and/or its affiliates. All rights reserved.
  *
  * This program and the accompanying materials are made available under the
@@ -23,6 +24,7 @@ module org.glassfish.jersey.ext.cdi1x {
     requires jakarta.inject;
     requires jakarta.annotation;
     requires jakarta.ws.rs;
+    requires static jakarta.servlet;
 
     requires org.glassfish.hk2.api;
 
@@ -33,10 +35,12 @@ module org.glassfish.jersey.ext.cdi1x {
     exports org.glassfish.jersey.ext.cdi1x.internal; // @JerseyVetoed
     exports org.glassfish.jersey.ext.cdi1x.internal.spi;
     exports org.glassfish.jersey.ext.cdi1x.spi;
+    exports org.glassfish.jersey.ext.cdi1x.inject.internal; // @JerseyContext
 
     opens org.glassfish.jersey.ext.cdi1x.internal;
     opens org.glassfish.jersey.ext.cdi1x.internal.spi;
     opens org.glassfish.jersey.ext.cdi1x.spi;
+    opens org.glassfish.jersey.ext.cdi1x.inject.internal;
 
     uses org.glassfish.jersey.ext.cdi1x.spi.Hk2CustomBoundTypesProvider;
     uses org.glassfish.jersey.ext.cdi1x.internal.spi.BeanManagerProvider;

@@ -31,7 +31,7 @@
     <properties>
         <maven.compiler.release>17</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <jersey.version>4.0.99-SNAPSHOT</jersey.version> <!-- the public version that pass the tck -->
+        <jersey.version>5.0.99-SNAPSHOT</jersey.version> <!-- the public version that pass the tck -->
         <glassfish.version>8.0.4</glassfish.version>
         <glassfish.home>${project.build.directory}/glassfish8</glassfish.home>
         <jakarta.platform.version>10.0.0</jakarta.platform.version>

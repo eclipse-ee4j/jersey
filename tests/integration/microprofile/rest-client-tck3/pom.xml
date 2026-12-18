@@ -29,6 +29,8 @@
     <artifactId>jersey-rest-client-tck3</artifactId>
 
     <properties>
+        <!-- Surefire 3.7.0 runs TestNG on the JUnit Platform and no longer supports TestNG suite XML files (tck-suite.xml) -->
+        <surefire.mvn.plugin.version>3.6.0</surefire.mvn.plugin.version>
         <surefire.security.argline>-Djava.security.manager -Djava.security.policy=${project.build.directory}/test-classes/server.policy</surefire.security.argline>
         <jetty.version>${jetty9.version}</jetty.version>
         <microprofile.rest.client.version>${microprofile.rest.client3.version}</microprofile.rest.client.version>

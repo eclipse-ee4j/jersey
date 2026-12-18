@@ -18,6 +18,39 @@
 
 package org.glassfish.jersey.ext.cdi1x.internal;
 
+import jakarta.enterprise.context.Dependent;
+import jakarta.enterprise.context.RequestScoped;
+import jakarta.enterprise.context.spi.CreationalContext;
+import jakarta.enterprise.event.Observes;
+import jakarta.enterprise.inject.Alternative;
+import jakarta.enterprise.inject.Any;
+import jakarta.enterprise.inject.Default;
+import jakarta.enterprise.inject.Vetoed;
+import jakarta.enterprise.inject.spi.AfterBeanDiscovery;
+import jakarta.enterprise.inject.spi.AfterTypeDiscovery;
+import jakarta.enterprise.inject.spi.Annotated;
+import jakarta.enterprise.inject.spi.AnnotatedCallable;
+import jakarta.enterprise.inject.spi.AnnotatedConstructor;
+import jakarta.enterprise.inject.spi.AnnotatedParameter;
+import jakarta.enterprise.inject.spi.AnnotatedType;
+import jakarta.enterprise.inject.spi.Bean;
+import jakarta.enterprise.inject.spi.BeanAttributes;
+import jakarta.enterprise.inject.spi.BeanManager;
+import jakarta.enterprise.inject.spi.BeforeBeanDiscovery;
+import jakarta.enterprise.inject.spi.BeforeShutdown;
+import jakarta.enterprise.inject.spi.Extension;
+import jakarta.enterprise.inject.spi.InjectionPoint;
+import jakarta.enterprise.inject.spi.InjectionTarget;
+import jakarta.enterprise.inject.spi.ProcessAnnotatedType;
+import jakarta.enterprise.inject.spi.ProcessBeanAttributes;
+import jakarta.enterprise.inject.spi.ProcessInjectionPoint;
+import jakarta.enterprise.inject.spi.ProcessInjectionTarget;
+import jakarta.enterprise.util.AnnotationLiteral;
+import jakarta.inject.Singleton;
+import jakarta.ws.rs.core.Application;
+import jakarta.ws.rs.core.Configuration;
+import jakarta.ws.rs.core.Context;
+
 import java.lang.annotation.Annotation;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.Field;
@@ -40,40 +73,14 @@ import java.util.function.Supplier;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-import jakarta.enterprise.inject.Vetoed;
-import jakarta.enterprise.inject.spi.BeanManager;
-import jakarta.enterprise.inject.spi.BeforeBeanDiscovery;
-import jakarta.inject.Singleton;
-import jakarta.ws.rs.core.Application;
-
-import jakarta.enterprise.context.Dependent;
-import jakarta.enterprise.context.RequestScoped;
-import jakarta.enterprise.context.spi.CreationalContext;
-import jakarta.enterprise.event.Observes;
-import jakarta.enterprise.inject.Default;
-import jakarta.enterprise.inject.spi.AfterBeanDiscovery;
-import jakarta.enterprise.inject.spi.AfterTypeDiscovery;
-import jakarta.enterprise.inject.spi.Annotated;
-import jakarta.enterprise.inject.spi.AnnotatedCallable;
-import jakarta.enterprise.inject.spi.AnnotatedConstructor;
-import jakarta.enterprise.inject.spi.AnnotatedParameter;
-import jakarta.enterprise.inject.spi.AnnotatedType;
-import jakarta.enterprise.inject.spi.Bean;
-import jakarta.enterprise.inject.spi.BeforeShutdown;
-import jakarta.enterprise.inject.spi.Extension;
-import jakarta.enterprise.inject.spi.InjectionPoint;
-import jakarta.enterprise.inject.spi.InjectionTarget;
-import jakarta.enterprise.inject.spi.ProcessAnnotatedType;
-import jakarta.enterprise.inject.spi.ProcessInjectionTarget;
-import jakarta.enterprise.util.AnnotationLiteral;
-
+import org.glassfish.hk2.api.ClassAnalyzer;
 import org.glassfish.jersey.ext.cdi1x.internal.spi.InjectionManagerInjectedTarget;
 import org.glassfish.jersey.ext.cdi1x.internal.spi.InjectionManagerStore;
 import org.glassfish.jersey.ext.cdi1x.internal.spi.InjectionTargetListener;
 import org.glassfish.jersey.ext.cdi1x.spi.Hk2CustomBoundTypesProvider;
-import org.glassfish.jersey.innate.inject.InternalBinder;
 import org.glassfish.jersey.innate.inject.Bindings;
 import org.glassfish.jersey.innate.inject.InstanceBinding;
+import org.glassfish.jersey.innate.inject.InternalBinder;
 import org.glassfish.jersey.innate.inject.SupplierInstanceBinding;
 import org.glassfish.jersey.internal.inject.Binder;
 import org.glassfish.jersey.internal.inject.CustomAnnotationLiteral;
@@ -84,7 +91,8 @@ import org.glassfish.jersey.internal.util.collection.Cache;
 import org.glassfish.jersey.model.ContractProvider;
 import org.glassfish.jersey.spi.ComponentProvider;
 
-import org.glassfish.hk2.api.ClassAnalyzer;
+import static java.util.Arrays.asList;
+import static java.util.Collections.unmodifiableSet;
 
 /**
  * Jersey CDI integration implementation.
@@ -114,6 +122,13 @@ public class CdiComponentProvider implements ComponentProvider, Extension {
      */
     private final Set<Type> jaxrsInjectableTypes = new HashSet<>();
     private final Set<Type> hk2ProvidedTypes = Collections.synchronizedSet(new HashSet<Type>());
+    // Whether the deployment defines a @Default bean of type Application (e.g. the application's own subclass)
+    private volatile boolean applicationBeanDefined;
+
+    /**
+     * Beans for the {@code @Inject @BeanParam} injection points.
+     */
+    private final BeanParamBeans beanParamBeans = new BeanParamBeans();
     private final Set<Type> jerseyVetoedTypes = Collections.synchronizedSet(new HashSet<Type>());
     private static final Set<DependencyPredicate> jerseyOrDependencyTypes = Collections.synchronizedSet(new LinkedHashSet<>());
     private final ThreadLocal<InjectionManager> threadInjectionManagers = new ThreadLocal<>();
@@ -127,9 +142,10 @@ public class CdiComponentProvider implements ComponentProvider, Extension {
     private final Cache<Class<?>, Boolean> jaxRsComponentCache = new Cache<>(new Function<Class<?>, Boolean>() {
         @Override
         public Boolean apply(final Class<?> clazz) {
-            return Application.class.isAssignableFrom(clazz)
-                    || Providers.isJaxRsProvider(clazz)
-                    || runtimeSpecifics.isJaxRsResource(clazz);
+            return
+                Application.class.isAssignableFrom(clazz) ||
+                Providers.isJaxRsProvider(clazz) ||
+                runtimeSpecifics.isJaxRsResource(clazz);
         }
     });
 
@@ -144,7 +160,7 @@ public class CdiComponentProvider implements ComponentProvider, Extension {
 
     private volatile boolean isHk2Environment;
 
-    private boolean initialized = false;
+    private boolean initialized;
 
     // Shared by multiple clients, which can be initialized in parallel,
     // therefore storing to a thread local and removing after initialization done in the done() method
@@ -154,6 +170,9 @@ public class CdiComponentProvider implements ComponentProvider, Extension {
         customHk2TypesProvider = CdiUtil.lookupService(Hk2CustomBoundTypesProvider.class);
         injectionManagerStore = CdiUtil.createHk2InjectionManagerStore();
         addHK2DepenendencyCheck(CdiComponentProvider::isJerseyOrDependencyType);
+        if (CdiUtil.IS_SERVER_AVAILABLE) {
+            addHK2DepenendencyCheck(RestContextTypes::isContextType);
+        }
     }
 
     @Override
@@ -192,6 +211,7 @@ public class CdiComponentProvider implements ComponentProvider, Extension {
         if (!isHk2Environment) {
             return false;
         }
+
         return initialized && contractProvider != null
                 ? bind(component, contractProvider.getContracts(), contractProvider.getPriority(component))
                 : bind(component, Collections.EMPTY_SET);
@@ -403,10 +423,12 @@ public class CdiComponentProvider implements ComponentProvider, Extension {
                                      final ProcessAnnotatedType processAnnotatedType) {
         final AnnotatedType<?> annotatedType = processAnnotatedType.getAnnotatedType();
 
-        // if one of the JAX-RS annotations is present in the currently seen class, add it to the "whitelist"
-        if (containsJaxRsConstructorInjection(annotatedType)
-                || containsJaxRsFieldInjection(annotatedType)
-                || containsJaxRsMethodInjection(annotatedType)) {
+        // if one of the Jakarta REST annotations is present in the currently seen class, add it to the "whitelist"
+        if (
+            containsJaxRsConstructorInjection(annotatedType) ||
+            containsJaxRsFieldInjection(annotatedType) ||
+            containsJaxRsMethodInjection(annotatedType)) {
+
             jaxrsInjectableTypes.add(annotatedType.getBaseType());
         }
 
@@ -504,8 +526,9 @@ public class CdiComponentProvider implements ComponentProvider, Extension {
     }
 
     private boolean isInjectionProvider(final Type injectedType) {
-        return injectedType instanceof ParameterizedType
-                && ((ParameterizedType) injectedType).getRawType() == jakarta.inject.Provider.class;
+        return
+            injectedType instanceof ParameterizedType parameterizedType &&
+            parameterizedType.getRawType() == jakarta.inject.Provider.class;
     }
 
     private boolean isProviderOfJerseyType(final ParameterizedType provider) {
@@ -513,7 +536,8 @@ public class CdiComponentProvider implements ComponentProvider, Extension {
         if (firstArgumentType instanceof Class && isJerseyOrDependencyType((Class<?>) firstArgumentType)) {
             return true;
         }
-        return (customHk2TypesProvider != null && customHk2TypesProvider.getHk2Types().contains(firstArgumentType));
+
+        return customHk2TypesProvider != null && customHk2TypesProvider.getHk2Types().contains(firstArgumentType);
     }
 
     private <T> void addInjecteeToSkip(final Class<?> componentClass, final Map<Class<?>, Set<T>> toSkip, final T member) {
@@ -522,6 +546,26 @@ public class CdiComponentProvider implements ComponentProvider, Extension {
         }
         toSkip.get(componentClass).add(member);
     }
+
+    /**
+     * Qualifiers of a bean for a type that Jersey provides: {@code @Default} for {@code @Inject X}, {@code @Context} for
+     * {@code @Inject @Context X} (as {@code @Context} is a qualifier since Jakarta REST 5.0), and {@code @Any}.
+     */
+    private static final Set<Annotation> JERSEY_PROVIDED_QUALIFIERS = unmodifiableSet(new HashSet<>(
+            asList(
+                Default.Literal.INSTANCE,
+                Context.Literal.INSTANCE,
+                Any.Literal.INSTANCE)));
+
+    /**
+     * Qualifiers of a bean for a type that Jersey provides only for {@code @Inject @Context X}. It must not have
+     * {@code @Default}, since another bean (e.g. the application's own {@code Application} subclass) serves
+     * {@code @Inject X}.
+     */
+    private static final Set<Annotation> CONTEXT_ONLY_QUALIFIERS = unmodifiableSet(new HashSet<>(
+            asList(
+                Context.Literal.INSTANCE,
+                Any.Literal.INSTANCE)));
 
     /**
      * Auxiliary annotation for mocked beans used to cover Jersey/HK2 injected injection points.
@@ -536,7 +580,7 @@ public class CdiComponentProvider implements ComponentProvider, Extension {
      * Get the types provided by HK2
      * @return Types that HK2 is to inject
      */
-    /* package */ boolean isHk2ProvidedType(Type type) {
+    boolean isHk2ProvidedType(Type type) {
         return hk2ProvidedTypes.contains(type);
     }
 
@@ -547,7 +591,7 @@ public class CdiComponentProvider implements ComponentProvider, Extension {
      *
      * @return fields to skip when injecting via HK2
      */
-    /* package */ Map<Class<?>, Set<Field>> getFieldsToSkip() {
+    Map<Class<?>, Set<Field>> getFieldsToSkip() {
         return fieldsToSkip;
     }
 
@@ -558,7 +602,7 @@ public class CdiComponentProvider implements ComponentProvider, Extension {
      *
      * @return methods to skip when injecting via HK2
      */
-    /* package */ Map<Class<?>, Set<Method>> getMethodsToSkip() {
+    Map<Class<?>, Set<Method>> getMethodsToSkip() {
         return methodsToSkip;
     }
 
@@ -574,13 +618,44 @@ public class CdiComponentProvider implements ComponentProvider, Extension {
     }
 
     /**
+     * Get the instance of the given type from the {@link InjectionManager injection manager} of the current Jersey
+     * application. Used by CDI beans that delegate to Jersey.
+     *
+     * @param type type of the instance.
+     * @return the instance, or {@code null} if Jersey provides none.
+     */
+    Object getJerseyInstance(final Type type) {
+        return getJerseyInjectionManager().getInstance(type);
+    }
+
+    /**
+     * Create an instance of the given class, and inject it, by the {@link InjectionManager injection manager} of the
+     * current Jersey application. Used by CDI beans that delegate to Jersey.
+     *
+     * @param clazz class of the instance.
+     * @param <T>   type of the instance.
+     * @return the new instance.
+     */
+    <T> T createJerseyInstance(final Class<T> clazz) {
+        return getJerseyInjectionManager().createAndInitialize(clazz);
+    }
+
+    private InjectionManager getJerseyInjectionManager() {
+        InjectionManager injectionManager = getEffectiveInjectionManager();
+        if (injectionManager == null || /* reload */ injectionManager.isShutdown()) {
+            injectionManager = threadInjectionManagers.get();
+        }
+        return injectionManager;
+    }
+
+    /**
      * Add HK2 {@link InjectionManager injection manager} (to a proxied instance).
      * <p/>
      * Note: Do NOT lower the visibility of this method. CDI proxies need at least this visibility.
      *
      * @param injectionManager injection manager.
      */
-    /* package */ void addInjectionManager(final InjectionManager injectionManager) {
+    void addInjectionManager(final InjectionManager injectionManager) {
         injectionManagerStore.registerInjectionManager(injectionManager);
     }
 
@@ -592,7 +667,7 @@ public class CdiComponentProvider implements ComponentProvider, Extension {
      *
      * @param target new injected target.
      */
-    /* package */ void notify(final InjectionManagerInjectedTarget target) {
+    void notify(final InjectionManagerInjectedTarget target) {
         if (injectionManagerStore instanceof InjectionTargetListener) {
             ((InjectionTargetListener) injectionManagerStore).notify(target);
         }
@@ -604,7 +679,7 @@ public class CdiComponentProvider implements ComponentProvider, Extension {
      * @param clazz type to be introspected.
      * @return true if the type represents a JAX-RS component type.
      */
-    /* package */ boolean isJaxRsComponentType(final Class<?> clazz) {
+    boolean isJaxRsComponentType(final Class<?> clazz) {
         return jaxRsComponentCache.apply(clazz);
     }
 
@@ -638,6 +713,7 @@ public class CdiComponentProvider implements ComponentProvider, Extension {
                 return true;
             }
         }
+
         return false;
     }
 
@@ -737,9 +813,11 @@ public class CdiComponentProvider implements ComponentProvider, Extension {
     private class Hk2Bean implements Bean {
 
         private final Type t;
+        private final Set<Annotation> qualifiers;
 
-        public Hk2Bean(final Type t) {
+        public Hk2Bean(final Type t, final Set<Annotation> qualifiers) {
             this.t = t;
+            this.qualifiers = qualifiers;
         }
 
         @Override
@@ -759,12 +837,7 @@ public class CdiComponentProvider implements ComponentProvider, Extension {
 
         @Override
         public Object create(final CreationalContext creationalContext) {
-            InjectionManager injectionManager = getEffectiveInjectionManager();
-            if (injectionManager == null || /* reload */ injectionManager.isShutdown()) {
-                injectionManager = threadInjectionManagers.get();
-            }
-
-            return injectionManager.getInstance(t);
+            return getJerseyInstance(t);
         }
 
         @Override
@@ -778,7 +851,7 @@ public class CdiComponentProvider implements ComponentProvider, Extension {
 
         @Override
         public Set getQualifiers() {
-            return Collections.singleton(new CdiDefaultAnnotation());
+            return qualifiers;
         }
 
         @Override
@@ -864,18 +937,59 @@ public class CdiComponentProvider implements ComponentProvider, Extension {
             hk2ProvidedTypes.addAll(customHk2TypesProvider.getHk2Types());
         }
 
+        // The beans for the Jakarta REST context types are always registered, so that they are available for any
+        // injection point, including producer, disposer and observer method parameters and programmatic lookup.
+        final boolean contextTypesRegistered = CdiUtil.IS_SERVER_AVAILABLE;
+        if (contextTypesRegistered) {
+            for (final Class<?> t : RestContextTypes.TYPES) {
+                abd.addBean(new Hk2Bean(t, JERSEY_PROVIDED_QUALIFIERS));
+            }
+            // @Context Application is the deployed Application; @Inject Application only if no other bean serves it
+            abd.addBean(new Hk2Bean(Application.class,
+                    applicationBeanDefined ? CONTEXT_ONLY_QUALIFIERS : JERSEY_PROVIDED_QUALIFIERS));
+            if (ServletContextTypes.isAvailable()) {
+                ServletContextTypes.addBeans(abd, this);
+            }
+            beanParamBeans.addBeans(abd, this);
+        }
+
         for (final Type t : hk2ProvidedTypes) {
-            abd.addBean(new Hk2Bean(t));
+            if (!(contextTypesRegistered && RestContextTypes.isContextType(t))) {
+                abd.addBean(new Hk2Bean(t, JERSEY_PROVIDED_QUALIFIERS));
+            }
+        }
+    }
+
+    /**
+     * A {@code ResourceConfig} subclass is both an {@link Application} and a {@link Configuration}. As a bean, it would be
+     * ambiguous with the {@code Configuration} bean registered by Jersey, so it is vetoed, unless it is an alternative.
+     */
+    @SuppressWarnings("unused")
+    private void vetoConfigurationApplication(@Observes final ProcessAnnotatedType<? extends Application> event) {
+        final Class<?> applicationClass = event.getAnnotatedType().getJavaClass();
+        if (Configuration.class.isAssignableFrom(applicationClass) && !applicationClass.isAnnotationPresent(Alternative.class)) {
+            event.veto();
+        }
+    }
+
+    @SuppressWarnings("unused")
+    private void processBeanParamInjectionPoint(@Observes final ProcessInjectionPoint<?, ?> event) {
+        beanParamBeans.collect(event.getInjectionPoint());
+    }
+
+    @SuppressWarnings("unused")
+    private void processApplicationBean(@Observes final ProcessBeanAttributes<? extends Application> event) {
+        final BeanAttributes<?> attributes = event.getBeanAttributes();
+        if (attributes.getTypes().contains(Application.class)
+                && attributes.getQualifiers().stream().anyMatch(q -> q.annotationType() == Default.class)) {
+            applicationBeanDefined = true;
         }
     }
 
     @SuppressWarnings("unused")
     private void beforeBeanDiscovery(@Observes final BeforeBeanDiscovery beforeBeanDiscovery, final BeanManager beanManager) {
         if (CdiUtil.IS_SERVER_AVAILABLE) {
-            beforeBeanDiscovery.addAnnotatedType(
-                    beanManager.createAnnotatedType(CdiComponentProviderServerRuntimeSpecifics.JaxRsParamProducer.class),
-                    "Jersey " + CdiComponentProviderServerRuntimeSpecifics.JaxRsParamProducer.class.getName()
-            );
+            CdiComponentProviderServerRuntimeSpecifics.JaxRsParamProducer.addTo(beforeBeanDiscovery);
         }
 
         beforeBeanDiscovery.addAnnotatedType(

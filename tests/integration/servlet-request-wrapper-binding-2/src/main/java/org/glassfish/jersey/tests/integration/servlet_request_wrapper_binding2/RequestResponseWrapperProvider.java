@@ -298,6 +298,11 @@ public class RequestResponseWrapperProvider extends NoOpServletContainerProvider
                 }
 
                 @Override
+                public void sendEarlyHints() {
+                    getHttpServletResponse().sendEarlyHints();
+                }
+
+                @Override
                 public void sendError(int i) throws IOException {
                     getHttpServletResponse().sendError(i);
                 }

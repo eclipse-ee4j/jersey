@@ -38,7 +38,7 @@
     <properties>
         <maven.compiler.release>17</maven.compiler.release>
         <hk2.version>4.0.2</hk2.version>
-        <jersey.version>4.0.99-SNAPSHOT</jersey.version>
+        <jersey.version>5.0.99-SNAPSHOT</jersey.version>
     </properties>
 
     <build>

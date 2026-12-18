@@ -1,4 +1,5 @@
 /*
+ * Copyright (c) 2026 Contributors to the Eclipse Foundation.
  * Copyright (c) 2017, 2020 Oracle and/or its affiliates. All rights reserved.
  *
  * This program and the accompanying materials are made available under the
@@ -30,6 +31,7 @@ import jakarta.inject.Inject;
 import jakarta.inject.Singleton;
 
 import org.glassfish.jersey.internal.inject.ContextInjectionResolver;
+import org.glassfish.jersey.internal.inject.ContextQualifier;
 import org.glassfish.jersey.internal.inject.ForeignRequestScopeBridge;
 import org.glassfish.jersey.internal.util.ReflectionHelper;
 import org.glassfish.jersey.internal.util.collection.Cache;
@@ -81,7 +83,9 @@ public class ContextInjectionResolverImpl implements InjectionResolver<Context>,
             = new Cache<>(cacheKey -> serviceLocator.getInjecteeDescriptor(cacheKey.injectee));
 
     @Override
-    public Object resolve(Injectee injectee, ServiceHandle<?> root) {
+    public Object resolve(Injectee originalInjectee, ServiceHandle<?> root) {
+        // @Context is a qualifier since Jakarta REST 5.0, but it must not narrow the lookup of the Jersey-provided instance.
+        Injectee injectee = withoutContextQualifier(originalInjectee);
         Type requiredType = injectee.getRequiredType();
         boolean isHk2Factory = ReflectionHelper.isSubClassOf(requiredType, Factory.class);
         Injectee newInjectee;
@@ -121,6 +125,15 @@ public class ContextInjectionResolverImpl implements InjectionResolver<Context>,
         return resolve(hk2injectee, null);
     }
 
+    private static Injectee withoutContextQualifier(Injectee injectee) {
+        if (!ContextQualifier.isPresent(injectee.getRequiredQualifiers())) {
+            return injectee;
+        }
+        InjecteeImpl stripped = new InjecteeImpl(injectee);
+        stripped.setRequiredQualifiers(ContextQualifier.remove(injectee.getRequiredQualifiers()));
+        return stripped;
+    }
+
     private static InjecteeImpl toInjecteeImpl(org.glassfish.jersey.internal.inject.Injectee injectee) {
         InjecteeImpl hk2injectee = new InjecteeImpl() {
             @Override
@@ -129,7 +142,7 @@ public class ContextInjectionResolverImpl implements InjectionResolver<Context>,
             }
         };
         hk2injectee.setRequiredType(injectee.getRequiredType());
-        hk2injectee.setRequiredQualifiers(injectee.getRequiredQualifiers());
+        hk2injectee.setRequiredQualifiers(ContextQualifier.remove(injectee.getRequiredQualifiers()));
         hk2injectee.setParent(injectee.getParent());
         if (injectee.getInjecteeDescriptor() != null) {
             hk2injectee.setInjecteeDescriptor((ActiveDescriptor<?>) injectee.getInjecteeDescriptor().get());
