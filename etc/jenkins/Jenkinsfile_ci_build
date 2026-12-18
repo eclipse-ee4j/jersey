@@ -22,7 +22,7 @@ pipeline {
                 // Fastest possible check
                 sh 'mvn -V -B -e -ntp clean install -DskipTests'
                 // Check for version irregularities
-                sh 'mvn -B -e -ntp clean verify -f tests/version-agnostic -Djersey.version=4.0.99-SNAPSHOT'
+                sh 'mvn -B -e -ntp clean verify -f tests/version-agnostic -Djersey.version=5.0.99-SNAPSHOT'
 
                 // Tests
                 sh 'mvn -B -e -ntp clean install -Dcheckstyle.skip=true'
