@@ -371,6 +371,12 @@
             <version>${project.version}</version>
         </dependency>
         <dependency>
+            <!-- Provided-scoped in jersey-declarative-linking; CDI API 5 no longer brings it in transitively -->
+            <groupId>jakarta.el</groupId>
+            <artifactId>jakarta.el-api</artifactId>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
             <groupId>org.glassfish.jersey.ext</groupId>
             <artifactId>jersey-micrometer</artifactId>
             <version>${project.version}</version>
