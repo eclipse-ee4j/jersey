@@ -28,8 +28,8 @@
 
     <artifactId>jersey-container-netty-http</artifactId>
     <packaging>jar</packaging>
-    <name>jersey-container-netty-http</name>
 
+    <name>jersey-container-netty-http</name>
     <description>Netty Http Container.</description>
 
     <dependencies>
@@ -53,12 +53,6 @@
             <scope>provided</scope>
             <optional>true</optional>
         </dependency>
-        <dependency>
-            <groupId>jakarta.activation</groupId>
-            <artifactId>jakarta.activation-api</artifactId>
-            <optional>true</optional>
-            <scope>provided</scope>
-        </dependency>
     </dependencies>
 
     <build>
@@ -80,5 +74,4 @@
             </plugin>
         </plugins>
     </build>
-
 </project>

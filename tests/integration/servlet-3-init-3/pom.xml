@@ -28,8 +28,8 @@
 
     <artifactId>servlet-3-init-3</artifactId>
     <packaging>war</packaging>
-    <name>jersey-tests-integration-servlet-3-init-3</name>
 
+    <name>jersey-tests-integration-servlet-3-init-3</name>
     <description>Servlet integration test - servlet-3-init-3 - both Application.getClasses and Application.getSingletons return an empty collection</description>
 
     <dependencies>
@@ -56,8 +56,8 @@
                 <artifactId>maven-failsafe-plugin</artifactId>
             </plugin>
             <plugin>
-                <groupId>org.eclipse.jetty.ee10</groupId>
-                <artifactId>jetty-ee10-maven-plugin</artifactId>
+                <groupId>org.eclipse.jetty.ee11</groupId>
+                <artifactId>jetty-ee11-maven-plugin</artifactId>
             </plugin>
         </plugins>
     </build>

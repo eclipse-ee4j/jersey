@@ -28,12 +28,18 @@
 
     <artifactId>cdi-with-jersey-injection-custom-cfg-webapp</artifactId>
     <packaging>war</packaging>
-    <name>jersey-tests-cdi-with-jersey-injection-custom-cfg-webapp</name>
 
+    <name>jersey-tests-cdi-with-jersey-injection-custom-cfg-webapp</name>
     <description>
         Jersey CDI test web application, this one uses Jersey (non JAX-RS) component injection and Jersey/CDI SPI to config
         HK2 custom bindings.
     </description>
+
+    <properties>
+        <skipTests>true</skipTests>
+        <testContainerFactory>org.glassfish.jersey.test.external.ExternalTestContainerFactory</testContainerFactory>
+        <testContainerPort>8080</testContainerPort>
+    </properties>
 
     <dependencies>
         <dependency>
@@ -62,8 +68,8 @@
             <scope>provided</scope>
         </dependency>
         <dependency>
-            <groupId>jakarta.cdi</groupId>
-            <artifactId>jakarta.cdi-api</artifactId>
+            <groupId>jakarta.enterprise</groupId>
+            <artifactId>jakarta.enterprise.cdi-api</artifactId>
             <scope>provided</scope>
         </dependency>
         <dependency>
@@ -88,10 +94,4 @@
             </plugin>
         </plugins>
     </build>
-
-    <properties>
-        <skipTests>true</skipTests>
-        <testContainerFactory>org.glassfish.jersey.test.external.ExternalTestContainerFactory</testContainerFactory>
-        <testContainerPort>8080</testContainerPort>
-    </properties>
 </project>

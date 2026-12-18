@@ -28,23 +28,11 @@
 
     <artifactId>jersey-cdi1x-validation</artifactId>
     <packaging>jar</packaging>
-    <name>jersey-ext-cdi1x-validation</name>
 
-    <description>Jersey CDI 1.x Jakarta Validation Support</description>
+    <name>jersey-ext-cdi1x-validation</name>
+    <description>Jersey CDI 1.x Bean Validation Support</description>
 
     <dependencies>
-        <dependency>
-            <groupId>jakarta.cdi</groupId>
-            <artifactId>jakarta.cdi-api</artifactId>
-            <scope>provided</scope>
-            <exclusions>
-                <!-- Remove ancient jakarta.el that causes problems with Hibernate -->
-                <exclusion>
-                    <groupId>jakarta.el</groupId>
-                    <artifactId>jakarta.el-api</artifactId>
-                </exclusion>
-            </exclusions>
-        </dependency>
 
         <dependency>
             <groupId>org.glassfish.jersey.core</groupId>
@@ -71,6 +59,19 @@
             <version>${project.version}</version>
             <scope>provided</scope>
         </dependency>
+
+        <dependency>
+            <groupId>jakarta.enterprise</groupId>
+            <artifactId>jakarta.enterprise.cdi-api</artifactId>
+            <scope>provided</scope>
+            <exclusions>
+                <!-- Remove ancient jakarta.el that causes problems with Hibernate -->
+                <exclusion>
+                    <groupId>jakarta.el</groupId>
+                    <artifactId>jakarta.el-api</artifactId>
+                </exclusion>
+            </exclusions>
+        </dependency>
     </dependencies>
 
     <build>
@@ -91,6 +92,17 @@
         </pluginManagement>
         <plugins>
             <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <configuration>
+                    <compilerArgs combine.children="append">
+                        <!-- Hibernate Validator 9 does not export the package of its @MethodValidated interceptor binding -->
+                        <arg>--add-exports</arg>
+                        <arg>org.hibernate.validator.cdi/org.hibernate.validator.cdi.interceptor.internal=org.glassfish.jersey.ext.cdi1x.validation</arg>
+                    </compilerArgs>
+                </configuration>
+            </plugin>
+            <plugin>
                 <groupId>com.sun.istack</groupId>
                 <artifactId>istack-commons-maven-plugin</artifactId>
                 <inherited>true</inherited>
@@ -107,7 +119,7 @@
                 <extensions>true</extensions>
                 <configuration>
                     <instructions>
-                        <Export-Package>org.glassfish.jersey.ext.cdi1x.validation.internal;version=${project.version}</Export-Package>
+                        <Export-Package>org.glassfish.jersey.ext.cdi1x.validation.internal;version=$${project.version.osgi}</Export-Package>
                         <Import-Package>
                             ${jakarta.annotation.osgi.version},
                             ${cdi.osgi.version},
@@ -119,5 +131,4 @@
             </plugin>
         </plugins>
     </build>
-
 </project>

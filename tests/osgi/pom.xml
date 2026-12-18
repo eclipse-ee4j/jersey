@@ -29,8 +29,8 @@
     <groupId>org.glassfish.jersey.tests.osgi</groupId>
     <artifactId>project</artifactId>
     <packaging>pom</packaging>
-    <name>jersey-tests-osgi</name>
 
+    <name>jersey-tests-osgi</name>
     <description>
         Test modules containing test scenario types that cover OSGi.
     </description>

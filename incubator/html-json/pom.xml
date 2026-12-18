@@ -30,7 +30,6 @@
     <artifactId>html-json</artifactId>
 
     <name>jersey-media-html-json</name>
-
     <description>
         JAX-RS Reader/Writer via net.java.html.json library that provides
         JSON serialization and deserialization using lightweight (no reflection)
@@ -107,6 +106,7 @@
             <groupId>org.netbeans.html</groupId>
             <artifactId>ko-ws-tyrus</artifactId>
             <version>${net.java.html.version}</version>
+            <scope>runtime</scope>
             <exclusions>
                 <exclusion>
                     <groupId>org.glassfish.grizzly</groupId>
@@ -117,7 +117,6 @@
                     <artifactId>grizzly-http-server</artifactId>
                 </exclusion>
             </exclusions>
-            <scope>runtime</scope>
         </dependency>
         <!-- Overwrite Grizzly dependency defined in ko-ws-tyrus -->
         <dependency>
@@ -146,7 +145,7 @@
                         <id>default-compile</id>
                         <configuration>
                             <!-- compile everything to ensure module-info contains right entries -->
-                            <release>11</release>
+                            <release>17</release>
                             <compilerArgs>
                                 <arg>--add-reads</arg>
                                 <arg>org.glassfish.jersey.incubator.html.json=ALL-UNNAMED</arg>

@@ -28,8 +28,8 @@
 
     <artifactId>e2e-inject</artifactId>
     <packaging>pom</packaging>
-    <name>jersey-tests-e2e-inject</name>
 
+    <name>jersey-tests-e2e-inject</name>
     <description>Jersey E2E Inject tests</description>
 
     <modules>

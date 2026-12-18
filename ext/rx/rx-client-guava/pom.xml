@@ -27,8 +27,8 @@
     </parent>
 
     <artifactId>jersey-rx-client-guava</artifactId>
-    <name>jersey-ext-rx-client-guava</name>
 
+    <name>jersey-ext-rx-client-guava</name>
     <description>Jersey Reactive Client - Guava (ListenableFuture) provider.</description>
 
     <dependencies>

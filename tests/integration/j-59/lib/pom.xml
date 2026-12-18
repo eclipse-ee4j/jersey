@@ -29,6 +29,7 @@
 
     <artifactId>j-59-ejb-lib</artifactId>
     <packaging>jar</packaging>
+
     <name>jersey-tests-integration-j-59-ejb-lib</name>
 
     <dependencies>

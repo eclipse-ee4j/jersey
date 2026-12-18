@@ -28,8 +28,8 @@
 
     <artifactId>jersey-container-servlet</artifactId>
     <packaging>jar</packaging>
-    <name>jersey-container-servlet</name>
 
+    <name>jersey-container-servlet</name>
     <description>Jersey core Servlet 3.x implementation</description>
 
     <dependencies>
@@ -96,5 +96,4 @@
              </plugin>
          </plugins>
     </build>
-
 </project>

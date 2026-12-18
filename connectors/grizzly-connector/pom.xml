@@ -28,8 +28,8 @@
 
     <artifactId>jersey-grizzly-connector</artifactId>
     <packaging>jar</packaging>
-    <name>jersey-connectors-grizzly</name>
 
+    <name>jersey-connectors-grizzly</name>
     <description>Jersey Client Transport via Grizzly</description>
 
     <properties>
@@ -98,5 +98,4 @@
             </plugin>
         </plugins>
     </build>
-
 </project>

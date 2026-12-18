@@ -29,8 +29,8 @@
     <groupId>org.glassfish.jersey.ext.cdi</groupId>
     <artifactId>project</artifactId>
     <packaging>pom</packaging>
-    <name>jersey-cdi-support</name>
 
+    <name>jersey-cdi-support</name>
     <description>Jersey CDI providers umbrella project module</description>
 
     <modules>
@@ -42,5 +42,4 @@
         <module>jersey-cdi1x-validation</module>
         <module>jersey-weld2-se</module>
     </modules>
-
 </project>

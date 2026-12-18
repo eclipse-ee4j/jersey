@@ -28,43 +28,19 @@
 
     <artifactId>jersey-media-json-binding</artifactId>
     <packaging>jar</packaging>
-    <name>jersey-media-json-binding</name>
 
+    <name>jersey-media-json-binding</name>
     <description>
         Jersey JSON-B support module.
     </description>
 
-    <build>
-        <plugins>
-            <plugin>
-                <groupId>com.sun.istack</groupId>
-                <artifactId>istack-commons-maven-plugin</artifactId>
-                <inherited>true</inherited>
-            </plugin>
-            <plugin>
-                <groupId>org.codehaus.mojo</groupId>
-                <artifactId>build-helper-maven-plugin</artifactId>
-                <inherited>true</inherited>
-            </plugin>
-            <plugin>
-                <groupId>org.apache.felix</groupId>
-                <artifactId>maven-bundle-plugin</artifactId>
-                <inherited>true</inherited>
-                <extensions>true</extensions>
-                <configuration>
-                    <instructions>
-                        <Export-Package>org.glassfish.jersey.jsonb.*</Export-Package>
-                        <Import-Package>
-                            ${jakarta.annotation.osgi.version},
-                            ${jakarta.rest.osgi.version},
-                            *
-                        </Import-Package>
-                    </instructions>
-                    <unpackBundle>true</unpackBundle>
-                </configuration>
-            </plugin>
-        </plugins>
-    </build>
+    <properties>
+	<!-- JPMS relatest test config -->
+        <surefire.coverage.argline>
+            --add-reads org.glassfish.jersey.media.jsonb=org.glassfish.jersey.inject.hk2
+            --add-modules=ALL-MODULE-PATH
+        </surefire.coverage.argline>
+    </properties>
 
     <dependencies>
         <dependency>
@@ -84,6 +60,13 @@
         <dependency>
             <groupId>org.eclipse.parsson</groupId>
             <artifactId>parsson</artifactId>
+            <!-- Parsson 1.1.9 depends on JSON-P API 2.1.3; Jersey uses the EE 12 milestone -->
+            <exclusions>
+                <exclusion>
+                    <groupId>jakarta.json</groupId>
+                    <artifactId>jakarta.json-api</artifactId>
+                </exclusion>
+            </exclusions>
         </dependency>
 
         <dependency>
@@ -116,11 +99,35 @@
         </dependency>
     </dependencies>
 
-    <properties>
-	<!-- JPMS relatest test config -->
-        <surefire.coverage.argline>
-            --add-reads org.glassfish.jersey.media.jsonb=org.glassfish.jersey.inject.hk2
-            --add-modules=ALL-MODULE-PATH
-        </surefire.coverage.argline>
-    </properties>
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>com.sun.istack</groupId>
+                <artifactId>istack-commons-maven-plugin</artifactId>
+                <inherited>true</inherited>
+            </plugin>
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>build-helper-maven-plugin</artifactId>
+                <inherited>true</inherited>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.felix</groupId>
+                <artifactId>maven-bundle-plugin</artifactId>
+                <inherited>true</inherited>
+                <extensions>true</extensions>
+                <configuration>
+                    <instructions>
+                        <Export-Package>org.glassfish.jersey.jsonb.*</Export-Package>
+                        <Import-Package>
+                            ${jakarta.annotation.osgi.version},
+                            ${jakarta.rest.osgi.version},
+                            *
+                        </Import-Package>
+                    </instructions>
+                    <unpackBundle>true</unpackBundle>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
 </project>

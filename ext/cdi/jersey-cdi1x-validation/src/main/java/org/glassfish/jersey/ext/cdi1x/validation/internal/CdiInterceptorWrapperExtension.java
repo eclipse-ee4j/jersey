@@ -1,5 +1,4 @@
 /*
- * Copyright (c) 2026 Contributors to Eclipse Foundation.
  * Copyright (c) 2015, 2025 Oracle and/or its affiliates. All rights reserved.
  *
  * This program and the accompanying materials are made available under the

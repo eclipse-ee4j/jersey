@@ -29,7 +29,15 @@
 
     <artifactId>ejb-multimodule-war</artifactId>
     <packaging>war</packaging>
+
     <name>jersey-tests-integration-ejb-multimodule-war</name>
+
+    <properties>
+        <failOnMissingWebXml>false</failOnMissingWebXml>
+        <skipTests>true</skipTests>
+        <testContainerFactory>org.glassfish.jersey.test.external.ExternalTestContainerFactory</testContainerFactory>
+        <testContainerPort>8080</testContainerPort>
+    </properties>
 
     <dependencies>
         <dependency>
@@ -38,8 +46,8 @@
             <scope>provided</scope>
         </dependency>
         <dependency>
-            <groupId>jakarta.cdi</groupId>
-            <artifactId>jakarta.cdi-api</artifactId>
+            <groupId>jakarta.enterprise</groupId>
+            <artifactId>jakarta.enterprise.cdi-api</artifactId>
             <scope>provided</scope>
         </dependency>
         <dependency>
@@ -105,11 +113,4 @@
             </plugin>
         </plugins>
     </build>
-
-    <properties>
-        <failOnMissingWebXml>false</failOnMissingWebXml>
-        <skipTests>true</skipTests>
-        <testContainerFactory>org.glassfish.jersey.test.external.ExternalTestContainerFactory</testContainerFactory>
-        <testContainerPort>8080</testContainerPort>
-    </properties>
 </project>

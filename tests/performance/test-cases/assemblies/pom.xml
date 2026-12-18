@@ -31,5 +31,4 @@
 
     <name>jersey-tests-performance-assemblies</name>
     <description>Jersey performance test-cases shared assembly types.</description>
-
 </project>

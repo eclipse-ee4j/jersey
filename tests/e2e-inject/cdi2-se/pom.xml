@@ -28,8 +28,8 @@
 
     <artifactId>e2e-inject-cdi2-se</artifactId>
     <packaging>jar</packaging>
-    <name>jersey-tests-e2e-inject-cdi-se</name>
 
+    <name>jersey-tests-e2e-inject-cdi-se</name>
     <description>Jersey E2E Inject CDI SE tests</description>
 
     <properties>
@@ -49,6 +49,12 @@
         <dependency>
             <groupId>org.glassfish.jersey.core</groupId>
             <artifactId>jersey-server</artifactId>
+        </dependency>
+        <dependency>
+            <!-- Required on the module path by jakarta.cdi.el (jakarta.cdi-el-api), a dependency of Weld 7 -->
+            <groupId>jakarta.el</groupId>
+            <artifactId>jakarta.el-api</artifactId>
+            <scope>test</scope>
         </dependency>
         <dependency>
             <groupId>org.glassfish.jersey.test-framework.providers</groupId>

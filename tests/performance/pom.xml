@@ -29,8 +29,8 @@
     <groupId>org.glassfish.jersey.tests.performance</groupId>
     <artifactId>project</artifactId>
     <packaging>pom</packaging>
-    <name>jersey-tests-performance</name>
 
+    <name>jersey-tests-performance</name>
     <description>
         Performance tests.
     </description>
@@ -41,5 +41,4 @@
         <module>test-cases</module>
         <module>tools</module>
     </modules>
-
 </project>

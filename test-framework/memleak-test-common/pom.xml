@@ -27,6 +27,7 @@
     </parent>
 
     <artifactId>memleak-test-common</artifactId>
+
     <name>jersey-test-framework-memleak-test-common</name>
 
     <dependencies>
@@ -47,5 +48,4 @@
             <scope>compile</scope>
         </dependency>
     </dependencies>
-
 </project>

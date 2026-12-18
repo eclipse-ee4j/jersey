@@ -28,8 +28,8 @@
 
     <artifactId>jersey-2176</artifactId>
     <packaging>war</packaging>
-    <name>jersey-tests-integration-jersey-2176</name>
 
+    <name>jersey-tests-integration-jersey-2176</name>
     <description>Servlet integration test - JERSEY-2176 - Problems with calling close() and flush()
         methods on underlying output stream.</description>
 
@@ -62,10 +62,9 @@
                 <artifactId>maven-failsafe-plugin</artifactId>
             </plugin>
             <plugin>
-                <groupId>org.eclipse.jetty.ee9</groupId>
-                <artifactId>jetty-ee9-maven-plugin</artifactId>
+                <groupId>org.eclipse.jetty.ee10</groupId>
+                <artifactId>jetty-ee10-maven-plugin</artifactId>
             </plugin>
         </plugins>
     </build>
-
 </project>

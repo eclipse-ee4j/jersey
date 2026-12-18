@@ -22,8 +22,8 @@
 
     <artifactId>helloworld-weld</artifactId>
     <packaging>jar</packaging>
-    <name>jersey-examples-helloworld-weld</name>
 
+    <name>jersey-examples-helloworld-weld</name>
     <description>Jersey annotated resource class "Hello world" example with Weld support.</description>
 
     <dependencies>
@@ -36,8 +36,8 @@
             <artifactId>jersey-hk2</artifactId>
         </dependency>
         <dependency>
-            <groupId>jakarta.cdi</groupId>
-            <artifactId>jakarta.cdi-api</artifactId>
+            <groupId>jakarta.enterprise</groupId>
+            <artifactId>jakarta.enterprise.cdi-api</artifactId>
         </dependency>
         <dependency>
             <groupId>org.glassfish.jersey.test-framework.providers</groupId>
@@ -143,5 +143,4 @@
             </build>
         </profile>
     </profiles>
-
 </project>

@@ -28,8 +28,8 @@
 
     <artifactId>sonar-test</artifactId>
     <packaging>war</packaging>
-    <name>jersey-tests-integration-sonar-test</name>
 
+    <name>jersey-tests-integration-sonar-test</name>
     <description>
         The purpose of this module is to provide an ability to check whether Sonar's code coverage includes
         lines of code executed from an externally executed JVM, Jetty web server in this case.
@@ -58,10 +58,9 @@
                 <artifactId>maven-failsafe-plugin</artifactId>
             </plugin>
             <plugin>
-                <groupId>org.eclipse.jetty.ee10</groupId>
-                <artifactId>jetty-ee10-maven-plugin</artifactId>
+                <groupId>org.eclipse.jetty.ee11</groupId>
+                <artifactId>jetty-ee11-maven-plugin</artifactId>
             </plugin>
         </plugins>
     </build>
-
 </project>

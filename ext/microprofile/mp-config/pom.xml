@@ -17,17 +17,17 @@
 
 -->
 
-<project xmlns="http://maven.apache.org/POM/4.0.0"
-         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
-    <parent>
-        <artifactId>project</artifactId>
-        <groupId>org.glassfish.jersey.ext.microprofile</groupId>
-        <version>${revision}</version>
-    </parent>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
+    <parent>
+        <groupId>org.glassfish.jersey.ext.microprofile</groupId>
+        <artifactId>project</artifactId>
+        <version>${revision}</version>
+    </parent>
+
     <artifactId>jersey-mp-config</artifactId>
+
     <name>jersey-ext-mp-config</name>
 
     <properties>
@@ -67,6 +67,12 @@
         </dependency>
 
         <dependency>
+            <groupId>jakarta.enterprise</groupId>
+            <artifactId>jakarta.enterprise.cdi-api</artifactId>
+            <scope>provided</scope>
+        </dependency>
+
+        <dependency>
             <groupId>org.glassfish.jersey.inject</groupId>
             <artifactId>jersey-hk2</artifactId>
             <version>${project.version}</version>
@@ -99,6 +105,7 @@
             <scope>test</scope>
         </dependency>
     </dependencies>
+
     <build>
         <plugins>
             <plugin>
@@ -109,7 +116,7 @@
                 <configuration>
                     <instructions>
                         <Export-Package>
-                            org.glassfish.jersey.microprofile.config.*;version=${project.version}
+                            org.glassfish.jersey.microprofile.config.*;version=$${project.version.osgi}
                         </Export-Package>
                         <Import-Package>
                             org.eclipse.microprofile.config.*;version="!",
@@ -139,5 +146,4 @@
             </dependencies>
         </profile>
     </profiles>
-
 </project>

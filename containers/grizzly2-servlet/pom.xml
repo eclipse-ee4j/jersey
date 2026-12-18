@@ -28,8 +28,8 @@
 
     <artifactId>jersey-container-grizzly2-servlet</artifactId>
     <packaging>jar</packaging>
-    <name>jersey-container-grizzly2-servlet</name>
 
+    <name>jersey-container-grizzly2-servlet</name>
     <description>Grizzly 2 Servlet Container.</description>
 
     <dependencies>

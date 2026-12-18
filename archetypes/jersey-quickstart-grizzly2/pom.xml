@@ -18,18 +18,21 @@
 -->
 
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
     <parent>
         <groupId>org.glassfish.jersey.archetypes</groupId>
         <artifactId>project</artifactId>
         <version>${revision}</version>
     </parent>
+
     <artifactId>jersey-quickstart-grizzly2</artifactId>
     <packaging>maven-archetype</packaging>
-    <modelVersion>4.0.0</modelVersion>
+
+    <name>jersey-archetype-grizzly2</name>
     <description>
         An archetype which contains a quick start Jersey project based on Grizzly container.
     </description>
-    <name>jersey-archetype-grizzly2</name>
 
     <build>
         <resources>
@@ -51,6 +54,5 @@
                 </configuration>
             </plugin>
         </plugins>
-
     </build>
 </project>

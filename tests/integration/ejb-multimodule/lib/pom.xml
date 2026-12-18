@@ -29,6 +29,7 @@
 
     <artifactId>ejb-multimodule-lib</artifactId>
     <packaging>jar</packaging>
+
     <name>jersey-tests-integration-ejb-multimodule-lib</name>
 
     <dependencies>
@@ -48,8 +49,8 @@
             <scope>provided</scope>
         </dependency>
         <dependency>
-            <groupId>jakarta.cdi</groupId>
-            <artifactId>jakarta.cdi-api</artifactId>
+            <groupId>jakarta.enterprise</groupId>
+            <artifactId>jakarta.enterprise.cdi-api</artifactId>
             <scope>provided</scope>
         </dependency>
     </dependencies>
@@ -65,5 +66,4 @@
             </plugin>
         </plugins>
     </build>
-
 </project>

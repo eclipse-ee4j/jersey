@@ -28,8 +28,8 @@
 
     <artifactId>servlet-3-init-7</artifactId>
     <packaging>war</packaging>
-    <name>jersey-tests-integration-servlet-3-init-7</name>
 
+    <name>jersey-tests-integration-servlet-3-init-7</name>
     <description>Servlet integration test - servlet-3-init-7 - no Application subclass is present;
         dynamically add a servlet and set its name to jakarta.ws.rs.core.Application;
         servlet-mapping in web.xml</description>
@@ -58,8 +58,8 @@
                 <artifactId>maven-failsafe-plugin</artifactId>
             </plugin>
             <plugin>
-                <groupId>org.eclipse.jetty.ee10</groupId>
-                <artifactId>jetty-ee10-maven-plugin</artifactId>
+                <groupId>org.eclipse.jetty.ee11</groupId>
+                <artifactId>jetty-ee11-maven-plugin</artifactId>
             </plugin>
         </plugins>
     </build>

@@ -1,4 +1,5 @@
 /*
+ * Copyright (c) 2026 Contributors to the Eclipse Foundation.
  * Copyright (c) 2022, 2025 Oracle and/or its affiliates. All rights reserved.
  *
  * This program and the accompanying materials are made available under the
@@ -17,16 +18,12 @@
 module org.glassfish.jersey.ext.cdi.rs.inject {
     requires jakarta.ws.rs;
     requires jakarta.cdi;
-    requires jakarta.servlet;
 
-    requires org.glassfish.jersey.core.common;
-    requires org.glassfish.jersey.core.server;
-    requires org.glassfish.jersey.inject.hk2;
     requires org.glassfish.jersey.ext.cdi1x;
 
-    opens org.glassfish.jersey.ext.cdi1x.inject.internal; // @JerseyContext
-    exports org.glassfish.jersey.ext.cdi1x.inject.internal;
+    exports org.glassfish.jersey.ext.cdi.rs.inject.internal to weld.core.impl;
+    opens org.glassfish.jersey.ext.cdi.rs.inject.internal to weld.core.impl;
 
     provides jakarta.enterprise.inject.spi.Extension with
-            org.glassfish.jersey.ext.cdi1x.inject.internal.InjectExtension;
+            org.glassfish.jersey.ext.cdi.rs.inject.internal.InjectExtension;
 }

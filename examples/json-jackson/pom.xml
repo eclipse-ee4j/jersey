@@ -22,8 +22,8 @@
 
     <artifactId>json-jackson</artifactId>
     <packaging>jar</packaging>
-    <name>jersey-examples-json-jackson</name>
 
+    <name>jersey-examples-json-jackson</name>
     <description>Jersey JSON with Jackson example.</description>
 
     <dependencies>
@@ -87,5 +87,4 @@
             </build>
         </profile>
     </profiles>
-
 </project>

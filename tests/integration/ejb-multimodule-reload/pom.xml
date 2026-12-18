@@ -28,8 +28,8 @@
 
     <artifactId>ejb-multimodule-reload</artifactId>
     <packaging>pom</packaging>
-    <name>jersey-tests-integration-ejb-multimodule-reload</name>
 
+    <name>jersey-tests-integration-ejb-multimodule-reload</name>
     <description>
         EJB Multi-Module Reload
     </description>

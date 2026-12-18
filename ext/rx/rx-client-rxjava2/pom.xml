@@ -27,8 +27,8 @@
     </parent>
 
     <artifactId>jersey-rx-client-rxjava2</artifactId>
-    <name>jersey-ext-rx-client-rxjava2</name>
 
+    <name>jersey-ext-rx-client-rxjava2</name>
     <description>Jersey Reactive Client - RxJava2 (Flowable) provider.</description>
 
     <dependencies>
@@ -55,5 +55,4 @@
             <version>${reactive.streams.version}</version>
         </dependency>
     </dependencies>
-
 </project>

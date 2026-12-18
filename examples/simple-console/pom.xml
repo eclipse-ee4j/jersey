@@ -22,8 +22,8 @@
 
     <artifactId>simple-console</artifactId>
     <packaging>jar</packaging>
-    <name>jersey-examples-simple-console</name>
 
+    <name>jersey-examples-simple-console</name>
     <description>Jersey Simple Console example</description>
 
     <dependencies>
@@ -81,5 +81,4 @@
             </build>
         </profile>
     </profiles>
-
 </project>

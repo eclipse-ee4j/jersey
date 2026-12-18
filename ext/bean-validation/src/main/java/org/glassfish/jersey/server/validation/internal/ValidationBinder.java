@@ -1,4 +1,5 @@
 /*
+ * Copyright (c) 2026 Contributors to the Eclipse Foundation.
  * Copyright (c) 2012, 2025 Oracle and/or its affiliates. All rights reserved.
  * Copyright (c) 2018, 2019 Payara Foundation and/or its affiliates. All rights reserved.
  *
@@ -37,6 +38,7 @@ import jakarta.ws.rs.ext.Providers;
 import jakarta.inject.Inject;
 import jakarta.inject.Singleton;
 import jakarta.validation.Configuration;
+import jakarta.validation.ConstraintValidatorFactory;
 import jakarta.validation.TraversableResolver;
 import jakarta.validation.Validation;
 import jakarta.validation.ValidationException;
@@ -273,15 +275,19 @@ public final class ValidationBinder extends InternalBinder {
             final ValidatorContext context = factory.usingContext();
 
             // if CDI is available use composite factory
+            final ConstraintValidatorFactory injectingFactory;
             if (isCDIAvailable()) {
                 // Composite Configuration - due to PAYARA-2491
                 // https://github.com/payara/Payara/issues/2245
-                context.constraintValidatorFactory(resourceContext.getResource(
-                        CompositeInjectingConstraintValidatorFactory.class));
+                injectingFactory = resourceContext.getResource(CompositeInjectingConstraintValidatorFactory.class);
             } else {
                 // Default Configuration.
-                context.constraintValidatorFactory(resourceContext.getResource(InjectingConstraintValidatorFactory.class));
+                injectingFactory = resourceContext.getResource(InjectingConstraintValidatorFactory.class);
             }
+            // Validators the injection frameworks cannot access (e.g. provider built-ins on the module path) are created
+            // by the provider's own factory.
+            context.constraintValidatorFactory(
+                    new ModuleAwareConstraintValidatorFactory(injectingFactory, factory.getConstraintValidatorFactory()));
 
             // Traversable Resolver.
             context.traversableResolver(getTraversableResolver(factory.getTraversableResolver(), handler));

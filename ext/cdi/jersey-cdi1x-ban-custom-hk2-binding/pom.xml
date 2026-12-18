@@ -28,18 +28,11 @@
 
     <artifactId>jersey-cdi1x-ban-custom-hk2-binding</artifactId>
     <packaging>jar</packaging>
-    <name>jersey-ext-cdi1x-ban-custom-hk2-binding</name>
 
+    <name>jersey-ext-cdi1x-ban-custom-hk2-binding</name>
     <description>Jersey CDI integration - this module disables custom HK2 bindings</description>
 
     <dependencies>
-        <dependency>
-            <groupId>jakarta.cdi</groupId>
-            <artifactId>jakarta.cdi-api</artifactId>
-            <scope>provided</scope>
-            <optional>true</optional>
-        </dependency>
-
         <dependency>
             <groupId>org.glassfish.jersey.ext.cdi</groupId>
             <artifactId>jersey-cdi1x</artifactId>
@@ -50,6 +43,7 @@
             <groupId>org.glassfish.jersey.core</groupId>
             <artifactId>jersey-common</artifactId>
             <version>${project.version}</version>
+            <!--            <scope>test</scope>-->
         </dependency>
         <dependency>
             <groupId>org.glassfish.jersey.core</groupId>
@@ -66,6 +60,12 @@
             <groupId>org.hamcrest</groupId>
             <artifactId>hamcrest</artifactId>
             <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>jakarta.enterprise</groupId>
+            <artifactId>jakarta.enterprise.cdi-api</artifactId>
+            <scope>provided</scope>
+            <optional>true</optional>
         </dependency>
     </dependencies>
 

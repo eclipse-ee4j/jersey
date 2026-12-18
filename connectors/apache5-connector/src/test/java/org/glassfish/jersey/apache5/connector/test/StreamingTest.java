@@ -1,4 +1,5 @@
 /*
+ * Copyright (c) 2026 Contributors to the Eclipse Foundation.
  * Copyright (c) 2022, 2025 Oracle and/or its affiliates. All rights reserved.
  *
  * This program and the accompanying materials are made available under the
@@ -132,9 +133,13 @@ public class StreamingTest extends JerseyTest {
         inputStream.close();
         // trigger sending another 'A' to the stream; it should fail
         // (indicating that the streaming has been terminated on the server)
-        // But only the second flush causes the Exception
-        assertEquals("OK", sendTarget.request().get().readEntity(String.class));
-        assertEquals("NOK", sendTarget.request().get().readEntity(String.class));
+        // How many writes it takes for the server to notice depends on the container: with Grizzly 4 only the second
+        // flush caused the exception, with Grizzly 5 the first one does.
+        String result = null;
+        for (int i = 0; i < 5 && !"NOK".equals(result); i++) {
+            result = sendTarget.request().get().readEntity(String.class);
+        }
+        assertEquals("NOK", result);
         assertEquals(0, counter.get());
     }
 

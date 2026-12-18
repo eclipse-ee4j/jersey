@@ -22,8 +22,8 @@
 
     <artifactId>clipboard</artifactId>
     <packaging>jar</packaging>
-    <name>jersey-examples-clipboard</name>
 
+    <name>jersey-examples-clipboard</name>
     <description>Jersey clipboard example.</description>
 
     <dependencies>
@@ -68,5 +68,4 @@
             </build>
         </profile>
     </profiles>
-
 </project>

@@ -43,7 +43,7 @@ Bean Validation API 4.0.0-M1
 * Copyright: 2009, 2020 Red Hat, Inc. and/or its affiliates, and individual contributors
 * by the @authors tag.
 
-Hibernate Validator CDI, 9.1.0.Final-ee12patch1
+Hibernate Validator CDI, 9.2.0.Final
 * License: Apache License, 2.0
 * Project: https://beanvalidation.org/
 * Repackaged in org.glassfish.jersey.server.validation.internal.hibernate
@@ -66,17 +66,17 @@ jakarta.inject Version: 2.0.1
 * License: Apache License, 2.0
 * Copyright (C) 2009, 2021 The JSR-330 Expert Group
 
-Javassist Version 3.30.2-GA
+Javassist Version 3.33.0-GA
 * License: Apache License, 2.0
 * Project: http://www.javassist.org/
 * Copyright (C) 1999- Shigeru Chiba. All Rights Reserved.
 
-Jackson JAX-RS Providers Version 2.20.1
+Jackson JAX-RS Providers Version 2.23.1
 * License: Apache License, 2.0
 * Project: https://github.com/FasterXML/jackson-jaxrs-providers
 * Copyright: (c) 2009-2023 FasterXML, LLC. All rights reserved unless otherwise indicated.
 
-Jackson Jakarta RS Providers Version 3.1.1
+Jackson Jakarta RS Providers Version 3.3.1
 * License: Apache License, 2.0
 * Project: https://github.com/FasterXML/jackson-jakarta-rs-providers
 * Copyright: (c) 2009-2026 FasterXML, LLC. All rights reserved unless otherwise indicated.
@@ -101,7 +101,7 @@ KineticJS, v4.7.1
 * Project: http://www.kineticjs.com, https://github.com/ericdrowell/KineticJS
 * Copyright: Eric Rowell
 
-org.objectweb.asm Version 9.9.1
+org.objectweb.asm Version 9.11.1
 * License: Modified BSD (https://asm.ow2.io/license.html)
 * Copyright (c) 2000-2011 INRIA, France Telecom. All rights reserved.
 

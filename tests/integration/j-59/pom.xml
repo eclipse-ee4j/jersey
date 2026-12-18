@@ -28,8 +28,8 @@
 
     <artifactId>j-59</artifactId>
     <packaging>pom</packaging>
-    <name>jersey-tests-integration-j-59</name>
 
+    <name>jersey-tests-integration-j-59</name>
     <description>
         J-59 Reproducer: CDI extension lookup in multi-module app to Jersey 2.
     </description>

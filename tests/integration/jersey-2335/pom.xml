@@ -28,8 +28,8 @@
 
     <artifactId>jersey-2335</artifactId>
     <packaging>war</packaging>
-    <name>jersey-tests-integration-jersey-2335</name>
 
+    <name>jersey-tests-integration-jersey-2335</name>
     <description>Servlet integration test - JERSEY-2335 - Providers do not get injected properly</description>
 
     <dependencies>
@@ -60,10 +60,9 @@
                 <artifactId>maven-failsafe-plugin</artifactId>
             </plugin>
             <plugin>
-                <groupId>org.eclipse.jetty.ee10</groupId>
-                <artifactId>jetty-ee10-maven-plugin</artifactId>
+                <groupId>org.eclipse.jetty.ee11</groupId>
+                <artifactId>jetty-ee11-maven-plugin</artifactId>
             </plugin>
         </plugins>
     </build>
-
 </project>

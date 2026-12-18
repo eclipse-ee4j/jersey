@@ -19,6 +19,7 @@
 
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
+
     <parent>
         <groupId>org.glassfish.jersey.tests.integration.cdi</groupId>
         <artifactId>cdi-integration-project</artifactId>
@@ -27,8 +28,8 @@
 
     <artifactId>cdi-inject-weld-test</artifactId>
     <packaging>jar</packaging>
-    <name>jersey-tests-cdi-inject-weld</name>
 
+    <name>jersey-tests-cdi-inject-weld</name>
     <description>Jersey CDI Inject-Weld Tests</description>
 
     <dependencies>
@@ -38,8 +39,8 @@
             <scope>test</scope>
         </dependency>
         <dependency>
-            <groupId>jakarta.cdi</groupId>
-            <artifactId>jakarta.cdi-api</artifactId>
+            <groupId>jakarta.enterprise</groupId>
+            <artifactId>jakarta.enterprise.cdi-api</artifactId>
             <scope>test</scope>
         </dependency>
         <dependency>

@@ -13,6 +13,7 @@
 
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
+
     <parent>
         <groupId>org.glassfish.jersey.examples</groupId>
         <artifactId>project</artifactId>
@@ -21,8 +22,8 @@
 
     <artifactId>json-binding-webapp</artifactId>
     <packaging>war</packaging>
-    <name>jersey-examples-json-binding-webapp</name>
 
+    <name>jersey-examples-json-binding-webapp</name>
     <description>Jersey JSON Binding example.</description>
 
     <dependencies>
@@ -88,5 +89,4 @@
             </build>
         </profile>
     </profiles>
-
 </project>

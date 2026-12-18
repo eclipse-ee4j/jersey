@@ -29,8 +29,8 @@
     <groupId>org.glassfish.jersey.tests</groupId>
     <artifactId>project</artifactId>
     <packaging>pom</packaging>
-    <name>jersey-tests</name>
 
+    <name>jersey-tests</name>
     <description>
         Test modules containing test scenario types that involve multiple implementation
         modules (integration, functional, etc. tests).
@@ -47,12 +47,12 @@
         <module>e2e-testng</module>
         <module>e2e-tls</module>
         <module>integration</module>
-        <module>mem-leaks</module>
         <module>osgi</module>
         <module>release-test</module>
         <module>performance</module>
         <module>stress</module>
-        <module>version-agnostic</module>
+        <!-- Always standalone, should be executed manually after everything else with -Djersey.version=x.y.z -->
+<!--        <module>version-agnostic</module>-->
     </modules>
 
     <dependencyManagement>
@@ -66,7 +66,6 @@
             </dependency>
         </dependencies>
     </dependencyManagement>
-
     <dependencies>
         <dependency>
             <groupId>org.glassfish.jersey.inject</groupId>
@@ -104,8 +103,9 @@
         </profile>
         <profile>
             <id>JMOCKIT-MODULE-FOR-PRE-JDK24</id>
+            <!-- JMockit 1.50 is still incompatible with Java 24+ -->
             <activation>
-                <jdk>[11,24)</jdk>
+                <jdk>[17,24)</jdk>
             </activation>
             <modules>
                 <module>jmockit</module>

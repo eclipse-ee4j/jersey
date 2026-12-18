@@ -28,8 +28,8 @@
 
     <artifactId>jersey-test-framework-provider-bundle</artifactId>
     <packaging>pom</packaging>
-    <name>jersey-test-framework-provider-bundle</name>
 
+    <name>jersey-test-framework-provider-bundle</name>
     <description>Jersey Test Framework Providers Bundle</description>
 
     <dependencies>
@@ -70,6 +70,7 @@
             <version>${project.version}</version>
         </dependency>
     </dependencies>
+
     <profiles>
         <profile>
             <id>helidon-container</id>

@@ -28,8 +28,8 @@
 
     <artifactId>jersey-container-jetty-servlet</artifactId>
     <packaging>jar</packaging>
-    <name>jersey-container-jetty-servlet</name>
 
+    <name>jersey-container-jetty-servlet</name>
     <description>Jetty Servlet Container</description>
 
     <dependencies>
@@ -43,8 +43,8 @@
             <artifactId>jakarta.servlet-api</artifactId>
         </dependency>
         <dependency>
-            <groupId>org.eclipse.jetty.ee10</groupId>
-            <artifactId>jetty-ee10-webapp</artifactId>
+            <groupId>org.eclipse.jetty.ee11</groupId>
+            <artifactId>jetty-ee11-webapp</artifactId>
             <exclusions>
                 <exclusion>
                     <groupId>org.slf4j</groupId>

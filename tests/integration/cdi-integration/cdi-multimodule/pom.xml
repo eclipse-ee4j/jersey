@@ -28,8 +28,8 @@
 
     <artifactId>cdi-multimodule</artifactId>
     <packaging>pom</packaging>
-    <name>jersey-tests-integration-cdi-multimodule</name>
 
+    <name>jersey-tests-integration-cdi-multimodule</name>
     <description>
         CDI Multi-Module
     </description>

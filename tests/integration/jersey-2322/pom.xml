@@ -28,8 +28,8 @@
 
     <artifactId>jersey-2322</artifactId>
     <packaging>war</packaging>
-    <name>jersey-tests-integration-jersey-2322</name>
 
+    <name>jersey-tests-integration-jersey-2322</name>
     <description>Servlet integration test - JERSEY-2322 - No way to configure auto-discovered Jackson 2.x ObjectMapper</description>
 
     <dependencies>
@@ -64,10 +64,9 @@
                 <artifactId>maven-failsafe-plugin</artifactId>
             </plugin>
             <plugin>
-                <groupId>org.eclipse.jetty.ee10</groupId>
-                <artifactId>jetty-ee10-maven-plugin</artifactId>
+                <groupId>org.eclipse.jetty.ee11</groupId>
+                <artifactId>jetty-ee11-maven-plugin</artifactId>
             </plugin>
         </plugins>
     </build>
-
 </project>

@@ -28,8 +28,8 @@
 
     <artifactId>jersey-3796</artifactId>
     <packaging>war</packaging>
-    <name>jersey-tests-integration-jersey-3796</name>
 
+    <name>jersey-tests-integration-jersey-3796</name>
     <description>
         Reproducer of JERSEY-3796.
     </description>
@@ -75,10 +75,9 @@
                 <artifactId>maven-failsafe-plugin</artifactId>
             </plugin>
             <plugin>
-                <groupId>org.eclipse.jetty.ee10</groupId>
-                <artifactId>jetty-ee10-maven-plugin</artifactId>
+                <groupId>org.eclipse.jetty.ee11</groupId>
+                <artifactId>jetty-ee11-maven-plugin</artifactId>
             </plugin>
         </plugins>
     </build>
-
 </project>

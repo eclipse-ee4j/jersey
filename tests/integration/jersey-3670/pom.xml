@@ -28,8 +28,8 @@
 
     <artifactId>jersey-3670</artifactId>
     <packaging>war</packaging>
-    <name>jersey-tests-integration-jersey-3670</name>
 
+    <name>jersey-tests-integration-jersey-3670</name>
     <description>JERSEY-3670 - Broken ParamConverterProvider ordering in 2.26</description>
 
     <dependencies>
@@ -62,5 +62,4 @@
             </plugin>
         </plugins>
     </build>
-
 </project>

@@ -22,8 +22,8 @@
 
     <artifactId>helloworld-programmatic</artifactId>
     <packaging>jar</packaging>
-    <name>jersey-examples-helloworld-programmatic</name>
 
+    <name>jersey-examples-helloworld-programmatic</name>
     <description>Jersey programmatic resource API "Hello world" example.</description>
 
     <dependencies>
@@ -112,5 +112,4 @@
             </dependencies>
         </profile>
     </profiles>
-
 </project>

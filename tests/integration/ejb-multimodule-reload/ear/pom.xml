@@ -29,11 +29,33 @@
 
     <artifactId>ejb-multimodule-reload-ear</artifactId>
     <packaging>ear</packaging>
+
     <name>jersey-tests-integration-ejb-multimodule-reload-ear</name>
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
+
+    <dependencies>
+        <dependency>
+            <groupId>org.glassfish.jersey.tests.integration</groupId>
+            <artifactId>ejb-multimodule-reload-war1</artifactId>
+            <version>${project.version}</version>
+            <type>war</type>
+        </dependency>
+        <dependency>
+            <groupId>org.glassfish.jersey.tests.integration</groupId>
+            <artifactId>ejb-multimodule-reload-war2</artifactId>
+            <version>${project.version}</version>
+            <type>war</type>
+        </dependency>
+        <dependency>
+            <groupId>org.glassfish.jersey.tests.integration</groupId>
+            <artifactId>ejb-multimodule-reload-lib</artifactId>
+            <version>${project.version}</version>
+            <type>ejb</type>
+        </dependency>
+    </dependencies>
 
     <build>
         <plugins>
@@ -61,25 +83,4 @@
             </plugin>
         </plugins>
     </build>
-
-    <dependencies>
-        <dependency>
-            <groupId>org.glassfish.jersey.tests.integration</groupId>
-            <artifactId>ejb-multimodule-reload-war1</artifactId>
-            <type>war</type>
-            <version>${project.version}</version>
-        </dependency>
-        <dependency>
-            <groupId>org.glassfish.jersey.tests.integration</groupId>
-            <artifactId>ejb-multimodule-reload-war2</artifactId>
-            <type>war</type>
-            <version>${project.version}</version>
-        </dependency>
-        <dependency>
-            <groupId>org.glassfish.jersey.tests.integration</groupId>
-            <artifactId>ejb-multimodule-reload-lib</artifactId>
-            <type>ejb</type>
-            <version>${project.version}</version>
-        </dependency>
-    </dependencies>
 </project>

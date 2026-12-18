@@ -21,18 +21,18 @@
     <modelVersion>4.0.0</modelVersion>
 
     <parent>
-        <artifactId>project</artifactId>
         <groupId>org.glassfish.jersey.containers</groupId>
+        <artifactId>project</artifactId>
         <version>${revision}</version>
     </parent>
 
     <artifactId>jersey-container-helidon-http</artifactId>
     <packaging>jar</packaging>
-    <name>jersey-container-helidon</name>
 
+    <name>jersey-container-helidon</name>
     <description>Helidon (4.x) HTTP Container</description>
 
-     <dependencies>
+    <dependencies>
         <dependency>
             <groupId>jakarta.inject</groupId>
             <artifactId>jakarta.inject-api</artifactId>
@@ -80,6 +80,12 @@
     </dependencies>
 
     <build>
+        <resources>
+            <resource>
+                <directory>${basedir}/src/main/resources</directory>
+                <filtering>true</filtering>
+            </resource>
+        </resources>
         <plugins>
             <plugin>
                 <groupId>com.sun.istack</groupId>
@@ -102,12 +108,5 @@
                 </configuration>
             </plugin>
         </plugins>
-
-        <resources>
-            <resource>
-                <directory>${basedir}/src/main/resources</directory>
-                <filtering>true</filtering>
-            </resource>
-        </resources>
     </build>
 </project>

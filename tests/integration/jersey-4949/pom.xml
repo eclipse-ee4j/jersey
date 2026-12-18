@@ -28,8 +28,8 @@
 
     <artifactId>jersey-4949</artifactId>
     <packaging>war</packaging>
-    <name>jersey-tests-integration-jersey-4949</name>
 
+    <name>jersey-tests-integration-jersey-4949</name>
     <description>Servlet integration test - JERSEY-4949 - Encoded Jetty Path</description>
 
     <dependencies>
@@ -60,8 +60,8 @@
                 <artifactId>maven-failsafe-plugin</artifactId>
             </plugin>
             <plugin>
-                <groupId>org.eclipse.jetty.ee10</groupId>
-                <artifactId>jetty-ee10-maven-plugin</artifactId>
+                <groupId>org.eclipse.jetty.ee11</groupId>
+                <artifactId>jetty-ee11-maven-plugin</artifactId>
                 <configuration>
                     <scan>10</scan>
                     <webApp>
@@ -71,5 +71,4 @@
             </plugin>
         </plugins>
     </build>
-
 </project>

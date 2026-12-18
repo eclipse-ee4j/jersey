@@ -29,8 +29,8 @@
     <groupId>org.glassfish.jersey.security</groupId>
     <artifactId>project</artifactId>
     <packaging>pom</packaging>
-    <name>jersey-security</name>
 
+    <name>jersey-security</name>
     <description>
         Jersey security extension modules.
 

@@ -169,14 +169,16 @@ public class OutboundMessageContext extends MessageHeaderMethods implements Safe
      * delegate is not available.
      *
      * @param name the message header.
+     * @param separator the separator used to join multiple header values.
      * @return the message header value. If the message header is not present then
      * {@code null} is returned. If the message header is present but has no
      * value then the empty string is returned. If the message header is present
-     * more than once then the values of joined together and separated by a ','
-     * character.
+     * more than once then the values of joined together and separated by the
+     * provided separator.
      */
-    public String getHeaderString(String name) {
-        return HeaderUtils.asHeaderString(headers.get(name), runtimeDelegateDecorator);
+    @Override
+    public String getHeaderString(String name, String separator) {
+        return HeaderUtils.asHeaderString(headers.get(name), separator, runtimeDelegateDecorator);
     }
 
     @Override

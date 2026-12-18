@@ -27,38 +27,11 @@
     </parent>
 
     <artifactId>jersey-mvc-freemarker</artifactId>
-    <name>jersey-ext-mvc-freemarker</name>
 
+    <name>jersey-ext-mvc-freemarker</name>
     <description>
         Jersey extension module providing support for Freemarker templates.
     </description>
-
-    <build>
-        <plugins>
-            <plugin>
-                <groupId>org.apache.felix</groupId>
-                <artifactId>maven-bundle-plugin</artifactId>
-                <inherited>true</inherited>
-                <extensions>true</extensions>
-                <configuration>
-                    <instructions>
-                        <Import-Package>
-                            jakarta.servlet.*;version="[6.0,7.0)",
-                            ${jakarta.rest.osgi.version},
-                            *
-                        </Import-Package>
-                        <Export-Package>org.glassfish.jersey.server.mvc.freemarker.*;version=${project.version}</Export-Package>
-                    </instructions>
-                    <unpackBundle>true</unpackBundle>
-                </configuration>
-            </plugin>
-        </plugins>
-        <resources>
-            <resource>
-                <directory>${project.build.directory}/legal</directory>
-            </resource>
-        </resources>
-    </build>
 
     <dependencies>
         <dependency>
@@ -92,4 +65,30 @@
         </dependency>
     </dependencies>
 
+    <build>
+        <resources>
+            <resource>
+                <directory>${project.build.directory}/legal</directory>
+            </resource>
+        </resources>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.felix</groupId>
+                <artifactId>maven-bundle-plugin</artifactId>
+                <inherited>true</inherited>
+                <extensions>true</extensions>
+                <configuration>
+                    <instructions>
+                        <Import-Package>
+                            jakarta.servlet.*;version="[6.0,7.0)",
+                            ${jakarta.rest.osgi.version},
+                            *
+                        </Import-Package>
+                        <Export-Package>org.glassfish.jersey.server.mvc.freemarker.*;version=$${project.version.osgi}</Export-Package>
+                    </instructions>
+                    <unpackBundle>true</unpackBundle>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
 </project>

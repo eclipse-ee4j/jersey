@@ -28,8 +28,8 @@
 
     <artifactId>servlet-2.5-mvc-1</artifactId>
     <packaging>war</packaging>
-    <name>jersey-tests-integration-servlet-2.5-mvc-1</name>
 
+    <name>jersey-tests-integration-servlet-2.5-mvc-1</name>
     <description>Servlet integration test - servlet-2.5-mvc-1 - filter - MVC</description>
 
     <dependencies>
@@ -77,8 +77,8 @@
                 <artifactId>maven-failsafe-plugin</artifactId>
             </plugin>
             <plugin>
-                <groupId>org.eclipse.jetty.ee9</groupId>
-                <artifactId>jetty-ee9-maven-plugin</artifactId>
+                <groupId>org.eclipse.jetty.ee10</groupId>
+                <artifactId>jetty-ee10-maven-plugin</artifactId>
             </plugin>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>

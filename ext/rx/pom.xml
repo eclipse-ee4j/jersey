@@ -29,8 +29,8 @@
     <groupId>org.glassfish.jersey.ext.rx</groupId>
     <artifactId>project</artifactId>
     <packaging>pom</packaging>
-    <name>jersey-ext-rx</name>
 
+    <name>jersey-ext-rx</name>
     <description>
         Jersey incubator for Reactive (Rx) modules that are in a prototyping or research stage,
         not ready to be released as part of Jersey (yet).

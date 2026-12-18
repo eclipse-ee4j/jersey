@@ -258,6 +258,27 @@ public final class HeaderUtils {
      *         {@code null} is returned. If the list of values is empty, an empty string is returned.
      */
     public static String asHeaderString(final List<Object> values, final RuntimeDelegate rd) {
+        return asHeaderString(values, ",", rd);
+    }
+
+    /**
+     * Converts a list of message header values to a single string value (with individual values separated by
+     * the given {@code separator}).
+     *
+     * Each single header value is converted to String using a
+     * {@link jakarta.ws.rs.ext.RuntimeDelegate.HeaderDelegate} if one is available
+     * via {@link jakarta.ws.rs.ext.RuntimeDelegate#createHeaderDelegate(java.lang.Class)}
+     * for the header value class or using its {@code toString()} method if a header
+     * delegate is not available.
+     *
+     * @param values    list of individual header values.
+     * @param separator the separator used to join the individual values.
+     * @param rd        {@link RuntimeDelegate} instance or {@code null} (in that case {@link RuntimeDelegate#getInstance()}
+     *                  will be called for before conversion of elements).
+     * @return single string consisting of all the values passed in as a parameter. If values parameter is {@code null},
+     *         {@code null} is returned. If the list of values is empty, an empty string is returned.
+     */
+    public static String asHeaderString(final List<Object> values, final String separator, final RuntimeDelegate rd) {
         if (values == null) {
             return null;
         }
@@ -268,7 +289,7 @@ public final class HeaderUtils {
 
         final StringBuilder buffer = new StringBuilder(stringValues.next());
         while (stringValues.hasNext()) {
-            buffer.append(',').append(stringValues.next());
+            buffer.append(separator).append(stringValues.next());
         }
 
         return buffer.toString();

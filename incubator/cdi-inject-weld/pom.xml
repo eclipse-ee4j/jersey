@@ -28,8 +28,8 @@
 
     <artifactId>jersey-cdi-inject-weld</artifactId>
     <packaging>jar</packaging>
-    <name>jersey-inject-cdi-weld</name>
 
+    <name>jersey-inject-cdi-weld</name>
     <description>CDI InjectionManager implementation</description>
 
     <properties>
@@ -44,17 +44,6 @@
     </properties>
 
     <dependencies>
-         <dependency>
-            <groupId>jakarta.cdi</groupId>
-            <artifactId>jakarta.cdi-api</artifactId>
-            <scope>provided</scope>
-        </dependency>
-        <dependency>
-            <groupId>jakarta.el</groupId>
-            <artifactId>jakarta.el-api</artifactId>
-            <scope>test</scope>
-        </dependency>
-
         <dependency>
             <groupId>org.glassfish.jersey.core</groupId>
             <artifactId>jersey-common</artifactId>
@@ -99,6 +88,11 @@
         </dependency>
 
         <dependency>
+            <groupId>jakarta.enterprise</groupId>
+            <artifactId>jakarta.enterprise.cdi-api</artifactId>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
             <groupId>org.jboss.weld</groupId>
             <artifactId>weld-api</artifactId>
             <scope>provided</scope>
@@ -130,6 +124,11 @@
             <artifactId>hamcrest</artifactId>
             <scope>test</scope>
         </dependency>
+        <dependency>
+            <groupId>jakarta.el</groupId>
+            <artifactId>jakarta.el-api</artifactId>
+            <scope>test</scope>
+        </dependency>
 
         <dependency>
             <groupId>com.sun.xml.bind</groupId>
@@ -144,7 +143,6 @@
                 <filtering>true</filtering>
             </resource>
         </resources>
-
         <plugins>
             <plugin>
                 <groupId>com.sun.istack</groupId>
@@ -164,7 +162,7 @@
                 <configuration>
                     <instructions>
                         <Export-Package>
-                            org.glassfish.jersey.inject.weld.managed.*;version=${project.version}
+                            org.glassfish.jersey.inject.weld.managed.*;version=$${project.version.osgi}
                         </Export-Package>
                         <Import-Package>
                             sun.misc.*;resolution:=optional,

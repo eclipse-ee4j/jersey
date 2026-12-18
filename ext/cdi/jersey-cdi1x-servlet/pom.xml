@@ -28,14 +28,14 @@
 
     <artifactId>jersey-cdi1x-servlet</artifactId>
     <packaging>jar</packaging>
-    <name>jersey-ext-cdi1x-servlet</name>
 
+    <name>jersey-ext-cdi1x-servlet</name>
     <description>Jersey CDI 1.x Servlet Support</description>
 
     <dependencies>
         <dependency>
-            <groupId>jakarta.cdi</groupId>
-            <artifactId>jakarta.cdi-api</artifactId>
+            <groupId>jakarta.enterprise</groupId>
+            <artifactId>jakarta.enterprise.cdi-api</artifactId>
             <scope>provided</scope>
         </dependency>
 
@@ -101,5 +101,4 @@
             </plugin>
         </plugins>
     </build>
-
 </project>

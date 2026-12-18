@@ -28,8 +28,8 @@
 
     <artifactId>jersey-test-framework-provider-grizzly2</artifactId>
     <packaging>jar</packaging>
-    <name>jersey-test-framework-provider-grizzly2</name>
 
+    <name>jersey-test-framework-provider-grizzly2</name>
     <description>Jersey Test Framework - Grizzly2 container</description>
 
     <dependencies>

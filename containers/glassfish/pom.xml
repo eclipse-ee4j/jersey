@@ -29,12 +29,11 @@
     <groupId>org.glassfish.jersey.containers.glassfish</groupId>
     <artifactId>project</artifactId>
     <packaging>pom</packaging>
-    <name>jersey-glassfish-support</name>
 
+    <name>jersey-glassfish-support</name>
     <description>Jersey GlassFish container providers umbrella project module</description>
 
     <modules>
         <module>jersey-gf-ejb</module>
     </modules>
-
 </project>

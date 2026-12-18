@@ -18,25 +18,26 @@
 -->
 
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
     <parent>
-        <artifactId>project</artifactId>
         <groupId>org.glassfish.jersey.ext</groupId>
+        <artifactId>project</artifactId>
         <version>${revision}</version>
     </parent>
-    <modelVersion>4.0.0</modelVersion>
+
     <artifactId>jersey-wadl-doclet</artifactId>
     <packaging>jar</packaging>
-    <name>jersey-wadl-doclet</name>
 
+    <name>jersey-wadl-doclet</name>
     <description>A doclet that generates a resourcedoc xml file: this file contains the javadoc documentation
         of resource classes, so that this can be used for extending generated wadl with useful
         documentation.
     </description>
-    
+
     <properties>
         <java.sourceDirectory>${project.basedir}/src/main/java</java.sourceDirectory>
     </properties>
-
 
     <dependencies>
         <dependency>
@@ -56,16 +57,16 @@
     </dependencies>
 
     <build>
+        <resources>
+            <resource>
+                <directory>${project.build.directory}/legal</directory>
+            </resource>
+        </resources>
         <plugins>
             <plugin>
                 <groupId>org.apache.felix</groupId>
                 <artifactId>maven-bundle-plugin</artifactId>
             </plugin>
         </plugins>
-        <resources>
-            <resource>
-                <directory>${project.build.directory}/legal</directory>
-            </resource>
-        </resources>
     </build>
 </project>

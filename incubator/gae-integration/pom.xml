@@ -27,8 +27,8 @@
     </parent>
 
     <artifactId>jersey-gae-integration</artifactId>
-    <name>jersey-ext-gae-integration</name>
 
+    <name>jersey-ext-gae-integration</name>
     <description>
         Jersey extension module providing support for Google App Engine integration.
         NOTE: IT DOES NOT WORK YET BECAUSE OF GAE SERVLET 2.5 (see https://java.net/jira/browse/JERSEY-1853)!!!

@@ -1,4 +1,5 @@
 /*
+ * Copyright (c) 2026 Contributors to the Eclipse Foundation.
  * Copyright (c) 2017, 2024 Oracle and/or its affiliates. All rights reserved.
  *
  * This program and the accompanying materials are made available under the
@@ -64,6 +65,8 @@ abstract sealed class AbstractHk2InjectionManager implements InjectionManager
 
         // Register all components needed for proper HK2 locator bootstrap
         ServiceLocatorUtilities.bind(locator, new Hk2BootstrapBinder(locator));
+        // Resolve @Inject @Context (@Context is a qualifier since Jakarta REST 5.0) like @Context, in this very locator
+        ContextAwareInjectResolver.addTo(locator);
 
         this.locator.setDefaultClassAnalyzerName(JerseyClassAnalyzer.NAME);
 

@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2022, 2024 Oracle and/or its affiliates. All rights reserved.
+ * Copyright (c) 2022, 2026 Oracle and/or its affiliates. All rights reserved.
  *
  * This program and the accompanying materials are made available under the
  * terms of the Eclipse Public License v. 2.0, which is available at
@@ -16,10 +16,7 @@
 
 package org.glassfish.jersey.apache5.connector.test;
 
-import java.util.concurrent.Callable;
 import java.util.concurrent.CountDownLatch;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
 import java.util.logging.Logger;
@@ -40,11 +37,8 @@ import org.glassfish.jersey.logging.LoggingFeature;
 import org.glassfish.jersey.server.ResourceConfig;
 import org.glassfish.jersey.test.JerseyTest;
 
-import org.hamcrest.Matchers;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.hamcrest.MatcherAssert.assertThat;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * Asynchronous connector test.
@@ -67,6 +61,17 @@ public class AsyncTest extends JerseyTest {
         public static final long OPERATION_DURATION = 1000;
 
         /**
+         * Upper bound for waiting on the other concurrent requests; only reached when the test fails.
+         */
+        static final long CONCURRENCY_TIMEOUT = 10_000;
+
+        /**
+         * Counts the POST requests that have arrived. Every POST holds its response until all of them
+         * have arrived, so the responses can only complete if the client sends them concurrently.
+         */
+        static volatile CountDownLatch postsArrived = new CountDownLatch(0);
+
+        /**
          * Long-running asynchronous post.
          *
          * @param asyncResponse async response.
@@ -75,6 +80,8 @@ public class AsyncTest extends JerseyTest {
         @POST
         public void asyncPost(@Suspended final AsyncResponse asyncResponse, final String id) {
             LOGGER.info("Long running post operation called with id " + id + " on thread " + Thread.currentThread().getName());
+            final CountDownLatch arrived = postsArrived;
+            arrived.countDown();
             new Thread(new Runnable() {
 
                 @Override
@@ -84,10 +91,9 @@ public class AsyncTest extends JerseyTest {
                 }
 
                 private String veryExpensiveOperation() {
-                    // ... very expensive operation that typically finishes within 1 seconds, simulated using sleep()
+                    // ... very expensive operation that completes once all concurrent requests have arrived
                     try {
-                        Thread.sleep(OPERATION_DURATION);
-                        return "DONE-" + id;
+                        return arrived.await(CONCURRENCY_TIMEOUT, TimeUnit.MILLISECONDS) ? "DONE-" + id : "NOT-CONCURRENT-" + id;
                     } catch (InterruptedException e) {
                         Thread.currentThread().interrupt();
                         return "INTERRUPTED-" + id;
@@ -158,71 +164,29 @@ public class AsyncTest extends JerseyTest {
     /**
      * Test asynchronous POST.
      *
-     * Send 3 async POST requests and wait to receive the responses. Check the response content and
-     * assert that the operation did not take more than twice as long as a single long operation duration
-     * (this ensures async request execution).
+     * Send 3 async POST requests and wait to receive the responses. The server holds each response until
+     * all 3 requests have arrived, so the expected content is only returned when the client keeps the
+     * requests in flight concurrently. This avoids asserting on wall-clock time, which is brittle on CI.
      *
      * @throws Exception in case of a test error.
      */
     @Test
     public void testAsyncPost() throws Exception {
-        final long tic = System.currentTimeMillis();
+        AsyncResource.postsArrived = new CountDownLatch(3);
 
         // Submit requests asynchronously.
         final Future<Response> rf1 = target(PATH).request().async().post(Entity.text("1"));
         final Future<Response> rf2 = target(PATH).request().async().post(Entity.text("2"));
         final Future<Response> rf3 = target(PATH).request().async().post(Entity.text("3"));
         // get() waits for the response
+        final long timeout = 2 * AsyncResource.CONCURRENCY_TIMEOUT;
+        final String r1 = rf1.get(timeout, TimeUnit.MILLISECONDS).readEntity(String.class);
+        final String r2 = rf2.get(timeout, TimeUnit.MILLISECONDS).readEntity(String.class);
+        final String r3 = rf3.get(timeout, TimeUnit.MILLISECONDS).readEntity(String.class);
 
-        // workaround for AHC default connection manager limitation of
-        // only 2 open connections per host that may intermittently block
-        // the test
-        final CountDownLatch latch = new CountDownLatch(3);
-        ExecutorService executor = Executors.newFixedThreadPool(3);
-
-        final Future<String> r1 = executor.submit(new Callable<String>() {
-            @Override
-            public String call() throws Exception {
-                try {
-                    return rf1.get().readEntity(String.class);
-                } finally {
-                    latch.countDown();
-                }
-            }
-        });
-        final Future<String> r2 = executor.submit(new Callable<String>() {
-            @Override
-            public String call() throws Exception {
-                try {
-                    return rf2.get().readEntity(String.class);
-                } finally {
-                    latch.countDown();
-                }
-            }
-        });
-        final Future<String> r3 = executor.submit(new Callable<String>() {
-            @Override
-            public String call() throws Exception {
-                try {
-                    return rf3.get().readEntity(String.class);
-                } finally {
-                    latch.countDown();
-                }
-            }
-        });
-
-        assertTrue(latch.await(5 * getAsyncTimeoutMultiplier(), TimeUnit.SECONDS), "Waiting for results has timed out.");
-        final long toc = System.currentTimeMillis();
-
-        assertEquals("DONE-1", r1.get());
-        assertEquals("DONE-2", r2.get());
-        assertEquals("DONE-3", r3.get());
-
-        final int asyncTimeoutMultiplier = getAsyncTimeoutMultiplier();
-        LOGGER.info("Using async timeout multiplier: " + asyncTimeoutMultiplier);
-        assertThat("Async processing took too long.", toc - tic, Matchers.lessThan(4 * AsyncResource.OPERATION_DURATION
-                * asyncTimeoutMultiplier));
-
+        assertEquals("DONE-1", r1);
+        assertEquals("DONE-2", r2);
+        assertEquals("DONE-3", r3);
     }
 
     /**

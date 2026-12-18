@@ -18,7 +18,6 @@
 -->
 
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
-
     <modelVersion>4.0.0</modelVersion>
 
     <parent>
@@ -28,10 +27,9 @@
     </parent>
 
     <artifactId>jersey-spring6</artifactId>
-    <name>jersey-spring6</name>
-
     <packaging>jar</packaging>
 
+    <name>jersey-spring6</name>
     <description>
         Jersey extension module providing support for Spring 6 integration.
     </description>
@@ -39,14 +37,6 @@
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
-
-    <repositories>
-        <repository>
-            <name>Spring Repository</name>
-            <id>spring-repository</id>
-            <url>https://repo.spring.io/milestone</url>
-        </repository>
-    </repositories>
 
     <dependencies>
         <dependency>
@@ -102,6 +92,10 @@
                     <artifactId>asm-analysis</artifactId>
                 </exclusion>
                 <exclusion>
+                    <groupId>org.ow2.asm</groupId>
+                    <artifactId>asm-commons</artifactId>
+                </exclusion>
+                <exclusion>
                     <groupId>jakarta.annotation</groupId>
                     <artifactId>jakarta.annotation-api</artifactId>
                 </exclusion>
@@ -113,7 +107,8 @@
             <artifactId>spring-bridge</artifactId>
             <version>${hk2.version}</version>
             <exclusions>
-                <exclusion>  <!-- already pulled in by jersey-server -->
+                <exclusion>
+                    <!-- already pulled in by jersey-server -->
                     <groupId>jakarta.inject</groupId>
                     <artifactId>jakarta.inject</artifactId>
                 </exclusion>
@@ -143,26 +138,26 @@
             <groupId>org.springframework</groupId>
             <artifactId>spring-core</artifactId>
             <version>${spring6.version}</version>
+            <scope>provided</scope>
             <exclusions>
                 <exclusion>
                     <groupId>commons-logging</groupId>
                     <artifactId>commons-logging</artifactId>
                 </exclusion>
             </exclusions>
-            <scope>provided</scope>
         </dependency>
 
         <dependency>
             <groupId>org.springframework</groupId>
             <artifactId>spring-context</artifactId>
             <version>${spring6.version}</version>
+            <scope>provided</scope>
             <exclusions>
                 <exclusion>
                     <groupId>commons-logging</groupId>
                     <artifactId>commons-logging</artifactId>
                 </exclusion>
             </exclusions>
-            <scope>provided</scope>
         </dependency>
 
         <dependency>
@@ -182,7 +177,6 @@
         <dependency>
             <groupId>jakarta.servlet</groupId>
             <artifactId>jakarta.servlet-api</artifactId>
-            <version>${servlet6.version}</version>
             <scope>provided</scope>
         </dependency>
 
@@ -196,17 +190,24 @@
         <dependency>
             <groupId>org.aspectj</groupId>
             <artifactId>aspectjrt</artifactId>
-            <version>1.6.11</version>
+            <version>1.9.27</version>
             <scope>test</scope>
         </dependency>
         <dependency>
             <groupId>org.aspectj</groupId>
             <artifactId>aspectjweaver</artifactId>
-            <version>1.6.11</version>
+            <version>1.9.27</version>
             <scope>test</scope>
         </dependency>
-
     </dependencies>
+
+    <repositories>
+        <repository>
+            <name>Spring Repository</name>
+            <id>spring-repository</id>
+            <url>https://repo.spring.io/milestone</url>
+        </repository>
+    </repositories>
 
     <build>
         <plugins>

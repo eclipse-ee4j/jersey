@@ -27,8 +27,8 @@
     </parent>
 
     <artifactId>jersey-entity-filtering</artifactId>
-    <name>jersey-ext-entity-filtering</name>
 
+    <name>jersey-ext-entity-filtering</name>
     <description>
         Jersey extension module providing support for Entity Data Filtering.
     </description>
@@ -79,7 +79,7 @@
                 <extensions>true</extensions>
                 <configuration>
                     <instructions>
-                        <Export-Package>org.glassfish.jersey.message.filtering.*;version=${project.version}</Export-Package>
+                        <Export-Package>org.glassfish.jersey.message.filtering.*;version=$${project.version.osgi}</Export-Package>
                         <Import-Package>
                             ${jakarta.annotation.osgi.version},
                             ${jakarta.rest.osgi.version},

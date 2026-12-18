@@ -28,8 +28,8 @@
 
     <artifactId>servlet-3-chunked-io</artifactId>
     <packaging>war</packaging>
-    <name>jersey-tests-integration-servlet-3-chunked-io</name>
 
+    <name>jersey-tests-integration-servlet-3-chunked-io</name>
     <description>Servlet integration test - servlet-3-chunked-io</description>
 
     <dependencies>
@@ -65,8 +65,8 @@
                 <artifactId>maven-failsafe-plugin</artifactId>
             </plugin>
             <plugin>
-                <groupId>org.eclipse.jetty.ee10</groupId>
-                <artifactId>jetty-ee10-maven-plugin</artifactId>
+                <groupId>org.eclipse.jetty.ee11</groupId>
+                <artifactId>jetty-ee11-maven-plugin</artifactId>
             </plugin>
         </plugins>
     </build>

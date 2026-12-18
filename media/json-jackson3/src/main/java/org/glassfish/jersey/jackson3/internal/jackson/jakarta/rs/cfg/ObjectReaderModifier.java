@@ -12,6 +12,13 @@ public abstract class ObjectReaderModifier
     /**
      * Method called to let modifier make any changes it wants to to objects
      * used for reading request objects for specified endpoint.
+     *<p>
+     * NOTE: for {@link tools.jackson.databind.MappingIterator} endpoints, unwrapping of root-level Array
+     * (see {@link JakartaRSFeature#UNWRAP_ROOT_ARRAY_FOR_ITERATOR}) is done
+     * <b>after</b> this method is called, based on the token parser points to at
+     * that point. So modifiers should not advance the parser past the wrapper Array
+     * themselves, unless the feature is disabled: otherwise the first value may be
+     * unwrapped as well (for XML, where any element may be exposed as Array).
      *
      * @param endpoint End point for which reader is used
      * @param httpHeaders HTTP headers sent with request (read-only)

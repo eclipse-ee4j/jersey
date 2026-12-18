@@ -28,8 +28,8 @@
 
     <artifactId>oauth1-client</artifactId>
     <packaging>jar</packaging>
-    <name>jersey-security</name>
 
+    <name>jersey-security</name>
     <description>
         Module that adds an OAuth 1 support to Jersey client.
     </description>
@@ -37,22 +37,6 @@
     <modules>
         <!--module></module-->
     </modules>
-
-    <build>
-        <plugins>
-            <plugin>
-                <groupId>com.sun.istack</groupId>
-                <artifactId>istack-commons-maven-plugin</artifactId>
-                <inherited>true</inherited>
-            </plugin>
-            <plugin>
-                <groupId>org.codehaus.mojo</groupId>
-                <artifactId>build-helper-maven-plugin</artifactId>
-                <inherited>true</inherited>
-            </plugin>
-
-        </plugins>
-    </build>
 
     <dependencies>
         <dependency>
@@ -83,7 +67,20 @@
             <artifactId>jersey-client</artifactId>
             <version>${project.version}</version>
         </dependency>
-
-
     </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>com.sun.istack</groupId>
+                <artifactId>istack-commons-maven-plugin</artifactId>
+                <inherited>true</inherited>
+            </plugin>
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>build-helper-maven-plugin</artifactId>
+                <inherited>true</inherited>
+            </plugin>
+        </plugins>
+    </build>
 </project>

@@ -28,9 +28,13 @@
 
     <artifactId>performance-test-benchmarks</artifactId>
     <packaging>jar</packaging>
-    <name>performance-test-benchmarks</name>
 
+    <name>performance-test-benchmarks</name>
     <description>Micro-benchmarks to see performance of Jersey and it's features</description>
+
+    <properties>
+        <uberjar.name>benchmark</uberjar.name>
+    </properties>
 
     <dependencies>
         <dependency>
@@ -183,8 +187,4 @@
             </build>
         </profile>
     </profiles>
-
-    <properties>
-        <uberjar.name>benchmark</uberjar.name>
-    </properties>
 </project>

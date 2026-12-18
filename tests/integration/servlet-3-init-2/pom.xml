@@ -28,8 +28,8 @@
 
     <artifactId>servlet-3-init-2</artifactId>
     <packaging>war</packaging>
-    <name>jersey-tests-integration-servlet-3-init-2</name>
 
+    <name>jersey-tests-integration-servlet-3-init-2</name>
     <description>
         Servlet integration test - servlet-3-init-2 - configured via jax-rs application annotated with @jakarta.ws.rs.ApplicationPath
         and providers annotated with @jakarta.ws.rs.ext.Provider.
@@ -64,8 +64,8 @@
                 <artifactId>maven-failsafe-plugin</artifactId>
             </plugin>
             <plugin>
-                <groupId>org.eclipse.jetty.ee10</groupId>
-                <artifactId>jetty-ee10-maven-plugin</artifactId>
+                <groupId>org.eclipse.jetty.ee11</groupId>
+                <artifactId>jetty-ee11-maven-plugin</artifactId>
             </plugin>
         </plugins>
     </build>

@@ -28,8 +28,8 @@
 
     <artifactId>jersey-2160</artifactId>
     <packaging>war</packaging>
-    <name>jersey-tests-integration-jersey-2160</name>
 
+    <name>jersey-tests-integration-jersey-2160</name>
     <description>Servlet integration test - JERSEY-2160 - HttpServletRequest/HttpServletResponse do not get injected as a proxy into method parameters</description>
 
     <dependencies>
@@ -62,10 +62,9 @@
                 <artifactId>maven-failsafe-plugin</artifactId>
             </plugin>
             <plugin>
-                <groupId>org.eclipse.jetty.ee10</groupId>
-                <artifactId>jetty-ee10-maven-plugin</artifactId>
+                <groupId>org.eclipse.jetty.ee11</groupId>
+                <artifactId>jetty-ee11-maven-plugin</artifactId>
             </plugin>
         </plugins>
     </build>
-
 </project>

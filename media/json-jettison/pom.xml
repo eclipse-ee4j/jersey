@@ -28,46 +28,11 @@
 
     <artifactId>jersey-media-json-jettison</artifactId>
     <packaging>jar</packaging>
-    <name>jersey-media-json-jettison</name>
 
+    <name>jersey-media-json-jettison</name>
     <description>
         Jersey JSON Jettison entity providers support module.
     </description>
-
-    <build>
-        <plugins>
-            <plugin>
-                <groupId>com.sun.istack</groupId>
-                <artifactId>istack-commons-maven-plugin</artifactId>
-                <inherited>true</inherited>
-            </plugin>
-            <plugin>
-                <groupId>org.codehaus.mojo</groupId>
-                <artifactId>build-helper-maven-plugin</artifactId>
-                <inherited>true</inherited>
-            </plugin>
-            <plugin>
-                <groupId>org.apache.felix</groupId>
-                <artifactId>maven-bundle-plugin</artifactId>
-                <inherited>true</inherited>
-                <extensions>true</extensions>
-                <configuration>
-                    <instructions>
-                        <!-- Explicitly set versions for packages from GlassFish to allow future uptake of GlassFish 7.x-->
-                        <Import-Package>
-                            jakarta.xml.bind.*;version="[3.0,5)",
-                            ${jakarta.rest.osgi.version},
-                            *
-                        </Import-Package>
-                    
-                        <Export-Package>org.glassfish.jersey.jettison.*</Export-Package>
-
-                    </instructions>
-                    <unpackBundle>true</unpackBundle>
-                </configuration>
-            </plugin>
-        </plugins>
-    </build>
 
     <dependencies>
         <dependency>
@@ -98,4 +63,38 @@
             <scope>test</scope>
         </dependency>
     </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>com.sun.istack</groupId>
+                <artifactId>istack-commons-maven-plugin</artifactId>
+                <inherited>true</inherited>
+            </plugin>
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>build-helper-maven-plugin</artifactId>
+                <inherited>true</inherited>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.felix</groupId>
+                <artifactId>maven-bundle-plugin</artifactId>
+                <inherited>true</inherited>
+                <extensions>true</extensions>
+                <configuration>
+                    <instructions>
+                        <Import-Package>
+                            jakarta.xml.bind.*;version="[3.0,5)",
+                            ${jakarta.rest.osgi.version},
+                            *
+                        </Import-Package>
+
+                        <Export-Package>org.glassfish.jersey.jettison.*</Export-Package>
+
+                    </instructions>
+                    <unpackBundle>true</unpackBundle>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
 </project>

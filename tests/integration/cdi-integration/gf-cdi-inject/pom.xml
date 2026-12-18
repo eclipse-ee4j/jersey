@@ -19,6 +19,7 @@
 
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
+
     <parent>
         <groupId>org.glassfish.jersey.tests.integration.cdi</groupId>
         <artifactId>cdi-integration-project</artifactId>
@@ -26,48 +27,24 @@
     </parent>
 
     <artifactId>gf-cdi-inject-on-server</artifactId>
-    <name>jersey-tests-glassfish-inject-on-server</name>
 
+    <name>jersey-tests-glassfish-inject-on-server</name>
     <description>Embedded GF tests @Inject</description>
 
     <properties>
         <glassfish.home>${project.build.directory}/glassfish8</glassfish.home>
         <modules.dir>${glassfish.home}/glassfish/modules</modules.dir>
-        <glassfish.container.version>${gf.impl.version}</glassfish.container.version>
+        <glassfish.version>8.0.4</glassfish.version>
+        <gf.cdi.inject.skip>true</gf.cdi.inject.skip>
     </properties>
 
     <dependencies>
         <dependency>
-            <groupId>org.junit.jupiter</groupId>
-            <artifactId>junit-jupiter</artifactId>
+            <groupId>ee.omnifish.arquillian</groupId>
+            <artifactId>arquillian-glassfish-server-managed</artifactId>
+            <version>2.2.4</version>
             <scope>test</scope>
         </dependency>
-
-        <dependency>
-            <groupId>org.jboss.arquillian.container</groupId>
-            <artifactId>arquillian-glassfish-managed-6</artifactId>
-            <version>1.0.0.Alpha1</version>
-        </dependency>
-
-
-        <dependency>
-            <groupId>jakarta.ws.rs</groupId>
-            <artifactId>jakarta.ws.rs-api</artifactId>
-        </dependency>
-
-        <dependency>
-            <groupId>org.hamcrest</groupId>
-            <artifactId>hamcrest</artifactId>
-            <scope>test</scope>
-        </dependency>
-
-        <dependency>
-            <groupId>org.glassfish.main.common</groupId>
-            <artifactId>simple-glassfish-api</artifactId>
-            <version>${glassfish.container.version}</version>
-            <scope>test</scope>
-        </dependency>
-
         <dependency>
             <groupId>org.jboss.arquillian.junit5</groupId>
             <artifactId>arquillian-junit5-container</artifactId>
@@ -80,6 +57,21 @@
             <artifactId>jersey-server</artifactId>
         </dependency>
 
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.hamcrest</groupId>
+            <artifactId>hamcrest</artifactId>
+            <scope>test</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>jakarta.ws.rs</groupId>
+            <artifactId>jakarta.ws.rs-api</artifactId>
+        </dependency>
         <dependency>
             <groupId>jakarta.activation</groupId>
             <artifactId>jakarta.activation-api</artifactId>
@@ -103,7 +95,7 @@
                                 <artifactItem>
                                     <groupId>org.glassfish.main.distributions</groupId>
                                     <artifactId>glassfish</artifactId>
-                                    <version>${gf.impl.version}</version>
+                                    <version>${glassfish.version}</version>
                                     <type>zip</type>
                                     <overWrite>false</overWrite>
                                     <outputDirectory>${project.build.directory}</outputDirectory>
@@ -198,15 +190,6 @@
                                     <overWrite>true</overWrite>
                                     <outputDirectory>${glassfish.home}/glassfish/modules</outputDirectory>
                                     <destFileName>jersey-container-servlet.jar</destFileName>
-                                </artifactItem>
-                                <artifactItem>
-                                    <groupId>org.glassfish.jersey.containers</groupId>
-                                    <artifactId>jersey-container-servlet</artifactId>
-                                    <version>${jersey.version}</version>
-                                    <type>jar</type>
-                                    <overWrite>true</overWrite>
-                                    <outputDirectory>${glassfish.home}/glassfish/modules</outputDirectory>
-                                    <destFileName>jersey-container-servlet-core.jar</destFileName>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.glassfish.jersey.ext</groupId>
@@ -348,10 +331,14 @@
                 </executions>
             </plugin>
             <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
                 <configuration>
-                    <skipTests>true</skipTests>
+                    <!-- Jersey 5 requires Jakarta REST 5.0 (and CDI 5.0). It cannot replace Jakarta REST 4.0 in GlassFish 8,
+                         nor in GlassFish 9.0.0-M4, whose bundles (e.g. Soteria) import jakarta.ws.rs [4.0,5).
+                         Enable again once a GlassFish release with Jakarta REST 5.0 is available. Until then, run against a local
+                         GlassFish 9 build that includes this Jersey (passes as of 2026-12-18):
+                         mvn verify -Dgf.cdi.inject.skip=false -Dglassfish.version=9.0.0-SNAPSHOT -Dglassfish.home=${project.build.directory}/glassfish9 -->
+                    <skipTests>${gf.cdi.inject.skip}</skipTests>
                     <includes>
                         <include>**/GFTest.java</include>
                     </includes>

@@ -1,4 +1,5 @@
 /*
+ * Copyright (c) 2026 Contributors to the Eclipse Foundation.
  * Copyright (c) 2022, 2025 Oracle and/or its affiliates. All rights reserved.
  *
  * This program and the accompanying materials are made available under the
@@ -13,54 +14,83 @@
  *
  * SPDX-License-Identifier: EPL-2.0 OR GPL-2.0 WITH Classpath-exception-2.0
  */
-
 package org.glassfish.jersey.test.artifacts;
 
 import org.apache.maven.model.Dependency;
 import org.apache.maven.model.Model;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import static org.glassfish.jersey.test.artifacts.MavenUtil.getModelFromFile;
-import static org.junit.Assert.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
-// We test that org.ow2.asm:asm and org.eclipse.persistence:org.eclipse.persistence.asm are to some degree
-// equal.
-//
-// It's not exactly clear what the tolerance is, and why we are checking this.
+@SuppressWarnings("unused")
 public class MoxyAsmTest {
 
     @Test
     public void testAsmInMoxy() throws Exception {
-        Dependency moxyAsmDependency =
-            getModelFromFile("../../media/moxy/pom.xml")
-                .getDependencies()
-                .stream()
+        String moxyPomFile = "../../media/moxy/pom.xml";
+        Model moxyPom = MavenUtil.getModelFromFile(moxyPomFile);
+        final Dependency moxyAsmDependency = moxyPom.getDependencies().stream()
                 .filter(dependency -> dependency.getArtifactId().equals("org.eclipse.persistence.asm"))
                 .findFirst().get();
-
         Model projectPom = MavenUtil.getModelFromFile("../../pom.xml");
+        final String asmVersion = projectPom.getProperties().getProperty("asm.version");
+        final String moxyAsmVersion = findVersionInModel(moxyAsmDependency.getVersion(), projectPom);
 
-        // org.ow2.asm:asm can be 9.9 or 9.9.1
-        String asmVersion = projectPom.getProperties().getProperty("asm.version").substring(0, 4);
-
-        // org.eclipse.persistence:org.eclipse.persistence.asm can be 9.7.1, 9.8.0, 9.9.1
-        String moxyAsmVersion = findVersionInModel(moxyAsmDependency.getVersion(), projectPom).substring(0, 4);
-
-        assertEquals(
-            "org.eclipse.persistence.asm version " + moxyAsmVersion
-                + " differs from asm version " + asmVersion + " in /media/moxy/pom.xml",
-            asmVersion, moxyAsmVersion);
-
-        System.out.println("Found expected Moxy ASM version " + moxyAsmVersion);
+        assertEquals(getMajorVersion(asmVersion), getMajorVersion(moxyAsmVersion), "major version");
+        assertEquals(getMinorVersion(asmVersion), getMinorVersion(moxyAsmVersion), "minor version");
+        // Commented out - 2026-09-27 - Moxy is a bit behind, but we can tolerate that.
+//        assertEquals(getPatchVersion(asmVersion), getPatchVersion(moxyAsmVersion), "patch version");
+        if (asmVersion.equals(moxyAsmVersion)) {
+            System.out.println("Found expected Moxy ASM version " + moxyAsmVersion);
+        } else {
+            System.err.println("Moxy ASM version " + moxyAsmVersion + " differs from ASM version " + asmVersion
+                + " we use, but it is tolerable. Support of latest Java versions might be limited.");
+        }
     }
 
     private static String findVersionInModel(String version, Model model) {
         if (version.startsWith("${")) {
-            return
-                model.getProperties()
-                     .getProperty(version.substring(2, version.length() - 1));
+            String _version = version.substring(2, version.length() - 1);
+            return model.getProperties().getProperty(_version);
         }
-
         return version;
+    }
+
+    private String getMajorVersion(String version) {
+        int dotIndex = version.indexOf('.');
+        if (dotIndex < 1) {
+            return version;
+        }
+        return version.substring(0, dotIndex);
+    }
+
+    private String getMinorVersion(String version) {
+        int dotIndex = version.indexOf('.');
+        int maxIndex = version.length() - 1;
+        if (dotIndex < 1 || dotIndex == maxIndex) {
+            return null;
+        }
+        int dotIndex2 = version.indexOf('.', dotIndex + 1);
+        if (dotIndex2 < 0 || dotIndex2 == maxIndex) {
+            version.substring(dotIndex + 1);
+        }
+        return version.substring(dotIndex + 1, dotIndex2);
+    }
+
+    private String getPatchVersion(String version) {
+        int dotIndex = version.indexOf('.');
+        int maxIndex = version.length() - 1;
+        if (dotIndex < 1 || dotIndex == maxIndex) {
+            return null;
+        }
+        int dotIndex2 = version.indexOf('.', dotIndex + 1);
+        if (dotIndex2 < 0 || dotIndex2 == maxIndex) {
+            return null;
+        }
+        int dotIndex3 = version.indexOf('.', dotIndex2 + 1);
+        if (dotIndex3 < 0 || dotIndex3 == maxIndex) {
+            return version.substring(dotIndex2 + 1);
+        }
+        return version.substring(dotIndex2 + 1, dotIndex3);
     }
 }

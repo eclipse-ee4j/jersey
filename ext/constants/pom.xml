@@ -27,8 +27,8 @@
     </parent>
 
     <artifactId>jersey-constants</artifactId>
-    <name>jersey-ext-constants</name>
 
+    <name>jersey-ext-constants</name>
     <description>
         Jersey extension module providing well know constants.
     </description>

@@ -22,8 +22,8 @@
 
     <artifactId>helloworld-pure-jax-rs</artifactId>
     <packaging>jar</packaging>
-    <name>jersey-examples-helloworld-pure-jax-rs</name>
 
+    <name>jersey-examples-helloworld-pure-jax-rs</name>
     <description>Example using only the standard JAX-RS API's and the lightweight HTTP server bundled in JDK.</description>
 
     <dependencies>
@@ -115,5 +115,4 @@
             </dependencies>
         </profile>
     </profiles>
-
 </project>

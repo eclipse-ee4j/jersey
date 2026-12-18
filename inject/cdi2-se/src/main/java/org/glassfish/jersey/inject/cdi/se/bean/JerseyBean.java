@@ -1,4 +1,5 @@
 /*
+ * Copyright (c) 2026 Contributors to the Eclipse Foundation.
  * Copyright (c) 2017, 2025 Oracle and/or its affiliates. All rights reserved.
  *
  * This program and the accompanying materials are made available under the
@@ -54,6 +55,8 @@ public abstract class JerseyBean<T> implements Bean<T>, PassivationCapable {
         DEFAULT_QUALIFIERS = new HashSet<>();
         DEFAULT_QUALIFIERS.add(new AnnotationLiteral<Default>() {});
         DEFAULT_QUALIFIERS.add(new AnnotationLiteral<Any>() {});
+        // @Context is a qualifier since Jakarta REST 5.0; it selects any Jersey-provided bean, like @Default does
+        DEFAULT_QUALIFIERS.add(jakarta.ws.rs.core.Context.Literal.INSTANCE);
     }
 
     private final InternalBinding<T, ?> binding;

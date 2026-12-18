@@ -1,4 +1,5 @@
 /*
+ * Copyright (c) 2026 Contributors to the Eclipse Foundation.
  * Copyright (c) 2015, 2022 Oracle and/or its affiliates. All rights reserved.
  *
  * This program and the accompanying materials are made available under the
@@ -78,15 +79,14 @@ public class ClientCloseTest extends JerseyTest {
         // Wait for the event that will unblock the HTTPURLConnection and result in sending FIN.
         assertTrue(eventLatch2.await(LATCH_WAIT_TIMEOUT, TimeUnit.SECONDS));
         // Now it is interesting. Client has sent FIN, but Grizzly does not listen for client input (selector READ key is
-        // disabled), while streaming the response. For some reason we need to send 2 more events for Grizzly to notice
-        // that the client is gone.
-        assertEquals("OK", target("sse/send").request().get().readEntity(String.class));
-        assertEquals("OK", target("sse/send").request().get().readEntity(String.class));
-        for (int i = 0; i < 10; i++) {
-            System.out.println(i + ": " + target("sse/send").request().get().readEntity(String.class));
+        // disabled), while streaming the response. How many more events it takes for Grizzly to notice that the client is
+        // gone depends on the Grizzly version: Grizzly 4 needed 2 more, Grizzly 5 notices on the first one.
+        String result = null;
+        for (int i = 0; i < 12 && !"NOK".equals(result); i++) {
+            result = target("sse/send").request().get().readEntity(String.class);
         }
         // Now the grizzly should notice that the SSE connection is finally dead and sending events from the server will fail.
-        assertEquals("NOK", target("sse/send").request().get().readEntity(String.class));
+        assertEquals("NOK", result);
     }
 
     @Override

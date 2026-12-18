@@ -22,8 +22,8 @@
 
     <artifactId>managed-client</artifactId>
     <packaging>jar</packaging>
-    <name>jersey-examples-managed-client</name>
 
+    <name>jersey-examples-managed-client</name>
     <description>Jersey managed client example.</description>
 
     <dependencies>

@@ -28,8 +28,8 @@
 
     <artifactId>servlet-request-wrappper-binding-2</artifactId>
     <packaging>war</packaging>
-    <name>jersey-tests-integration-servlet-request-wrapper-binding-2</name>
 
+    <name>jersey-tests-integration-servlet-request-wrapper-binding-2</name>
     <description>Servlet integration test - Request wrapper binding 2 - ServletContainerProviderFactory, ServletContainerProvider</description>
 
     <dependencies>
@@ -68,10 +68,9 @@
                 <artifactId>maven-failsafe-plugin</artifactId>
             </plugin>
             <plugin>
-                <groupId>org.eclipse.jetty.ee10</groupId>
-                <artifactId>jetty-ee10-maven-plugin</artifactId>
+                <groupId>org.eclipse.jetty.ee11</groupId>
+                <artifactId>jetty-ee11-maven-plugin</artifactId>
             </plugin>
         </plugins>
     </build>
-
 </project>

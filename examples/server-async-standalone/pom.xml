@@ -22,8 +22,8 @@
 
     <artifactId>server-async-standalone</artifactId>
     <packaging>pom</packaging>
-    <name>jersey-examples-server-async-standalone</name>
 
+    <name>jersey-examples-server-async-standalone</name>
     <description>Standalone Jersey JAX-RS asynchronous server-side processing example.</description>
 
     <modules>
@@ -44,5 +44,4 @@
             </build>
         </profile>
     </profiles>
-
 </project>

@@ -28,8 +28,8 @@
 
     <artifactId>jersey-test-framework-provider-jdk-http</artifactId>
     <packaging>jar</packaging>
-    <name>jersey-test-framework-provider-jdk-http</name>
 
+    <name>jersey-test-framework-provider-jdk-http</name>
     <description>Jersey Test Framework - JDK HTTP container</description>
 
     <dependencies>

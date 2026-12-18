@@ -29,11 +29,33 @@
 
     <artifactId>cdi-multimodule-ear</artifactId>
     <packaging>ear</packaging>
+
     <name>jersey-tests-integration-cdi-multimodule-ear</name>
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
+
+    <dependencies>
+        <dependency>
+            <groupId>org.glassfish.jersey.tests.integration.cdi</groupId>
+            <artifactId>cdi-multimodule-war1</artifactId>
+            <version>${project.version}</version>
+            <type>war</type>
+        </dependency>
+         <dependency>
+            <groupId>org.glassfish.jersey.tests.integration.cdi</groupId>
+            <artifactId>cdi-multimodule-war2</artifactId>
+            <version>${project.version}</version>
+            <type>war</type>
+        </dependency>
+        <dependency>
+            <groupId>org.glassfish.jersey.tests.integration.cdi</groupId>
+            <artifactId>cdi-multimodule-lib</artifactId>
+            <version>${project.version}</version>
+            <type>jar</type>
+        </dependency>
+    </dependencies>
 
     <build>
         <plugins>
@@ -61,25 +83,4 @@
             </plugin>
         </plugins>
     </build>
-
-    <dependencies>
-        <dependency>
-            <groupId>org.glassfish.jersey.tests.integration.cdi</groupId>
-            <artifactId>cdi-multimodule-war1</artifactId>
-            <type>war</type>
-            <version>${project.version}</version>
-        </dependency>
-         <dependency>
-            <groupId>org.glassfish.jersey.tests.integration.cdi</groupId>
-            <artifactId>cdi-multimodule-war2</artifactId>
-            <type>war</type>
-            <version>${project.version}</version>
-        </dependency>
-        <dependency>
-            <groupId>org.glassfish.jersey.tests.integration.cdi</groupId>
-            <artifactId>cdi-multimodule-lib</artifactId>
-            <type>jar</type>
-            <version>${project.version}</version>
-        </dependency>
-    </dependencies>
 </project>

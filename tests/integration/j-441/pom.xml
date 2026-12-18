@@ -28,8 +28,8 @@
 
     <artifactId>j-441</artifactId>
     <packaging>pom</packaging>
-    <name>jersey-tests-integration-j-441</name>
 
+    <name>jersey-tests-integration-j-441</name>
     <description>
         J-441 Reproducer: Two WARs with enabled CDI in an EAR.
     </description>

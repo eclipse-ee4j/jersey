@@ -28,8 +28,8 @@
 
     <artifactId>jersey-2794</artifactId>
     <packaging>war</packaging>
-    <name>jersey-tests-integration-jersey-2794</name>
 
+    <name>jersey-tests-integration-jersey-2794</name>
     <description>
         Reproducer of JERSEY-2794. This test makes sure that temporary files created via mimepull library are deleted right after
         the request processing failed and not when the JVM is shut down.
@@ -63,10 +63,9 @@
                 <artifactId>maven-failsafe-plugin</artifactId>
             </plugin>
             <plugin>
-                <groupId>org.eclipse.jetty.ee10</groupId>
-                <artifactId>jetty-ee10-maven-plugin</artifactId>
+                <groupId>org.eclipse.jetty.ee11</groupId>
+                <artifactId>jetty-ee11-maven-plugin</artifactId>
             </plugin>
         </plugins>
     </build>
-
 </project>

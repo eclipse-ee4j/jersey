@@ -22,8 +22,8 @@
 
     <artifactId>http-trace</artifactId>
     <packaging>jar</packaging>
-    <name>jersey-examples-http-trace</name>
 
+    <name>jersey-examples-http-trace</name>
     <description>Jersey HTTP TRACE support example.</description>
 
     <dependencies>
@@ -73,5 +73,4 @@
             </build>
         </profile>
     </profiles>
-
 </project>

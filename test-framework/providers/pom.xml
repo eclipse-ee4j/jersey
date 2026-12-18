@@ -17,9 +17,9 @@
 
 -->
 
-<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
+
     <parent>
         <groupId>org.glassfish.jersey.test-framework</groupId>
         <artifactId>project</artifactId>
@@ -29,8 +29,8 @@
     <groupId>org.glassfish.jersey.test-framework.providers</groupId>
     <artifactId>project</artifactId>
     <packaging>pom</packaging>
-    <name>jersey-test-framework-providers</name>
 
+    <name>jersey-test-framework-providers</name>
     <description>Jersey test framework providers umbrella project</description>
 
     <modules>
@@ -43,6 +43,7 @@
         <module>jetty-http2</module>
         <module>netty</module>
     </modules>
+
     <profiles>
         <profile>
             <id>helidon-container</id>

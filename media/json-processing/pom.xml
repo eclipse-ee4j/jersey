@@ -28,45 +28,15 @@
 
     <artifactId>jersey-media-json-processing</artifactId>
     <packaging>jar</packaging>
-    <name>jersey-media-json-processing</name>
 
+    <name>jersey-media-json-processing</name>
     <description>
         Jersey JSON-P (JSR 353) entity providers support proxy module.
     </description>
 
-    <build>
-        <plugins>
-            <plugin>
-                <groupId>com.sun.istack</groupId>
-                <artifactId>istack-commons-maven-plugin</artifactId>
-                <inherited>true</inherited>
-            </plugin>
-            <plugin>
-                <groupId>org.codehaus.mojo</groupId>
-                <artifactId>build-helper-maven-plugin</artifactId>
-                <inherited>true</inherited>
-            </plugin>
-            <plugin>
-                <groupId>org.apache.felix</groupId>
-                <artifactId>maven-bundle-plugin</artifactId>
-                <inherited>true</inherited>
-                <extensions>true</extensions>
-                <configuration>
-                    <instructions>
-                        <Export-Package>org.glassfish.jersey.jsonp.*;version=${project.version}</Export-Package>
-                        <!-- TODO: change to ${range;[==,+);${jsonp.api.version}} once the version is final-->
-                        <Import-Package>
-                            ${jakarta.annotation.osgi.version},
-                            jakarta.json.*;version="[2,3)",
-                            ${jakarta.rest.osgi.version},
-                            *
-                        </Import-Package>
-                    </instructions>
-                    <unpackBundle>true</unpackBundle>
-                </configuration>
-            </plugin>
-        </plugins>
-    </build>
+    <properties>
+        <surefire.coverage.argline>--add-modules=ALL-MODULE-PATH</surefire.coverage.argline>
+    </properties>
 
     <dependencies>
         <dependency>
@@ -83,6 +53,13 @@
         <dependency>
             <groupId>org.eclipse.parsson</groupId>
             <artifactId>parsson</artifactId>
+            <!-- Parsson 1.1.9 depends on JSON-P API 2.1.3; Jersey uses the EE 12 milestone -->
+            <exclusions>
+                <exclusion>
+                    <groupId>jakarta.json</groupId>
+                    <artifactId>jakarta.json-api</artifactId>
+                </exclusion>
+            </exclusions>
         </dependency>
         <dependency>
             <groupId>org.eclipse.parsson</groupId>
@@ -112,7 +89,38 @@
             <scope>test</scope>
         </dependency>
     </dependencies>
-    <properties>
-        <surefire.coverage.argline>--add-modules=ALL-MODULE-PATH</surefire.coverage.argline>
-    </properties>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>com.sun.istack</groupId>
+                <artifactId>istack-commons-maven-plugin</artifactId>
+                <inherited>true</inherited>
+            </plugin>
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>build-helper-maven-plugin</artifactId>
+                <inherited>true</inherited>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.felix</groupId>
+                <artifactId>maven-bundle-plugin</artifactId>
+                <inherited>true</inherited>
+                <extensions>true</extensions>
+                <configuration>
+                    <instructions>
+                        <Export-Package>org.glassfish.jersey.jsonp.*;version=$${project.version.osgi}</Export-Package>
+                        <!-- TODO: change to ${range;[==,+);${jsonp.api.version}} once the version is final-->
+                        <Import-Package>
+                            ${jakarta.annotation.osgi.version},
+                            jakarta.json.*;version="[2,3)",
+                            ${jakarta.rest.osgi.version},
+                            *
+                        </Import-Package>
+                    </instructions>
+                    <unpackBundle>true</unpackBundle>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
 </project>

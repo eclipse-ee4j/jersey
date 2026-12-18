@@ -28,8 +28,8 @@
 
     <artifactId>jersey-jdk-connector</artifactId>
     <packaging>jar</packaging>
-    <name>jersey-connectors-jdk</name>
 
+    <name>jersey-connectors-jdk</name>
     <description>Jersey Client Transport via JDK connector</description>
 
     <properties>

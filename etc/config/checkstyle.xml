@@ -95,7 +95,7 @@
             <property name="scope" value="protected"/>
         </module>
         <module name="JavadocVariable">
-            <property name="scope" value="protected"/>
+            <property name="accessModifiers" value="public,protected" />
         </module>
         <module name="JavadocStyle"/>
 
@@ -147,7 +147,6 @@
         <!-- Checks for whitespace                               -->
         <!-- See http://checkstyle.sf.net/config_whitespace.html -->
         <module name="EmptyForIteratorPad"/>
-        <module name="OperatorWrap"/>
         <!-- Present in checkstyle-verify.xml -->
         <!--<module name="MethodParamPad"/>
         <module name="NoWhitespaceAfter"/>

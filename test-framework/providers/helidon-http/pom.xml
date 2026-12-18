@@ -28,8 +28,8 @@
 
     <artifactId>jersey-test-framework-provider-helidon</artifactId>
     <packaging>jar</packaging>
-    <name>jersey-test-framework-provider-helidon</name>
 
+    <name>jersey-test-framework-provider-helidon</name>
     <description>Jersey Test Framework - Helidon (4.x) container</description>
 
     <dependencies>
@@ -70,5 +70,4 @@
             </plugin>
         </plugins>
     </build>
-
 </project>

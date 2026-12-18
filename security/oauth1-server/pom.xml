@@ -19,6 +19,7 @@
 
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
+
     <parent>
         <groupId>org.glassfish.jersey.security</groupId>
         <artifactId>project</artifactId>
@@ -27,8 +28,8 @@
 
     <artifactId>oauth1-server</artifactId>
     <packaging>jar</packaging>
-    <name>jersey-oauth1-server</name>
 
+    <name>jersey-oauth1-server</name>
     <description>
         Module that adds an OAuth 1 support to Jersey server
     </description>

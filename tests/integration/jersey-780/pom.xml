@@ -28,9 +28,16 @@
 
     <artifactId>jersey-780</artifactId>
     <packaging>war</packaging>
-    <name>jersey-tests-integration-jersey-780</name>
 
+    <name>jersey-tests-integration-jersey-780</name>
     <description>Servlet integration test - JERSEY-780 - Malformed URL returns a 500 instead of a 400</description>
+
+    <properties>
+        <failsafe.coverage.argline>
+            --add-reads org.glassfish.jersey.tests.integration.jersey_780=ALL-UNNAMED
+            --add-modules=ALL-MODULE-PATH
+        </failsafe.coverage.argline>
+    </properties>
 
     <dependencies>
         <dependency>
@@ -78,15 +85,9 @@
                 <artifactId>maven-failsafe-plugin</artifactId>
             </plugin>
             <plugin>
-                <groupId>org.eclipse.jetty.ee10</groupId>
-                <artifactId>jetty-ee10-maven-plugin</artifactId>
+                <groupId>org.eclipse.jetty.ee11</groupId>
+                <artifactId>jetty-ee11-maven-plugin</artifactId>
             </plugin>
         </plugins>
     </build>
-    <properties>
-        <failsafe.coverage.argline>
-            --add-reads org.glassfish.jersey.tests.integration.jersey_780=ALL-UNNAMED
-            --add-modules=ALL-MODULE-PATH
-        </failsafe.coverage.argline>
-    </properties>
 </project>

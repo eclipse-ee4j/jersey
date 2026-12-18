@@ -1,4 +1,5 @@
 /*
+ * Copyright (c) 2026 Contributors to the Eclipse Foundation.
  * Copyright (c) 2021, 2022 Oracle and/or its affiliates. All rights reserved.
  * Copyright (c) 2022 Payara Foundation and/or its affiliates. All rights reserved.
  *
@@ -32,15 +33,22 @@ import jakarta.enterprise.inject.spi.AnnotatedConstructor;
 import jakarta.enterprise.inject.spi.AnnotatedParameter;
 import jakarta.enterprise.inject.spi.AnnotatedType;
 import jakarta.enterprise.inject.spi.BeanManager;
+import jakarta.enterprise.inject.spi.BeforeBeanDiscovery;
 import jakarta.enterprise.inject.spi.InjectionPoint;
+import jakarta.enterprise.inject.spi.configurator.AnnotatedTypeConfigurator;
 import jakarta.inject.Qualifier;
 import jakarta.ws.rs.core.Context;
 import java.lang.annotation.Annotation;
 import java.lang.annotation.Retention;
 import java.lang.annotation.Target;
+import java.lang.reflect.AnnotatedElement;
+import java.lang.reflect.Method;
 import java.lang.reflect.Type;
+import java.util.Arrays;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.function.Function;
 
@@ -65,10 +73,37 @@ class CdiComponentProviderServerRuntimeSpecifics implements CdiComponentProvider
             }};
 
 
-    // Check first if a class is a JAX-RS resource, and only if so check with validation.
+    private static final String JAX_RS_PACKAGE = "jakarta.ws.rs.";
+
+    // Cheaply skip classes without any JAX-RS annotations, as building a resource model is expensive.
+    // Then check if a class is a JAX-RS resource, and only if so check with validation.
     // This prevents unnecessary warnings being logged for pure CDI beans.
     private final Cache<Class<?>, Boolean> jaxRsResourceCache = new Cache<>(
-            clazz -> Resource.from(clazz, true) != null && Resource.from(clazz) != null);
+            clazz -> mayBeResource((Class<?>) clazz, new HashSet<>()) && Resource.from(clazz, true) != null
+                    && Resource.from(clazz) != null);
+
+    private static boolean mayBeResource(Class<?> clazz, Set<Class<?>> visited) {
+        if (clazz == null || clazz.getName().startsWith("java.") || !visited.add(clazz)) return false;
+        if (hasJaxRsAnnotation(clazz)) return true;
+        Method[] result;
+        try {
+            result = clazz.getDeclaredMethods();
+        } catch (NoClassDefFoundError error) {
+            // Public methods may still be resolvable when a private signature has a missing dependency.
+            result = clazz.getMethods();
+        }
+        return Arrays.stream(result).anyMatch(CdiComponentProviderServerRuntimeSpecifics::hasJaxRsAnnotation)
+                || mayBeResource(clazz.getSuperclass(), visited)
+                || Arrays.stream(clazz.getInterfaces()).anyMatch(iface -> mayBeResource(iface, visited));
+    }
+
+    // JAX-RS annotations, or custom annotations meta-annotated with @HttpMethod
+    private static boolean hasJaxRsAnnotation(AnnotatedElement element) {
+        return Arrays.stream(element.getAnnotations()).anyMatch(annotation ->
+                annotation.annotationType().getName().startsWith(JAX_RS_PACKAGE)
+                || Arrays.stream(annotation.annotationType().getAnnotations()).anyMatch(meta ->
+                        meta.annotationType().getName().equals(JAX_RS_PACKAGE + "HttpMethod")));
+    }
 
     /**
      * CDI producer for CDI bean constructor String parameters, that should be injected by JAX-RS.
@@ -125,6 +160,71 @@ class CdiComponentProviderServerRuntimeSpecifics implements CdiComponentProvider
             return null;
         });
 
+        /*
+         * Since Jakarta REST 5.0 the parameter annotations are qualifiers themselves (with a non-binding value), so an
+         * injection point such as {@code @QueryParam("q") String} also requires that qualifier. There is a producer
+         * per parameter annotation; each also carries the Jersey qualifier, so that only enriched constructor
+         * parameters of JAX-RS components are served. The parameter annotations are added to the producers in
+         * #addTo(BeforeBeanDiscovery) only: on the Java methods, Jersey would treat them as JAX-RS parameter setters.
+         */
+        private static final Map<String, Annotation> PRODUCER_QUALIFIERS = new HashMap<String, Annotation>() {{
+                put("getPathParamValue", jakarta.ws.rs.PathParam.Literal.INSTANCE);
+                put("getQueryParamValue", jakarta.ws.rs.QueryParam.Literal.INSTANCE);
+                put("getCookieParamValue", jakarta.ws.rs.CookieParam.Literal.INSTANCE);
+                put("getHeaderParamValue", jakarta.ws.rs.HeaderParam.Literal.INSTANCE);
+                put("getMatrixParamValue", jakarta.ws.rs.MatrixParam.Literal.INSTANCE);
+                put("getFormParamValue", jakarta.ws.rs.FormParam.Literal.INSTANCE);
+            }};
+
+        /**
+         * Register the producer with CDI, qualifying each producer method with its JAX-RS parameter annotation.
+         *
+         * @param beforeBeanDiscovery the CDI event to register the producer with.
+         */
+        static void addTo(final BeforeBeanDiscovery beforeBeanDiscovery) {
+            final AnnotatedTypeConfigurator<JaxRsParamProducer> producer = beforeBeanDiscovery.addAnnotatedType(
+                    JaxRsParamProducer.class, "Jersey " + JaxRsParamProducer.class.getName());
+            producer.filterMethods(method -> PRODUCER_QUALIFIERS.containsKey(method.getJavaMember().getName()))
+                    .forEach(method -> method.add(PRODUCER_QUALIFIERS.get(method.getAnnotated().getJavaMember().getName())));
+        }
+
+
+        @jakarta.enterprise.inject.Produces
+        @JaxRsParamQualifier
+        public String getPathParamValue(final InjectionPoint injectionPoint, final BeanManager beanManager) {
+            return getParameterValue(injectionPoint, beanManager);
+        }
+
+        @jakarta.enterprise.inject.Produces
+        @JaxRsParamQualifier
+        public String getQueryParamValue(final InjectionPoint injectionPoint, final BeanManager beanManager) {
+            return getParameterValue(injectionPoint, beanManager);
+        }
+
+        @jakarta.enterprise.inject.Produces
+        @JaxRsParamQualifier
+        public String getCookieParamValue(final InjectionPoint injectionPoint, final BeanManager beanManager) {
+            return getParameterValue(injectionPoint, beanManager);
+        }
+
+        @jakarta.enterprise.inject.Produces
+        @JaxRsParamQualifier
+        public String getHeaderParamValue(final InjectionPoint injectionPoint, final BeanManager beanManager) {
+            return getParameterValue(injectionPoint, beanManager);
+        }
+
+        @jakarta.enterprise.inject.Produces
+        @JaxRsParamQualifier
+        public String getMatrixParamValue(final InjectionPoint injectionPoint, final BeanManager beanManager) {
+            return getParameterValue(injectionPoint, beanManager);
+        }
+
+        @jakarta.enterprise.inject.Produces
+        @JaxRsParamQualifier
+        public String getFormParamValue(final InjectionPoint injectionPoint, final BeanManager beanManager) {
+            return getParameterValue(injectionPoint, beanManager);
+        }
+
         /**
          * Provide a value for given injection point. If the injection point does not refer
          * to a CDI bean constructor parameter, or the value could not be found, the method will return null.
@@ -133,9 +233,7 @@ class CdiComponentProviderServerRuntimeSpecifics implements CdiComponentProvider
          * @param beanManager    current application bean manager.
          * @return concrete JAX-RS parameter value for given injection point.
          */
-        @jakarta.enterprise.inject.Produces
-        @JaxRsParamQualifier
-        public String getParameterValue(final InjectionPoint injectionPoint, final BeanManager beanManager) {
+        String getParameterValue(final InjectionPoint injectionPoint, final BeanManager beanManager) {
             final Parameter parameter = parameterCache.apply(injectionPoint);
 
             if (parameter != null) {

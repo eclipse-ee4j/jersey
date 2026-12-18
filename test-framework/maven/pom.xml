@@ -19,6 +19,7 @@
 
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
+
     <parent>
         <groupId>org.glassfish.jersey.test-framework</groupId>
         <artifactId>project</artifactId>
@@ -28,13 +29,11 @@
     <groupId>org.glassfish.jersey.test-framework.maven</groupId>
     <artifactId>project</artifactId>
     <packaging>pom</packaging>
-    <name>jersey-test-framework-maven</name>
 
+    <name>jersey-test-framework-maven</name>
     <description>Jersey test framework Maven projects</description>
 
     <modules>
-        <module>container-runner-maven-plugin</module>
         <module>custom-enforcer-rules</module>
     </modules>
-
 </project>

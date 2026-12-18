@@ -28,8 +28,8 @@
 
     <artifactId>servlet-3-init-8</artifactId>
     <packaging>war</packaging>
-    <name>jersey-tests-integration-servlet-3-init-8</name>
 
+    <name>jersey-tests-integration-servlet-3-init-8</name>
     <description>Servlet integration test - servlet-3-init-8 - more jax-rs applications
         (annotated with @jakarta.ws.rs.ApplicationPath and/or configured in web.xml).
     </description>
@@ -58,8 +58,8 @@
                 <artifactId>maven-failsafe-plugin</artifactId>
             </plugin>
             <plugin>
-                <groupId>org.eclipse.jetty.ee10</groupId>
-                <artifactId>jetty-ee10-maven-plugin</artifactId>
+                <groupId>org.eclipse.jetty.ee11</groupId>
+                <artifactId>jetty-ee11-maven-plugin</artifactId>
             </plugin>
         </plugins>
     </build>

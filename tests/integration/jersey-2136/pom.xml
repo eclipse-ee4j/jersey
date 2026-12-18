@@ -28,8 +28,8 @@
 
     <artifactId>jersey-2136</artifactId>
     <packaging>war</packaging>
-    <name>jersey-tests-integration-jersey-2136</name>
 
+    <name>jersey-tests-integration-jersey-2136</name>
     <description>Servlet integration test - JERSEY-2136 - Jersey 2 doesn't work with Google Application Engine</description>
 
     <dependencies>
@@ -92,5 +92,4 @@
             <!--</plugin>-->
         </plugins>
     </build>
-
 </project>

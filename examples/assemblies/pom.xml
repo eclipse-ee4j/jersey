@@ -22,8 +22,7 @@
 
     <artifactId>assemblies</artifactId>
     <packaging>jar</packaging>
+
     <name>jersey-examples-assemblies</name>
-
     <description>Jersey examples shared assembly types.</description>
-
 </project>

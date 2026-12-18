@@ -21,15 +21,15 @@
     <modelVersion>4.0.0</modelVersion>
 
     <parent>
-        <artifactId>project</artifactId>
         <groupId>org.glassfish.jersey.containers</groupId>
+        <artifactId>project</artifactId>
         <version>${revision}</version>
     </parent>
 
     <artifactId>jersey-container-jetty-http2</artifactId>
     <packaging>jar</packaging>
-    <name>jersey-container-jetty-http2</name>
 
+    <name>jersey-container-jetty-http2</name>
     <description>Jetty Http2 Container</description>
 
     <dependencies>
@@ -95,6 +95,12 @@
     </dependencies>
 
     <build>
+        <resources>
+            <resource>
+                <directory>${basedir}/src/main/resources</directory>
+                <filtering>true</filtering>
+            </resource>
+        </resources>
         <plugins>
             <plugin>
                 <groupId>com.sun.istack</groupId>
@@ -120,12 +126,5 @@
                 </configuration>
             </plugin>
         </plugins>
-
-        <resources>
-            <resource>
-                <directory>${basedir}/src/main/resources</directory>
-                <filtering>true</filtering>
-            </resource>
-        </resources>
     </build>
 </project>

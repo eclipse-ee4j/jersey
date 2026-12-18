@@ -22,8 +22,8 @@
 
     <artifactId>exception-mapping</artifactId>
     <packaging>jar</packaging>
-    <name>jersey-examples-exception-mapping</name>
 
+    <name>jersey-examples-exception-mapping</name>
     <description>Jersey example showing exception mappers in action.</description>
 
     <dependencies>
@@ -68,5 +68,4 @@
             </build>
         </profile>
     </profiles>
-
 </project>

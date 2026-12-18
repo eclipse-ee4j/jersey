@@ -28,8 +28,8 @@
 
     <artifactId>jersey-apache5-connector</artifactId>
     <packaging>jar</packaging>
-    <name>jersey-connectors-apache5</name>
 
+    <name>jersey-connectors-apache5</name>
     <description>Jersey Client Transport via Apache HttpClient 5.x</description>
 
     <properties>
@@ -92,5 +92,4 @@
             </plugin>
         </plugins>
     </build>
-
 </project>

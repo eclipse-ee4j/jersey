@@ -22,8 +22,8 @@
 
     <artifactId>open-tracing</artifactId>
     <packaging>jar</packaging>
-    <name>jersey-examples-open-tracing</name>
 
+    <name>jersey-examples-open-tracing</name>
     <description>Jersey OpenTracing example</description>
 
     <dependencies>
@@ -86,7 +86,6 @@
             <groupId>org.glassfish.jersey.inject</groupId>
             <artifactId>jersey-hk2</artifactId>
         </dependency>
-
     </dependencies>
 
     <build>
@@ -114,5 +113,4 @@
             </build>
         </profile>
     </profiles>
-
 </project>

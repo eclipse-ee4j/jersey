@@ -28,8 +28,8 @@
 
     <artifactId>jersey-2776</artifactId>
     <packaging>war</packaging>
-    <name>jersey-tests-integration-jersey-2776</name>
 
+    <name>jersey-tests-integration-jersey-2776</name>
     <description>
         This test is to verify that multipart support (server side) works even if apache CXF's RuntimeDelegateImpl is used instead
         of the RuntimeDelegateImpl shipped with Jersey.
@@ -42,7 +42,7 @@
         <dependency>
             <groupId>org.apache.cxf</groupId>
             <artifactId>cxf-rt-rs-client</artifactId>
-            <version>3.5.8</version>
+            <version>3.6.14</version>
             <scope>test</scope>
         </dependency>
 
@@ -79,5 +79,4 @@
             </plugin>
         </plugins>
     </build>
-
 </project>
