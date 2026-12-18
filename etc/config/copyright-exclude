@@ -95,3 +95,6 @@ NOTICE.md
 /connectors/jdk-connector/src/test/resources
 /tools
 /media/multipart/src/test/resources/multipart
+/mvnw
+/mvnw.cmd
+/.mvn/wrapper/maven-wrapper.properties
