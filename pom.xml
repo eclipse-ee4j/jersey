@@ -428,7 +428,7 @@
         <jakarta.persistence.version>4.0.0-M8</jakarta.persistence.version>
         <jakarta.validation.api.version>4.0.0-M1</jakarta.validation.api.version>
         <jakarta.jaxb.api.version>4.1.0-M2</jakarta.jaxb.api.version>
-        <jaxb.ri.version>4.0.10</jaxb.ri.version>
+        <jaxb.ri.version>4.1.0-M1</jaxb.ri.version>
         <jaxrs.api.spec.version>5.0.0</jaxrs.api.spec.version>
         <jaxrs.api.impl.version>5.0.0-M2</jaxrs.api.impl.version>
         <jakarta.rest.osgi.version>jakarta.ws.rs;version="[3.1,6)",jakarta.ws.rs.client;version="[3.1,6)",jakarta.ws.rs.container;version="[3.1,6)",jakarta.ws.rs.core;version="[3.1,6)",jakarta.ws.rs.ext;version="[3.1,6)",jakarta.ws.rs.sse;version="[3.1,6)"</jakarta.rest.osgi.version>

@@ -139,6 +139,13 @@
         <dependency>
             <groupId>org.eclipse.angus</groupId>
             <artifactId>angus-activation</artifactId>
+            <!-- 2.1.0-M1 depends on Activation API 2.2.0-M1; XML Binding API 4.1.0-M2 needs 2.2.0-M3 -->
+            <exclusions>
+                <exclusion>
+                    <groupId>jakarta.activation</groupId>
+                    <artifactId>jakarta.activation-api</artifactId>
+                </exclusion>
+            </exclusions>
         </dependency>
     </dependencies>
 
