@@ -2024,6 +2024,12 @@
                 <scope>import</scope>
             </dependency>
             <dependency>
+                <groupId>org.jspecify</groupId>
+                <artifactId>jspecify</artifactId>
+                <version>1.0.1</version>
+                <scope>test</scope>
+            </dependency>
+            <dependency>
                 <groupId>org.testng</groupId>
                 <artifactId>testng</artifactId>
                 <version>${testng.version}</version>
@@ -2240,7 +2246,7 @@
         <helidon.connector.version>${helidon.container.version}</helidon.connector.version>
         <smallrye.config.version>3.18.3</smallrye.config.version>
 
-        <guava.version>33.7.2-jre</guava.version>
+        <guava.version>33.8.0-jre</guava.version>
         <hamcrest.version>3.0</hamcrest.version>
         <xmlunit.version>2.14.0</xmlunit.version>
         <httpclient.version>4.5.14</httpclient.version>
@@ -2256,8 +2262,6 @@
         <jmockit.version>1.50</jmockit.version>
         <junit4.version>4.13.2</junit4.version>
         <junit6.version>6.1.3</junit6.version>
-        <junit-platform-suite.version>1.14.4</junit-platform-suite.version>
-        <junit-platform-suite.legacy.version>1.10.0</junit-platform-suite.legacy.version>
         <kryo.version>4.0.3</kryo.version>
         <mockito.version>4.11.0</mockito.version> <!-- CQ 17673 -->
         <mustache.version>0.9.14</mustache.version>
