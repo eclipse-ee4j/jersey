@@ -59,10 +59,9 @@
             <artifactId>junit-platform-engine</artifactId>
             <scope>test</scope>
         </dependency>
-        <dependency> <!--added due to an issue in JUnit 5 dependencies for junit-vintage-engine -->
+        <dependency>
             <groupId>org.junit.platform</groupId>
             <artifactId>junit-platform-launcher</artifactId>
-            <version>${junit-platform-suite.version}</version>
             <scope>test</scope>
         </dependency>
     </dependencies>
@@ -76,7 +75,7 @@
                     <dependency>
                         <groupId>org.junit.vintage</groupId>
                         <artifactId>junit-vintage-engine</artifactId>
-                        <version>${junit5.version}</version>
+                        <version>${junit6.version}</version>
                         <exclusions>
                             <exclusion>
                                 <groupId>org.junit.platform</groupId>

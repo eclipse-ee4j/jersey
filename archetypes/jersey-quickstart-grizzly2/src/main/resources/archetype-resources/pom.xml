@@ -40,7 +40,7 @@
         <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter</artifactId>
-            <version>\${junit5.version}</version>
+            <version>\${junit6.version}</version>
             <scope>test</scope>
         </dependency>
     </dependencies>
@@ -79,7 +79,7 @@
 
     <properties>
         <jersey.version>${project.version}</jersey.version>
-        <junit5.version>${junit5.version}</junit5.version>
+        <junit6.version>${junit6.version}</junit6.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
 </project>
