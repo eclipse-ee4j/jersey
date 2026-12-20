@@ -2192,7 +2192,7 @@
         <resources.mvn.plugin.version>3.3.1</resources.mvn.plugin.version>
         <shade.mvn.plugin.version>3.6.0</shade.mvn.plugin.version>
         <source.mvn.plugin.version>3.3.1</source.mvn.plugin.version>
-        <surefire.mvn.plugin.version>3.6.0</surefire.mvn.plugin.version>
+        <surefire.mvn.plugin.version>3.7.0</surefire.mvn.plugin.version>
         <failsafe.mvn.plugin.version>${surefire.mvn.plugin.version}</failsafe.mvn.plugin.version>
         <war.mvn.plugin.version>3.4.0</war.mvn.plugin.version>
         <wiremock.mvn.plugin.version>2.11.0</wiremock.mvn.plugin.version>

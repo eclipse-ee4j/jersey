@@ -33,7 +33,6 @@
         <dependency>
             <groupId>org.glassfish.jersey.ext.microprofile</groupId>
             <artifactId>jersey-mp-rest-client</artifactId>
-            <version>${project.version}</version>
             <scope>test</scope>
         </dependency>
         <!-- Overrides CDI from parent pom -->
@@ -70,7 +69,6 @@
         <dependency>
             <groupId>org.testng</groupId>
             <artifactId>testng</artifactId>
-            <version>${testng6.version}</version>
             <scope>test</scope>
         </dependency>
         <dependency>
@@ -109,7 +107,6 @@
         <dependency>
             <groupId>org.eclipse.jetty</groupId>
             <artifactId>jetty-server</artifactId>
-            <version>${jetty.version}</version>
             <scope>test</scope>
         </dependency>
         <dependency>
@@ -180,6 +177,12 @@
             <artifactId>junit</artifactId>
             <version>${junit4.version}</version>
         </dependency>
+        <dependency>
+            <groupId>org.slf4j</groupId>
+            <artifactId>slf4j-jdk14</artifactId>
+            <version>2.0.20</version>
+            <scope>test</scope>
+        </dependency>
     </dependencies>
 
     <profiles>
@@ -189,7 +192,7 @@
 <!-- Kept for case of an error found in version 3 -->
 <!--            <activation>-->
 <!--                <property>-->
-<!--                    <name>skipTests</name>-->
+<!--                    <name>skipITs</name>-->
 <!--                    <value>!true</value>-->
 <!--                </property>-->
 <!--                <jdk>[17,)</jdk>-->
@@ -197,23 +200,12 @@
             <build>
                 <plugins>
                     <plugin>
-                        <groupId>org.apache.maven.plugins</groupId>
-                        <artifactId>maven-surefire-plugin</artifactId>
-                        <configuration>
-                            <threadCount>1</threadCount>
-                            <suiteXmlFiles>
-                                <suiteXmlFile>tck-suite.xml</suiteXmlFile>
-                            </suiteXmlFiles>
-<!--                            <argLine>-verbose:class</argLine>-->
-                        </configuration>
-                    </plugin>
-                    <plugin>
                         <groupId>uk.co.deliverymind</groupId>
                         <artifactId>wiremock-maven-plugin</artifactId>
                         <version>${wiremock.mvn.plugin.version}</version>
                         <executions>
                             <execution>
-                                <phase>test-compile</phase>
+                                <phase>pre-integration-test</phase>
                                 <goals>
                                     <goal>run</goal>
                                 </goals>
@@ -225,6 +217,14 @@
                                 </configuration>
                             </execution>
                         </executions>
+                    </plugin>
+                    <plugin>
+                        <artifactId>maven-failsafe-plugin</artifactId>
+                        <configuration>
+                            <threadCount>1</threadCount>
+                            <dependenciesToScan>org.eclipse.microprofile.rest.client:microprofile-rest-client-tck</dependenciesToScan>
+                            <includes>org/eclipse/microprofile/rest/client/tck/**/*</includes>
+                        </configuration>
                     </plugin>
                 </plugins>
             </build>
@@ -245,6 +245,4 @@
         <jetty.version>${jetty9.version}</jetty.version>
         <microprofile.rest.client.version>${microprofile.rest.client3.version}</microprofile.rest.client.version>
     </properties>
-
-
 </project>
