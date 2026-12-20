@@ -38,7 +38,7 @@
 
     <properties>
         <arquillian.version>1.10.2.Final</arquillian.version>
-        <arquillian.weld.version>4.0.0.Final</arquillian.weld.version>
+        <arquillian.weld.version>4.0.1.Final</arquillian.weld.version>
         <arquillian.glassfish.version>2.2.4</arquillian.glassfish.version>
         <glassfish.version>8.0.5</glassfish.version>
         <glassfish.home>${project.build.directory}/glassfish8</glassfish.home>
