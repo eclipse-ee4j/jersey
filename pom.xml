@@ -444,7 +444,7 @@
                         <argLine>
                             -Xmx${surefire.maxmem.argline}m -Dfile.encoding=UTF8 ${surefire.security.argline} ${surefire.coverage.argline}
                         </argLine>
-                        <skipTests>${skip.tests}</skipTests>
+                        <skipTests>${skipTests}</skipTests>
                         <properties>
                             <configurationParameters>
                                 junit.jupiter.execution.parallel.enabled=true
@@ -646,8 +646,7 @@
                     <configuration>
                         <!-- print full stack trace if error -->
                         <trimStackTrace>false</trimStackTrace>
-                        <skipTests>${skip.tests}</skipTests>
-                        <skipITs>${skip.tests}</skipITs>
+                        <skipITs>${skipITs}</skipITs>
                         <argLine>${failsafe.coverage.argline}</argLine>
                         <systemPropertyVariables>
                             <jersey.config.test.container.port>${jersey.config.test.container.port}</jersey.config.test.container.port>
@@ -2151,6 +2150,8 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
         <skip.tests>false</skip.tests>
+        <skipTests>${skip.tests}</skipTests>
+        <skipITs>${skip.tests}</skipITs>
         <xdk.absolute.path />
         <surefire.security.argline />
         <surefire.coverage.argline />
