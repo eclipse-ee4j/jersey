@@ -36,6 +36,14 @@
         modules (integration, functional, etc. tests).
     </description>
 
+    <properties>
+        <arquillian.version>1.10.2.Final</arquillian.version>
+        <arquillian.weld.version>4.0.0.Final</arquillian.weld.version>
+        <arquillian.glassfish.version>2.2.4</arquillian.glassfish.version>
+        <glassfish.version>8.0.5</glassfish.version>
+        <glassfish.home>${project.build.directory}/glassfish8</glassfish.home>
+    </properties>
+
     <modules>
         <module>e2e</module>
         <module>e2e-client</module>
@@ -63,6 +71,36 @@
                 <version>${project.version}</version>
                 <type>pom</type>
                 <scope>import</scope>
+            </dependency>
+            <dependency>
+                <groupId>ee.omnifish.arquillian</groupId>
+                <artifactId>arquillian-glassfish-server-managed</artifactId>
+                <version>${arquillian.glassfish.version}</version>
+                <scope>test</scope>
+            </dependency>
+            <dependency>
+                <groupId>ee.omnifish.arquillian</groupId>
+                <artifactId>glassfish-client-ee11</artifactId>
+                <version>${arquillian.glassfish.version}</version>
+                <scope>test</scope>
+            </dependency>
+            <dependency>
+                <groupId>org.jboss.arquillian.container</groupId>
+                <artifactId>arquillian-weld-embedded</artifactId>
+                <version>${arquillian.weld.version}</version>
+                <scope>test</scope>
+            </dependency>
+            <dependency>
+                <groupId>org.jboss.arquillian.testng</groupId>
+                <artifactId>arquillian-testng-container</artifactId>
+                <version>${arquillian.version}</version>
+                <scope>test</scope>
+            </dependency>
+            <dependency>
+                <groupId>org.jboss.arquillian.container</groupId>
+                <artifactId>arquillian-container-test-spi</artifactId>
+                <version>${arquillian.version}</version>
+                <scope>test</scope>
             </dependency>
         </dependencies>
     </dependencyManagement>
