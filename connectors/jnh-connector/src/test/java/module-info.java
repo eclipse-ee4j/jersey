@@ -29,7 +29,7 @@ module org.glassfish.jersey.jnh.connector.test {
     requires org.junit.jupiter.api;
     requires org.junit.jupiter.engine;
 
-    requires awaitility;
+    requires org.awaitility;
 
     requires org.glassfish.grizzly.http;
     requires org.glassfish.grizzly.http.server;
