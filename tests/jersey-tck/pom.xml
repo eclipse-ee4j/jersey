@@ -38,18 +38,6 @@
         <tck.version>4.0.1</tck.version>
     </properties>
 
-    <dependencyManagement>
-        <dependencies>
-            <dependency>
-                <groupId>org.junit</groupId>
-                <artifactId>junit-bom</artifactId>
-                <version>${junit6.version}</version>
-                <type>pom</type>
-                <scope>import</scope>
-            </dependency>
-        </dependencies>
-    </dependencyManagement>
-
     <dependencies>
         <dependency>
             <groupId>jakarta.ws.rs</groupId>
@@ -282,7 +270,6 @@
                                 <exclude>**/SeBootstrapIT.java</exclude>
                             </excludes>
                             <test>${run.test}</test>
-                            <skipTests>false</skipTests>
                             <dependenciesToScan>jakarta.ws.rs:${tck.artifactId}</dependenciesToScan>
                             <systemPropertyVariables>
                                 <glassfish.home>${glassfish.home}</glassfish.home>
@@ -316,7 +303,6 @@
                             <goal>integration-test</goal>
                         </goals>
                         <configuration>
-                            <skipTests>false</skipTests>
                             <includes>
                                 <include>**/SeBootstrapIT.java</include>
                             </includes>
