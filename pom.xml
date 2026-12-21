@@ -2171,7 +2171,7 @@
         <assembly.mvn.plugin.version>3.7.1</assembly.mvn.plugin.version>
         <clean.mvn.plugin.version>3.5.0</clean.mvn.plugin.version>
         <enforcer.mvn.plugin.version>3.6.3</enforcer.mvn.plugin.version>
-        <exec.mvn.plugin.version>3.6.3</exec.mvn.plugin.version>
+        <exec.mvn.plugin.version>3.8.0</exec.mvn.plugin.version>
         <buildhelper.mvn.plugin.version>3.6.2</buildhelper.mvn.plugin.version>
         <buildnumber.mvn.plugin.version>3.2.1</buildnumber.mvn.plugin.version>
         <checkstyle.mvn.plugin.version>3.6.0</checkstyle.mvn.plugin.version>
