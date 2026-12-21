@@ -61,8 +61,8 @@
         </dependency>
 
         <dependency>
-            <groupId>jakarta.enterprise</groupId>
-            <artifactId>jakarta.enterprise.cdi-api</artifactId>
+            <groupId>jakarta.cdi</groupId>
+            <artifactId>jakarta.cdi-api</artifactId>
             <scope>provided</scope>
             <exclusions>
                 <!-- Remove ancient jakarta.el that causes problems with Hibernate -->
@@ -86,6 +86,10 @@
                             packages to generate proper -javadoc.jar file. See https://jira.codehaus.org/browse/MJAVADOC-329
                           -->
                         <excludePackageNames>*.tests.*</excludePackageNames>
+                        <additionalOptions combine.children="append">
+                            <!-- Same as for the compiler below: javadoc also needs to see @MethodValidated -->
+                            <additionalOption>--add-exports org.hibernate.validator.cdi/org.hibernate.validator.cdi.interceptor.internal=org.glassfish.jersey.ext.cdi1x.validation</additionalOption>
+                        </additionalOptions>
                     </configuration>
                 </plugin>
             </plugins>
