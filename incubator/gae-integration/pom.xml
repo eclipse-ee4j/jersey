@@ -28,10 +28,10 @@
 
     <artifactId>jersey-gae-integration</artifactId>
     <name>jersey-ext-gae-integration</name>
+    <packaging>bundle</packaging>
 
     <description>
         Jersey extension module providing support for Google App Engine integration.
-        NOTE: IT DOES NOT WORK YET BECAUSE OF GAE SERVLET 2.5 (see https://java.net/jira/browse/JERSEY-1853)!!!
     </description>
 
     <dependencies>
@@ -40,11 +40,10 @@
             <artifactId>jersey-server</artifactId>
             <version>${project.version}</version>
         </dependency>
-
         <dependency>
             <groupId>com.google.appengine</groupId>
             <artifactId>appengine-api-1.0-sdk</artifactId>
-            <version>${gae.version}</version>
+            <version>5.2.1</version>
             <scope>provided</scope>
         </dependency>
     </dependencies>
@@ -57,17 +56,12 @@
         </resources>
         <plugins>
             <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
                 <executions>
                     <execution>
                         <id>default-compile</id>
                         <configuration>
-                            <!-- compile everything to ensure module-info contains right entries -->
-                            <release>11</release>
                             <compilerArgs>
-                                <arg>--add-reads</arg>
-                                <arg>org.glassfish.jersey.incubator.gae.integration=ALL-UNNAMED</arg>
                                 <arg>-Xdiags:verbose</arg>
                             </compilerArgs>
                         </configuration>
@@ -77,18 +71,11 @@
             <plugin>
                 <groupId>org.apache.felix</groupId>
                 <artifactId>maven-bundle-plugin</artifactId>
-                <inherited>true</inherited>
+                <extensions>true</extensions>
                 <configuration>
                     <instructions>
                         <Automatic-Module-Name>org.glassfish.jersey.incubator.gae.integration</Automatic-Module-Name>
                     </instructions>
-                </configuration>
-            </plugin>
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-javadoc-plugin</artifactId>
-                <configuration>
-                    <legacyMode>true</legacyMode>
                 </configuration>
             </plugin>
         </plugins>
