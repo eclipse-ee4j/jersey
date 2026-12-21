@@ -2238,7 +2238,6 @@
         <!-- microprofile -->
         <!-- 3.1.2 changed module name and helidon 4.5.5 requires the old one. -->
         <microprofile.config.version>3.0.3</microprofile.config.version>
-        <microprofile.rest.client3.version>3.0.1</microprofile.rest.client3.version>
         <microprofile.rest.client.version>4.0</microprofile.rest.client.version>
         <helidon.config.version>4.5.5</helidon.config.version>
         <helidon.container.version>4.5.5</helidon.container.version>
@@ -2291,7 +2290,6 @@
         <weld.api.version>6.0.Final</weld.api.version>
         <weld.version>6.0.4.Final</weld.version>
         <validation.impl.version>8.0.5.Final</validation.impl.version>
-        <wiremock.jetty9.version>2.27.2</wiremock.jetty9.version>
         <wiremock.jetty11.version>3.10.0</wiremock.jetty11.version> <!-- Do not update, newer versions fail jersey-rest-client-tck -->
         <xerces.version>2.12.2</xerces.version>
 
@@ -2332,7 +2330,6 @@
         <jakarta.rest.osgi.version>jakarta.ws.rs;version="[3.1,5)",jakarta.ws.rs.client;version="[3.1,5)",jakarta.ws.rs.container;version="[3.1,5)",jakarta.ws.rs.core;version="[3.1,5)",jakarta.ws.rs.ext;version="[3.1,5)",jakarta.ws.rs.sse;version="[3.1,5)"</jakarta.rest.osgi.version>
         <jetty.osgi.version>org.eclipse.jetty.*;version="[11,15)"</jetty.osgi.version>
         <jetty.version>12.1.13</jetty.version>
-        <jetty9.version>9.4.58.v20250814</jetty9.version>
         <jetty.servlet.api.version>5.0.2</jetty.servlet.api.version>
         <jetty11.version>11.0.26</jetty11.version>
         <jetty.plugin.version>12.1.13</jetty.plugin.version>
