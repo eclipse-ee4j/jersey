@@ -102,6 +102,8 @@
         <dependency>
             <groupId>org.glassfish.jersey.containers</groupId>
             <artifactId>jersey-container-grizzly2-http</artifactId>
+            <!-- Override BOM version -->
+            <version>${jersey.version}</version>
         </dependency>
     </dependencies>
 
