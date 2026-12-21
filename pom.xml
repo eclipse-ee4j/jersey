@@ -438,7 +438,6 @@
                     <artifactId>maven-surefire-plugin</artifactId>
                     <version>${surefire.mvn.plugin.version}</version>
                     <configuration>
-                        <!-- print full stack trace if error -->
                         <trimStackTrace>false</trimStackTrace>
                         <!-- for convenience reasons, 'argLine' should not be overridden in child poms. if needed, a property should be declared and used here -->
                         <argLine>
@@ -452,6 +451,8 @@
                                 junit.jupiter.execution.parallel.mode.default=same_thread
                             </configurationParameters>
                         </properties>
+                        <forkNode implementation="org.apache.maven.plugin.surefire.extensions.SurefireForkNodeFactory" />
+                        <statelessTestsetInfoReporter implementation="org.apache.maven.plugin.surefire.extensions.junit5.JUnit5StatelessTestsetInfoTreeReporter" />
                         <systemPropertyVariables>
                             <jersey.config.test.container.port>${jersey.config.test.container.port}</jersey.config.test.container.port>
                         </systemPropertyVariables>
@@ -459,19 +460,41 @@
                     </configuration>
                     <dependencies>
                         <dependency>
-                            <groupId>org.apache.maven.surefire</groupId>
-                            <artifactId>surefire-logger-api</artifactId>
-                            <version>${surefire.mvn.plugin.version}</version>
-                            <!-- to get around bug https://github.com/junit-team/junit5/issues/1367 -->
-                            <optional>true</optional>
-                        </dependency>
-                        <dependency>
-                            <groupId>org.apache.maven.surefire</groupId>
-                            <artifactId>surefire-api</artifactId>
-                            <version>${surefire.mvn.plugin.version}</version>
-                            <optional>true</optional>
+                            <groupId>me.fabriciorby</groupId>
+                            <artifactId>maven-surefire-junit5-tree-reporter</artifactId>
+                            <version>${junit5-surefire-tree-reporter.version}</version>
                         </dependency>
                     </dependencies>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-failsafe-plugin</artifactId>
+                    <version>${failsafe.mvn.plugin.version}</version>
+                    <configuration>
+                        <trimStackTrace>false</trimStackTrace>
+                        <skipITs>${skipITs}</skipITs>
+                        <argLine>${failsafe.coverage.argline}</argLine>
+                        <forkNode implementation="org.apache.maven.plugin.surefire.extensions.SurefireForkNodeFactory" />
+                        <statelessTestsetInfoReporter implementation="org.apache.maven.plugin.surefire.extensions.junit5.JUnit5StatelessTestsetInfoTreeReporter" />
+                        <systemPropertyVariables>
+                            <jersey.config.test.container.port>${jersey.config.test.container.port}</jersey.config.test.container.port>
+                        </systemPropertyVariables>
+                    </configuration>
+                    <dependencies>
+                        <dependency>
+                            <groupId>me.fabriciorby</groupId>
+                            <artifactId>maven-surefire-junit5-tree-reporter</artifactId>
+                            <version>${junit5-surefire-tree-reporter.version}</version>
+                        </dependency>
+                    </dependencies>
+                    <executions>
+                        <execution>
+                            <goals>
+                                <goal>integration-test</goal>
+                                <goal>verify</goal>
+                            </goals>
+                        </execution>
+                    </executions>
                 </plugin>
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
@@ -638,28 +661,6 @@
                             <version>${findbugs.glassfish.version}</version>
                         </dependency>
                     </dependencies>
-                </plugin>
-                <plugin>
-                    <groupId>org.apache.maven.plugins</groupId>
-                    <artifactId>maven-failsafe-plugin</artifactId>
-                    <version>${failsafe.mvn.plugin.version}</version>
-                    <configuration>
-                        <!-- print full stack trace if error -->
-                        <trimStackTrace>false</trimStackTrace>
-                        <skipITs>${skipITs}</skipITs>
-                        <argLine>${failsafe.coverage.argline}</argLine>
-                        <systemPropertyVariables>
-                            <jersey.config.test.container.port>${jersey.config.test.container.port}</jersey.config.test.container.port>
-                        </systemPropertyVariables>
-                    </configuration>
-                    <executions>
-                        <execution>
-                            <goals>
-                                <goal>integration-test</goal>
-                                <goal>verify</goal>
-                            </goals>
-                        </execution>
-                    </executions>
                 </plugin>
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
@@ -897,10 +898,6 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-enforcer-plugin</artifactId>
-            </plugin>
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-source-plugin</artifactId>
             </plugin>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
@@ -2201,6 +2198,7 @@
         <source.mvn.plugin.version>3.3.1</source.mvn.plugin.version>
         <surefire.mvn.plugin.version>3.7.0</surefire.mvn.plugin.version>
         <failsafe.mvn.plugin.version>${surefire.mvn.plugin.version}</failsafe.mvn.plugin.version>
+        <junit5-surefire-tree-reporter.version>2.2.1</junit5-surefire-tree-reporter.version>
         <war.mvn.plugin.version>3.4.0</war.mvn.plugin.version>
         <xml.mvn.plugin.version>1.1.0</xml.mvn.plugin.version>
         <harness.testing.mvn.plugin.version>3.5.1</harness.testing.mvn.plugin.version>
@@ -2222,7 +2220,7 @@
         <felix.framework.version>7.0.5</felix.framework.version>
         <findbugs.glassfish.version>1.7</findbugs.glassfish.version>
         <freemarker.version>2.3.35</freemarker.version>
-        <gae.version>2.0.39</gae.version>
+        <gae.version>2.8.7</gae.version>
         <groovy.version>5.1.3</groovy.version>
         <gson.version>2.14.0</gson.version>
 
