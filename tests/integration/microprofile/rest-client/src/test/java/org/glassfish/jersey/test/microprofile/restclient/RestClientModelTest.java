@@ -1,4 +1,5 @@
 /*
+ * Copyright (c) 2026 Contributors to the Eclipse Foundation.
  * Copyright (c) 2019, 2023 Oracle and/or its affiliates. All rights reserved.
  *
  * This program and the accompanying materials are made available under the
@@ -42,7 +43,7 @@ public class RestClientModelTest extends JerseyTest {
     @Test
     public void testGetIt() throws URISyntaxException {
         ApplicationResource app = RestClientBuilder.newBuilder()
-                .baseUri(new URI("http://localhost:9998"))
+                .baseUri(new URI("http://localhost:" + getPort()))
                 .build(ApplicationResource.class);
         List<String> collection = app.getValue();
         assertEquals(2, collection.size());
@@ -60,7 +61,7 @@ public class RestClientModelTest extends JerseyTest {
     @Test
     public void testFormParam() throws URISyntaxException {
         String response = RestClientBuilder.newBuilder()
-                .baseUri(new URI("http://localhost:9998"))
+                .baseUri(new URI("http://localhost:" + getPort()))
                 .build(ApplicationResource.class).formParam(null);
         assertEquals("", response);
     }

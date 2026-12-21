@@ -55,7 +55,7 @@
                 <artifactId>jetty-ee11-maven-plugin</artifactId>
                 <configuration>
                     <stopWait>5</stopWait>
-                    <stopPort>9999</stopPort>
+                    <stopPort>${jersey.config.test.container.stop.port}</stopPort>
                     <stopKey>STOP</stopKey>
                     <webApp>
                         <contextPath>/</contextPath>

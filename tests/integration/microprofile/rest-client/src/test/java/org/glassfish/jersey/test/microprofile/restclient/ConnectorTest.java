@@ -1,4 +1,5 @@
 /*
+ * Copyright (c) 2026 Contributors to the Eclipse Foundation.
  * Copyright (c) 2019, 2024 Oracle and/or its affiliates. All rights reserved.
  *
  * This program and the accompanying materials are made available under the
@@ -13,7 +14,6 @@
  *
  * SPDX-License-Identifier: EPL-2.0 OR GPL-2.0 WITH Classpath-exception-2.0
  */
-
 package org.glassfish.jersey.test.microprofile.restclient;
 
 import java.net.URI;
@@ -64,7 +64,7 @@ public class ConnectorTest extends JerseyTest {
         };
 
         ApplicationResource app = RestClientBuilder.newBuilder()
-                .baseUri(new URI("http://localhost:9998"))
+                .baseUri(new URI("http://localhost:" + getPort()))
                 .property(Apache5ClientProperties.CONNECTION_MANAGER, connectionManager)
                 .register(Apache5ConnectorProvider.class)
                 .build(ApplicationResource.class);

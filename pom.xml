@@ -2327,10 +2327,9 @@
         <jaxrs.api.impl.version>4.0.0</jaxrs.api.impl.version>
         <jakarta.rest.osgi.version>jakarta.ws.rs;version="[3.1,5)",jakarta.ws.rs.client;version="[3.1,5)",jakarta.ws.rs.container;version="[3.1,5)",jakarta.ws.rs.core;version="[3.1,5)",jakarta.ws.rs.ext;version="[3.1,5)",jakarta.ws.rs.sse;version="[3.1,5)"</jakarta.rest.osgi.version>
         <jetty.osgi.version>org.eclipse.jetty.*;version="[11,15)"</jetty.osgi.version>
-        <jetty.version>12.1.13</jetty.version>
+        <jetty.version>12.1.16</jetty.version>
         <jetty.servlet.api.version>5.0.2</jetty.servlet.api.version>
-        <jetty11.version>11.0.26</jetty11.version>
-        <jetty.plugin.version>12.1.13</jetty.plugin.version>
+        <jetty.plugin.version>${jetty.version}</jetty.plugin.version>
         <jsonb.api.version>3.0.3</jsonb.api.version>
         <jsonp.ri.version>1.1.9</jsonp.ri.version>
         <jsonp.jaxrs.version>1.1.9</jsonp.jaxrs.version>

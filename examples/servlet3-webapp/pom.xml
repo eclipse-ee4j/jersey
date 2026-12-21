@@ -66,7 +66,7 @@
                 <configuration>
 <!--                    <skip>${skip.tests}</skip>-->
 <!--                    <stopWait>10</stopWait>-->
-<!--                    <stopPort>9999</stopPort>-->
+<!--                    <stopPort>${jersey.config.test.container.stop.port}</stopPort>-->
 <!--                    <stopKey>STOP</stopKey>-->
                     <httpConnector>
                         <port>${jersey.config.test.container.port}</port>

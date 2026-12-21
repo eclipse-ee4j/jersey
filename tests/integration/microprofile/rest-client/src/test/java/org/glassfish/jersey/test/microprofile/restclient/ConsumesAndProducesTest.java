@@ -1,4 +1,5 @@
 /*
+ * Copyright (c) 2026 Contributors to the Eclipse Foundation.
  * Copyright (c) 2019, 2022 Oracle and/or its affiliates. All rights reserved.
  *
  * This program and the accompanying materials are made available under the
@@ -56,7 +57,7 @@ public class ConsumesAndProducesTest extends JerseyTest {
     @Test
     public void testWithEntity() throws URISyntaxException {
         ApplicationResource app = RestClientBuilder.newBuilder()
-                .baseUri(new URI("http://localhost:9998"))
+                .baseUri(new URI("http://localhost:" + getPort()))
                 .register(new TestClientRequestFilter(MediaType.APPLICATION_JSON, MediaType.APPLICATION_JSON))
                 .build(ApplicationResource.class);
 
@@ -66,7 +67,7 @@ public class ConsumesAndProducesTest extends JerseyTest {
     @Test
     public void testWithoutEntity() throws URISyntaxException {
         ApplicationResource app = RestClientBuilder.newBuilder()
-                .baseUri(new URI("http://localhost:9998"))
+                .baseUri(new URI("http://localhost:" + getPort()))
                 .register(new TestClientRequestFilter(MediaType.APPLICATION_JSON, null))
                 .build(ApplicationResource.class);
 
@@ -76,7 +77,7 @@ public class ConsumesAndProducesTest extends JerseyTest {
     @Test
     public void testWithoutEntityActualValue() throws URISyntaxException {
         ApplicationResource app = RestClientBuilder.newBuilder()
-                .baseUri(new URI("http://localhost:9998"))
+                .baseUri(new URI("http://localhost:" + getPort()))
                 .build(ApplicationResource.class);
 
         JsonValue json = app.jsonValue();
@@ -86,7 +87,7 @@ public class ConsumesAndProducesTest extends JerseyTest {
     @Test
     public void testMethodContentType() throws URISyntaxException {
         ApplicationResource app = RestClientBuilder.newBuilder()
-                .baseUri(new URI("http://localhost:9998"))
+                .baseUri(new URI("http://localhost:" + getPort()))
                 .register(new TestClientRequestFilter(MediaType.TEXT_PLAIN, MediaType.TEXT_XML))
                 .build(ApplicationResource.class);
 
@@ -96,7 +97,7 @@ public class ConsumesAndProducesTest extends JerseyTest {
     @Test
     public void testMethodWithRegexPathParam() throws URISyntaxException {
         ApplicationResource app = RestClientBuilder.newBuilder()
-            .baseUri(new URI("http://localhost:9998"))
+            .baseUri(new URI("http://localhost:" + getPort()))
             .build(ApplicationResource.class);
 
         assertEquals("bar", app.regex("bar"));
@@ -105,7 +106,7 @@ public class ConsumesAndProducesTest extends JerseyTest {
     @Test
     public void testMethodWithRegexPathParam0() throws URISyntaxException {
         ApplicationResource app = RestClientBuilder.newBuilder()
-            .baseUri(new URI("http://localhost:9998"))
+            .baseUri(new URI("http://localhost:" + getPort()))
             .build(ApplicationResource.class);
 
         assertEquals(app.regex0("foo", "1234"), "foo_1234");
@@ -115,7 +116,7 @@ public class ConsumesAndProducesTest extends JerseyTest {
     public void testMethodWithRegexPathParam0Failure() throws URISyntaxException {
         assertThrows(WebApplicationException.class, () -> {
             ApplicationResource app = RestClientBuilder.newBuilder()
-                .baseUri(new URI("http://localhost:9998"))
+                .baseUri(new URI("http://localhost:" + getPort()))
                 .build(ApplicationResource.class);
 
             app.regex0("foo", "12345");

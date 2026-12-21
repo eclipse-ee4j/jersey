@@ -66,11 +66,11 @@
                 <artifactId>maven-failsafe-plugin</artifactId>
             </plugin>
             <!--plugin>
-                <groupId>org.eclipse.jetty</groupId>
-                <artifactId>jetty-maven-plugin</artifactId>
+                <groupId>org.eclipse.jetty.ee11</groupId>
+                <artifactId>jetty-ee11-maven-plugin</artifactId>
                 <configuration>
                     <scanIntervalSeconds>0</scanIntervalSeconds>
-                    <stopPort>9999</stopPort>
+                    <stopPort>${jersey.config.test.container.stop.port}</stopPort>
                     <stopKey>STOP</stopKey>
                     <contextPath>/</contextPath>
                     <webApp>

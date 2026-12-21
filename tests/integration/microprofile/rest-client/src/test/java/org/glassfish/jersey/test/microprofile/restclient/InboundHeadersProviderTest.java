@@ -1,4 +1,5 @@
 /*
+ * Copyright (c) 2026 Contributors to the Eclipse Foundation.
  * Copyright (c) 2020, 2022 Oracle and/or its affiliates. All rights reserved.
  *
  * This program and the accompanying materials are made available under the
@@ -41,6 +42,7 @@ import org.eclipse.microprofile.rest.client.ext.ClientHeadersFactory;
 import org.glassfish.jersey.microprofile.restclient.InboundHeadersProvider;
 import org.glassfish.jersey.server.ResourceConfig;
 import org.glassfish.jersey.test.JerseyTest;
+import org.glassfish.jersey.test.TestProperties;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
@@ -62,12 +64,13 @@ public class InboundHeadersProviderTest extends JerseyTest {
 
     @BeforeAll
     public static void clientSetup() {
+        String port = System.getProperty(TestProperties.CONTAINER_PORT);
         clientWithoutProvider = RestClientBuilder.newBuilder()
-                .baseUri(URI.create("http://localhost:9998"))
+                .baseUri(URI.create("http://localhost:" + port))
                 .build(TestClient.class);
 
         clientWithProvider = RestClientBuilder.newBuilder()
-                .baseUri(URI.create("http://localhost:9998"))
+                .baseUri(URI.create("http://localhost:" + port))
                 .register(new TestInboundHeadersProvider())
                 .build(TestClient.class);
     }
