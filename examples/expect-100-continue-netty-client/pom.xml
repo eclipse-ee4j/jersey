@@ -16,7 +16,7 @@
     <parent>
         <groupId>org.glassfish.jersey.examples</groupId>
         <artifactId>project</artifactId>
-        <version>${revision}</version>
+        <version>5.0.0-M2</version>
     </parent>
 
     <artifactId>jersey-example-expect-100-continue-netty-client</artifactId>
