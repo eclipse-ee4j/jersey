@@ -38,6 +38,8 @@
         <maven.version>3.9.16</maven.version>
         <maven.resolver.version>1.9.27</maven.resolver.version>
         <httpcore.version>4.4.16</httpcore.version>
+        <!-- Not released; see tests/pom.xml (this module does not inherit from it) -->
+        <skipPublishing>true</skipPublishing>
     </properties>
 
     <dependencyManagement>

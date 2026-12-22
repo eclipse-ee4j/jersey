@@ -36,6 +36,14 @@
         modules (integration, functional, etc. tests).
     </description>
 
+    <properties>
+        <!--
+            Test modules are not released. The central-publishing-maven-plugin (oss-release profile) replaces
+            maven-deploy-plugin and ignores its skip configuration, so it has to be told separately.
+        -->
+        <skipPublishing>true</skipPublishing>
+    </properties>
+
     <modules>
         <module>e2e</module>
         <module>e2e-client</module>
