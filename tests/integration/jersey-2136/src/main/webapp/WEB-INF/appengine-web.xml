@@ -18,7 +18,7 @@
 -->
 
 <appengine-web-app xmlns="http://appengine.google.com/ns/1.0">
-    <application>jersey2136</application>
-    <version>1</version>
-    <threadsafe>true</threadsafe>
+    <runtime>java21</runtime>
+    <app-engine-apis>false</app-engine-apis>
+
 </appengine-web-app>

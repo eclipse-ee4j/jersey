@@ -1,4 +1,5 @@
 /*
+ * Copyright (c) 2026 Contributors to the Eclipse Foundation.
  * Copyright (c) 2013, 2022 Oracle and/or its affiliates. All rights reserved.
  *
  * This program and the accompanying materials are made available under the
@@ -23,9 +24,10 @@ import org.glassfish.jersey.test.JerseyTest;
 import org.glassfish.jersey.test.external.ExternalTestContainerFactory;
 import org.glassfish.jersey.test.spi.TestContainerException;
 import org.glassfish.jersey.test.spi.TestContainerFactory;
-
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.condition.DisabledOnJre;
+import org.junit.jupiter.api.condition.JRE;
+
 import static org.hamcrest.CoreMatchers.equalTo;
 import static org.hamcrest.MatcherAssert.assertThat;
 
@@ -34,6 +36,9 @@ import static org.hamcrest.MatcherAssert.assertThat;
  *
  * @author Michal Gajdos
  */
+@DisabledOnJre(
+    value = JRE.JAVA_17,
+    disabledReason = "Google AppEngine chooses JEE API versions based on JRE version. With 17 it expects javax.* packages.")
 public class Jersey2136ITCase extends JerseyTest {
 
     @Override
@@ -46,11 +51,6 @@ public class Jersey2136ITCase extends JerseyTest {
         return new ExternalTestContainerFactory();
     }
 
-    // This test requires app engine to be launched by a maven plugin,
-    // which was causing intermittent problems with hanging app engine process.
-    // After un-ignoring this test, make sure to uncomment the app engine plugin
-    // execution in the project's pom.xml
-    @Disabled
     @Test
     public void testGet() throws Exception {
         final Response response = target().request().get();

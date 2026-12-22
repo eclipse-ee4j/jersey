@@ -64,7 +64,7 @@
                     <parallel>classesAndMethods</parallel>
                     <perCoreThreadCount>true</perCoreThreadCount>
                     <threadCount>1</threadCount>
-                    <forkCount>0</forkCount>
+                    <useModulePath>false</useModulePath>
                 </configuration>
             </plugin>
             <plugin>

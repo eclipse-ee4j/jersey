@@ -98,7 +98,6 @@
             <groupId>com.google.guava</groupId>
             <artifactId>guava</artifactId>
             <scope>test</scope>
-            <version>${guava.version}</version>
         </dependency>
     </dependencies>
 

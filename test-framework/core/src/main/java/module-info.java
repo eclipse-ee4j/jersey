@@ -32,6 +32,7 @@ module org.glassfish.jersey.tests.framework.core {
     requires static org.junit.jupiter.api;
 
     requires static testng;
+    requires static org.jspecify;
 
     exports org.glassfish.jersey.test;
     exports org.glassfish.jersey.test.spi;

@@ -1,4 +1,5 @@
 /*
+ * Copyright (c) 2026 Contributors to the Eclipse Foundation.
  * Copyright (c) 2023 Oracle and/or its affiliates. All rights reserved.
  *
  * This program and the accompanying materials are made available under the
@@ -72,7 +73,7 @@ public class PathParamTest extends JerseyTest {
     @Test
     public void testRestClientRequest() {
         GreetResourceClient client = RestClientBuilder.newBuilder()
-                .baseUri(URI.create("http://localhost:9998")).build(GreetResourceClient.class);
+                .baseUri(URI.create("http://localhost:" + getPort())).build(GreetResourceClient.class);
         JsonObject jsonObject = client.getDefaultMessage("everything/everywhere");
         Assertions.assertEquals("Hello World!", jsonObject.getString("message"));
     }

@@ -28,7 +28,7 @@ jobs:
        contains(github.event.comment.body, '/license-check')
       )
     name: Build on JDK ${{ matrix.java_version }} with ${{matrix.test_profiles}} profile
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     env:
       script-directory: $GITHUB_WORKSPACE/etc/jenkins
     strategy:

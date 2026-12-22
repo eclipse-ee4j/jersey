@@ -30,17 +30,12 @@
     <packaging>war</packaging>
     <name>jersey-tests-integration-jersey-2136</name>
 
-    <description>Servlet integration test - JERSEY-2136 - Jersey 2 doesn't work with Google Application Engine</description>
+    <description>Servlet integration test - JERSEY-2136 - Jersey on Google Application Engine</description>
 
     <dependencies>
         <dependency>
             <groupId>org.glassfish.jersey.containers</groupId>
             <artifactId>jersey-container-servlet</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>com.google.appengine</groupId>
-            <artifactId>appengine-api-1.0-sdk</artifactId>
-            <version>${gae.version}</version>
         </dependency>
 
         <dependency>
@@ -48,49 +43,73 @@
             <artifactId>jersey-test-framework-provider-external</artifactId>
             <scope>test</scope>
         </dependency>
+        <dependency>
+            <groupId>org.glassfish.jersey.incubator</groupId>
+            <artifactId>jersey-gae-integration</artifactId>
+            <version>${jersey.version}</version>
+            <scope>test</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>jakarta.servlet</groupId>
+            <artifactId>jakarta.servlet-api</artifactId>
+            <scope>provided</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>org.junit.platform</groupId>
+            <artifactId>junit-platform-engine</artifactId>
+            <scope>test</scope>
+        </dependency>
     </dependencies>
 
     <build>
         <plugins>
             <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
             </plugin>
-
-            <!-- TODO: The test was skipped, including the hooked app-engine start && stop. The app-engine process was sometimes
-            left hanging after the end of the build and kept blocking the port. -->
-
             <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-failsafe-plugin</artifactId>
             </plugin>
-            <!--<plugin>-->
-                <!--<groupId>com.google.appengine</groupId>-->
-                <!--<artifactId>appengine-maven-plugin</artifactId>-->
-                <!--<version>${gae.version}</version>-->
-                <!--<configuration>-->
-
-                    <!--<port>${jersey.config.test.container.port}</port>-->
-                    <!--<offline>true</offline>-->
-                <!--</configuration>-->
-                <!--<executions>-->
-                    <!--<execution>-->
-                        <!--<id>start-gae</id>-->
-                        <!--<phase>pre-integration-test</phase>-->
-                        <!--<goals>-->
-                            <!--<goal>devserver_start</goal>-->
-                        <!--</goals>-->
-                    <!--</execution>-->
-                    <!--<execution>-->
-                        <!--<id>stop-gae</id>-->
-                        <!--<phase>post-integration-test</phase>-->
-                        <!--<goals>-->
-                            <!--<goal>devserver_stop</goal>-->
-                        <!--</goals>-->
-                    <!--</execution>-->
-                <!--</executions>-->
-            <!--</plugin>-->
+           <plugin>
+                <groupId>com.google.cloud.tools</groupId>
+                <artifactId>appengine-maven-plugin</artifactId>
+                <version>2.8.7</version>
+                <configuration>
+                    <port>${jersey.config.test.container.port}</port>
+                    <verbosity>FINEST</verbosity>
+                    <skip>${appengine.skip}</skip>
+                </configuration>
+                <executions>
+                    <execution>
+                        <id>start-gae</id>
+                        <phase>pre-integration-test</phase>
+                        <goals>
+                            <goal>start</goal>
+                        </goals>
+                    </execution>
+                    <execution>
+                        <id>stop-gae</id>
+                        <phase>post-integration-test</phase>
+                        <goals>
+                            <goal>stop</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
         </plugins>
     </build>
+
+    <profiles>
+        <profile>
+            <id>pre-jdk21</id>
+            <activation>
+                <jdk>(, 21)</jdk>
+            </activation>
+            <properties>
+                <appengine.skip>true</appengine.skip>
+            </properties>
+        </profile>
+    </profiles>
 
 </project>

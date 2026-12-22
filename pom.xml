@@ -26,7 +26,7 @@
     <parent>
         <groupId>org.eclipse.ee4j</groupId>
         <artifactId>project</artifactId>
-        <version>2.0.5</version>
+        <version>2.0.6</version>
         <relativePath />
     </parent>
 
@@ -438,13 +438,12 @@
                     <artifactId>maven-surefire-plugin</artifactId>
                     <version>${surefire.mvn.plugin.version}</version>
                     <configuration>
-                        <!-- print full stack trace if error -->
                         <trimStackTrace>false</trimStackTrace>
                         <!-- for convenience reasons, 'argLine' should not be overridden in child poms. if needed, a property should be declared and used here -->
                         <argLine>
                             -Xmx${surefire.maxmem.argline}m -Dfile.encoding=UTF8 ${surefire.security.argline} ${surefire.coverage.argline}
                         </argLine>
-                        <skipTests>${skip.tests}</skipTests>
+                        <skipTests>${skipTests}</skipTests>
                         <properties>
                             <configurationParameters>
                                 junit.jupiter.execution.parallel.enabled=true
@@ -452,6 +451,8 @@
                                 junit.jupiter.execution.parallel.mode.default=same_thread
                             </configurationParameters>
                         </properties>
+                        <forkNode implementation="org.apache.maven.plugin.surefire.extensions.SurefireForkNodeFactory" />
+                        <statelessTestsetInfoReporter implementation="org.apache.maven.plugin.surefire.extensions.junit5.JUnit5StatelessTestsetInfoTreeReporter" />
                         <systemPropertyVariables>
                             <jersey.config.test.container.port>${jersey.config.test.container.port}</jersey.config.test.container.port>
                         </systemPropertyVariables>
@@ -459,19 +460,41 @@
                     </configuration>
                     <dependencies>
                         <dependency>
-                            <groupId>org.apache.maven.surefire</groupId>
-                            <artifactId>surefire-logger-api</artifactId>
-                            <version>${surefire.mvn.plugin.version}</version>
-                            <!-- to get around bug https://github.com/junit-team/junit5/issues/1367 -->
-                            <optional>true</optional>
-                        </dependency>
-                        <dependency>
-                            <groupId>org.apache.maven.surefire</groupId>
-                            <artifactId>surefire-api</artifactId>
-                            <version>${surefire.mvn.plugin.version}</version>
-                            <optional>true</optional>
+                            <groupId>me.fabriciorby</groupId>
+                            <artifactId>maven-surefire-junit5-tree-reporter</artifactId>
+                            <version>${junit5-surefire-tree-reporter.version}</version>
                         </dependency>
                     </dependencies>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-failsafe-plugin</artifactId>
+                    <version>${failsafe.mvn.plugin.version}</version>
+                    <configuration>
+                        <trimStackTrace>false</trimStackTrace>
+                        <skipITs>${skipITs}</skipITs>
+                        <argLine>${failsafe.coverage.argline}</argLine>
+                        <forkNode implementation="org.apache.maven.plugin.surefire.extensions.SurefireForkNodeFactory" />
+                        <statelessTestsetInfoReporter implementation="org.apache.maven.plugin.surefire.extensions.junit5.JUnit5StatelessTestsetInfoTreeReporter" />
+                        <systemPropertyVariables>
+                            <jersey.config.test.container.port>${jersey.config.test.container.port}</jersey.config.test.container.port>
+                        </systemPropertyVariables>
+                    </configuration>
+                    <dependencies>
+                        <dependency>
+                            <groupId>me.fabriciorby</groupId>
+                            <artifactId>maven-surefire-junit5-tree-reporter</artifactId>
+                            <version>${junit5-surefire-tree-reporter.version}</version>
+                        </dependency>
+                    </dependencies>
+                    <executions>
+                        <execution>
+                            <goals>
+                                <goal>integration-test</goal>
+                                <goal>verify</goal>
+                            </goals>
+                        </execution>
+                    </executions>
                 </plugin>
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
@@ -638,29 +661,6 @@
                             <version>${findbugs.glassfish.version}</version>
                         </dependency>
                     </dependencies>
-                </plugin>
-                <plugin>
-                    <groupId>org.apache.maven.plugins</groupId>
-                    <artifactId>maven-failsafe-plugin</artifactId>
-                    <version>${failsafe.mvn.plugin.version}</version>
-                    <configuration>
-                        <!-- print full stack trace if error -->
-                        <trimStackTrace>false</trimStackTrace>
-                        <skipTests>${skip.tests}</skipTests>
-                        <skipITs>${skip.tests}</skipITs>
-                        <argLine>${failsafe.coverage.argline}</argLine>
-                        <systemPropertyVariables>
-                            <jersey.config.test.container.port>${jersey.config.test.container.port}</jersey.config.test.container.port>
-                        </systemPropertyVariables>
-                    </configuration>
-                    <executions>
-                        <execution>
-                            <goals>
-                                <goal>integration-test</goal>
-                                <goal>verify</goal>
-                            </goals>
-                        </execution>
-                    </executions>
                 </plugin>
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
@@ -898,10 +898,6 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-enforcer-plugin</artifactId>
-            </plugin>
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-source-plugin</artifactId>
             </plugin>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
@@ -1662,6 +1658,13 @@
             </dependency>
 
             <dependency>
+                <groupId>com.google.guava</groupId>
+                <artifactId>guava</artifactId>
+                <version>${guava.version}</version>
+                <scope>test</scope>
+            </dependency>
+
+            <dependency>
                 <groupId>io.netty</groupId>
                 <artifactId>netty-all</artifactId>
                 <version>${netty.version}</version>
@@ -1865,14 +1868,12 @@
                 <version>${osgi.version}</version>
                 <scope>provided</scope>
             </dependency>
-
             <dependency>
                 <groupId>org.osgi</groupId>
                 <artifactId>org.osgi.compendium</artifactId>
                 <version>${osgi.compendium.version}</version>
                 <scope>provided</scope>
             </dependency>
-
             <dependency>
                 <groupId>org.osgi</groupId>
                 <artifactId>org.osgi.service.cm</artifactId>
@@ -1988,28 +1989,24 @@
                 <version>${pax.exam.version}</version>
                 <scope>test</scope>
             </dependency>
-
             <dependency>
                 <groupId>org.ops4j.pax.exam</groupId>
                 <artifactId>pax-exam-junit4</artifactId>
                 <version>${pax.exam.version}</version>
                 <scope>test</scope>
             </dependency>
-
             <dependency>
                 <groupId>org.ops4j.pax.exam</groupId>
                 <artifactId>pax-exam-container-forked</artifactId>
                 <version>${pax.exam.version}</version>
                 <scope>test</scope>
             </dependency>
-
             <dependency>
                 <groupId>org.ops4j.pax.exam</groupId>
                 <artifactId>pax-exam-junit-extender-impl</artifactId>
                 <version>1.2.4</version>
                 <scope>test</scope>
             </dependency>
-
             <dependency>
                 <groupId>org.ops4j.pax.exam</groupId>
                 <artifactId>pax-exam-link-mvn</artifactId>
@@ -2020,9 +2017,15 @@
             <dependency>
                 <groupId>org.junit</groupId>
                 <artifactId>junit-bom</artifactId>
-                <version>${junit5.version}</version>
+                <version>${junit6.version}</version>
                 <type>pom</type>
                 <scope>import</scope>
+            </dependency>
+            <dependency>
+                <groupId>org.jspecify</groupId>
+                <artifactId>jspecify</artifactId>
+                <version>1.0.1</version>
+                <scope>test</scope>
             </dependency>
             <dependency>
                 <groupId>org.testng</groupId>
@@ -2040,7 +2043,7 @@
             <dependency>
                 <groupId>org.awaitility</groupId>
                 <artifactId>awaitility</artifactId>
-                <version>4.3.0</version>
+                <version>4.4.1</version>
                 <scope>test</scope>
             </dependency>
 
@@ -2151,6 +2154,8 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
         <skip.tests>false</skip.tests>
+        <skipTests>${skip.tests}</skipTests>
+        <skipITs>${skip.tests}</skipITs>
         <xdk.absolute.path />
         <surefire.security.argline />
         <surefire.coverage.argline />
@@ -2164,7 +2169,7 @@
         <assembly.mvn.plugin.version>3.7.1</assembly.mvn.plugin.version>
         <clean.mvn.plugin.version>3.5.0</clean.mvn.plugin.version>
         <enforcer.mvn.plugin.version>3.6.3</enforcer.mvn.plugin.version>
-        <exec.mvn.plugin.version>3.6.3</exec.mvn.plugin.version>
+        <exec.mvn.plugin.version>3.8.0</exec.mvn.plugin.version>
         <buildhelper.mvn.plugin.version>3.6.2</buildhelper.mvn.plugin.version>
         <buildnumber.mvn.plugin.version>3.2.1</buildnumber.mvn.plugin.version>
         <checkstyle.mvn.plugin.version>3.6.0</checkstyle.mvn.plugin.version>
@@ -2192,18 +2197,16 @@
         <resources.mvn.plugin.version>3.3.1</resources.mvn.plugin.version>
         <shade.mvn.plugin.version>3.6.0</shade.mvn.plugin.version>
         <source.mvn.plugin.version>3.3.1</source.mvn.plugin.version>
-        <surefire.mvn.plugin.version>3.6.0</surefire.mvn.plugin.version>
+        <surefire.mvn.plugin.version>3.7.0</surefire.mvn.plugin.version>
         <failsafe.mvn.plugin.version>${surefire.mvn.plugin.version}</failsafe.mvn.plugin.version>
+        <junit5-surefire-tree-reporter.version>2.2.1</junit5-surefire-tree-reporter.version>
         <war.mvn.plugin.version>3.4.0</war.mvn.plugin.version>
-        <wiremock.mvn.plugin.version>2.11.0</wiremock.mvn.plugin.version>
         <xml.mvn.plugin.version>1.1.0</xml.mvn.plugin.version>
         <harness.testing.mvn.plugin.version>3.5.1</harness.testing.mvn.plugin.version>
         <!-- END of Versions of Maven plugins -->
 
         <!-- Dependency versions -->
         <jersey.version>${project.version}</jersey.version>
-        <arquillian.version>1.10.2.Final</arquillian.version>
-        <arquillian.weld.version>4.0.0.Final</arquillian.weld.version> <!-- 3.0.2.Final fails microprofile TCK tests -->
         <!-- asm is now source integrated - keeping this property to see the version -->
         <!-- see core-server/src/main/java/jersey/repackaged/asm/.. -->
         <asm.version>9.10.1</asm.version>
@@ -2218,7 +2221,6 @@
         <felix.framework.version>7.0.5</felix.framework.version>
         <findbugs.glassfish.version>1.7</findbugs.glassfish.version>
         <freemarker.version>2.3.35</freemarker.version>
-        <gae.version>2.0.39</gae.version>
         <groovy.version>5.1.3</groovy.version>
         <gson.version>2.14.0</gson.version>
 
@@ -2233,7 +2235,6 @@
         <!-- microprofile -->
         <!-- 3.1.2 changed module name and helidon 4.5.5 requires the old one. -->
         <microprofile.config.version>3.0.3</microprofile.config.version>
-        <microprofile.rest.client3.version>3.0.1</microprofile.rest.client3.version>
         <microprofile.rest.client.version>4.0</microprofile.rest.client.version>
         <helidon.config.version>4.5.5</helidon.config.version>
         <helidon.container.version>4.5.5</helidon.container.version>
@@ -2241,7 +2242,7 @@
         <helidon.connector.version>${helidon.container.version}</helidon.connector.version>
         <smallrye.config.version>3.18.3</smallrye.config.version>
 
-        <guava.version>33.7.2-jre</guava.version>
+        <guava.version>33.8.0-jre</guava.version>
         <hamcrest.version>3.0</hamcrest.version>
         <xmlunit.version>2.14.0</xmlunit.version>
         <httpclient.version>4.5.14</httpclient.version>
@@ -2256,9 +2257,7 @@
         <jmh.version>1.37</jmh.version>
         <jmockit.version>1.50</jmockit.version>
         <junit4.version>4.13.2</junit4.version>
-        <junit5.version>5.14.4</junit5.version>
-        <junit-platform-suite.version>1.14.4</junit-platform-suite.version>
-        <junit-platform-suite.legacy.version>1.10.0</junit-platform-suite.legacy.version>
+        <junit6.version>6.1.3</junit6.version>
         <kryo.version>4.0.3</kryo.version>
         <mockito.version>4.11.0</mockito.version> <!-- CQ 17673 -->
         <mustache.version>0.9.14</mustache.version>
@@ -2288,8 +2287,6 @@
         <weld.api.version>6.0.Final</weld.api.version>
         <weld.version>6.0.4.Final</weld.version>
         <validation.impl.version>8.0.5.Final</validation.impl.version>
-        <wiremock.jetty9.version>2.27.2</wiremock.jetty9.version>
-        <wiremock.jetty11.version>3.10.0</wiremock.jetty11.version> <!-- Do not update, newer versions fail jersey-rest-client-tck -->
         <xerces.version>2.12.2</xerces.version>
 
         <!-- Graal VM       -->
@@ -2328,11 +2325,9 @@
         <jaxrs.api.impl.version>4.0.0</jaxrs.api.impl.version>
         <jakarta.rest.osgi.version>jakarta.ws.rs;version="[3.1,5)",jakarta.ws.rs.client;version="[3.1,5)",jakarta.ws.rs.container;version="[3.1,5)",jakarta.ws.rs.core;version="[3.1,5)",jakarta.ws.rs.ext;version="[3.1,5)",jakarta.ws.rs.sse;version="[3.1,5)"</jakarta.rest.osgi.version>
         <jetty.osgi.version>org.eclipse.jetty.*;version="[11,15)"</jetty.osgi.version>
-        <jetty.version>12.1.13</jetty.version>
-        <jetty9.version>9.4.58.v20250814</jetty9.version>
+        <jetty.version>12.1.16</jetty.version>
         <jetty.servlet.api.version>5.0.2</jetty.servlet.api.version>
-        <jetty11.version>11.0.26</jetty11.version>
-        <jetty.plugin.version>12.1.13</jetty.plugin.version>
+        <jetty.plugin.version>${jetty.version}</jetty.plugin.version>
         <jsonb.api.version>3.0.3</jsonb.api.version>
         <jsonp.ri.version>1.1.9</jsonp.ri.version>
         <jsonp.jaxrs.version>1.1.9</jsonp.jaxrs.version>

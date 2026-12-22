@@ -60,6 +60,11 @@
             <groupId>com.sun.xml.bind</groupId>
             <artifactId>jaxb-impl</artifactId>
         </dependency>
+        <dependency>
+            <groupId>com.google.guava</groupId>
+            <artifactId>guava</artifactId>
+            <scope>compile</scope>
+        </dependency>
     </dependencies>
 
     <build>
@@ -89,8 +94,4 @@
             </build>
         </profile>
     </profiles>
-
-    <properties>
-        <jersey.config.test.container.port>8080</jersey.config.test.container.port>
-    </properties>
 </project>
