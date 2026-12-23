@@ -1,5 +1,6 @@
 /*
- * Copyright (c) 2020, 2023 Oracle and/or its affiliates. All rights reserved.
+ * Copyright (c) 2026 Contributors to the Eclipse Foundation.
+ * Copyright (c) 2020, 2024 Oracle and/or its affiliates. All rights reserved.
  *
  * This program and the accompanying materials are made available under the
  * terms of the Eclipse Public License v. 2.0, which is available at
@@ -16,6 +17,11 @@
 
 package org.glassfish.jersey.tests.externalproperties;
 
+import jakarta.ws.rs.GET;
+import jakarta.ws.rs.Path;
+import jakarta.ws.rs.core.Application;
+import jakarta.ws.rs.core.Response;
+
 import org.eclipse.jetty.server.Handler;
 import org.eclipse.jetty.server.Request;
 import org.eclipse.jetty.server.Server;
@@ -27,14 +33,10 @@ import org.glassfish.jersey.test.TestProperties;
 import org.glassfish.jersey.test.jetty.JettyTestContainerFactory;
 import org.glassfish.jersey.test.spi.TestContainerException;
 import org.glassfish.jersey.test.spi.TestContainerFactory;
+import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.Assertions;
-import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
-
-import jakarta.ws.rs.GET;
-import jakarta.ws.rs.Path;
-import jakarta.ws.rs.core.Application;
-import jakarta.ws.rs.core.Response;
 
 public class HttpProxyTest extends JerseyTest {
     public HttpProxyTest() {
@@ -42,35 +44,35 @@ public class HttpProxyTest extends JerseyTest {
     }
 
     private static final String PROXY_HOST = "localhost";
-    private static final String PROXY_PORT = "0";
+    private static final int PROXY_PORT = 0;
     private static boolean proxyHit = false;
-
-    @Path("resource")
-    public static class ProxyTestResource {
-
-        @GET
-        public String getOK() {
-            return "OK";
-        }
-
-    }
+    private static Server server;
 
     @Override
     protected Application configure() {
         return new ResourceConfig(ProxyTestResource.class);
     }
 
-    @BeforeEach
-    public void startFakeProxy() {
+    @BeforeAll
+    static void startFakeProxy() {
         System.setProperty(ExternalProperties.HTTP_PROXY_HOST, PROXY_HOST);
-        Server server = new Server(Integer.parseInt(PROXY_PORT));
+        server = new Server(PROXY_PORT);
         server.setHandler(new ProxyHandler(false));
         try {
             server.start();
         } catch (Exception e) {
-
+            throw new RuntimeException("Proxy server failed to start.", e);
         }
         System.setProperty(ExternalProperties.HTTP_PROXY_PORT, String.valueOf(server.getURI().getPort()));
+    }
+
+    @AfterAll
+    static void stopFakeProxy() {
+        try {
+            server.stop();
+        } catch (Exception e) {
+            throw new RuntimeException("Proxy server failed to stop.", e);
+        }
     }
 
     @Override
@@ -85,10 +87,12 @@ public class HttpProxyTest extends JerseyTest {
         Response response = target("resource").request().get();
 
         Assertions.assertEquals(407, response.getStatus());
+        Assertions.assertTrue(proxyHit);
     }
 
     @Test
     public void testNonProxy() {
+        proxyHit = false;
         System.setProperty(ExternalProperties.HTTP_NON_PROXY_HOSTS, "localhost");
 
         Response response = target("resource").request().get();
@@ -98,7 +102,7 @@ public class HttpProxyTest extends JerseyTest {
         Assertions.assertFalse(proxyHit);
     }
 
-    class ProxyHandler extends Handler.Abstract {
+    static class ProxyHandler extends Handler.Abstract {
         @Override
         public boolean handle(Request request, org.eclipse.jetty.server.Response response, Callback callback) throws Exception {
             proxyHit = true;
@@ -111,6 +115,16 @@ public class HttpProxyTest extends JerseyTest {
             super();
             proxyHit = pProxyHit;
         }
+    }
+
+    @Path("resource")
+    public static class ProxyTestResource {
+
+        @GET
+        public String getOK() {
+            return "OK";
+        }
+
     }
 
 }
