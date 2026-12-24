@@ -1,4 +1,5 @@
 /*
+ * Copyright (c) 2026 Contributors to the Eclipse Foundation.
  * Copyright (c) 2022, 2025 Oracle and/or its affiliates. All rights reserved.
  *
  * This program and the accompanying materials are made available under the
@@ -77,6 +78,7 @@ module org.glassfish.jersey.core.common {
             org.glassfish.jersey.media.sse,
             org.glassfish.jersey.media.jaxb,
             org.glassfish.jersey.media.json.jackson,
+            org.glassfish.jersey.media.json.jackson3,
             org.glassfish.jersey.media.moxy,
             org.glassfish.jersey.media.multipart,
             org.glassfish.jersey.ext.bean.validation,

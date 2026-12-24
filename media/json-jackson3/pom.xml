@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-
+    Copyright (c) 2026 Contributors to the Eclipse Foundation.
     Copyright (c) 2012, 2026 Oracle and/or its affiliates. All rights reserved.
 
     This program and the accompanying materials are made available under the
@@ -56,6 +56,16 @@
             <comments>Jackson Jakarta RS Providers @ org.glassfish.jersey.jackson3.internal.jackson.jakarta.rs</comments>
         </license>
     </licenses>
+
+    <properties>
+        <surefire.security.argline>
+            --add-reads org.glassfish.jersey.media.json.jackson3=org.glassfish.jersey.core.server
+            --add-reads org.glassfish.jersey.media.json.jackson3=org.glassfish.jersey.core.client
+            --add-exports org.glassfish.jersey.media.json.jackson3/org.glassfish.jersey.jackson3.internal.model=org.glassfish.jersey.core.server
+            --add-opens org.glassfish.jersey.media.json.jackson3/org.glassfish.jersey.jackson3.internal.model=org.glassfish.hk2.locator
+            --add-opens org.glassfish.jersey.media.json.jackson3/org.glassfish.jersey.jackson3.internal.model=tools.jackson.databind
+        </surefire.security.argline>
+    </properties>
 
     <build>
         <plugins>
