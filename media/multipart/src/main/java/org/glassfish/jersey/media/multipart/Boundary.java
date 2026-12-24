@@ -1,4 +1,5 @@
 /*
+ * Copyright (c) 2026 Contributors to the Eclipse Foundation.
  * Copyright (c) 2012, 2020 Oracle and/or its affiliates. All rights reserved.
  *
  * This program and the accompanying materials are made available under the
@@ -18,7 +19,7 @@ package org.glassfish.jersey.media.multipart;
 
 import java.util.HashMap;
 import java.util.Map;
-import java.util.concurrent.atomic.AtomicInteger;
+import java.util.UUID;
 
 import jakarta.ws.rs.core.MediaType;
 
@@ -31,8 +32,6 @@ import jakarta.ws.rs.core.MediaType;
 public final class Boundary {
 
     public static final String BOUNDARY_PARAMETER = "boundary";
-
-    private static final AtomicInteger boundaryCounter = new AtomicInteger();
 
     /**
      * Transforms a media type and add a boundary parameter with a unique value
@@ -60,17 +59,15 @@ public final class Boundary {
 
     /**
      * Creates a unique boundary.
+     * <p>
+     * The boundary delimits content that can originate from an untrusted party, so it is derived from a
+     * random {@link UUID} rather than from the clock or from a counter.
+     * </p>
      *
      * @return the boundary.
      */
     public static String createBoundary() {
-        return new StringBuilder("Boundary_")
-                .append(boundaryCounter.incrementAndGet())
-                .append('_')
-                .append(new Object().hashCode())
-                .append('_')
-                .append(System.currentTimeMillis())
-                .toString();
+        return "Boundary_" + UUID.randomUUID();
     }
 
 }
