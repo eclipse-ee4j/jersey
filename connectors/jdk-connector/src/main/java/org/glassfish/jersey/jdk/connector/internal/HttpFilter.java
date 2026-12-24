@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2015, 2020 Oracle and/or its affiliates. All rights reserved.
+ * Copyright (c) 2015, 2026 Oracle and/or its affiliates. All rights reserved.
  *
  * This program and the accompanying materials are made available under the
  * terms of the Eclipse Public License v. 2.0, which is available at
@@ -42,7 +42,14 @@ class HttpFilter extends Filter<HttpRequest, HttpResponse, ByteBuffer, ByteBuffe
     void write(final HttpRequest httpRequest, final CompletionHandler<HttpRequest> completionHandler) {
         addTransportHeaders(httpRequest);
 
-        ByteBuffer header = HttpRequestEncoder.encodeHeader(httpRequest);
+        final ByteBuffer header;
+        try {
+            header = HttpRequestEncoder.encodeHeader(httpRequest);
+        } catch (IllegalArgumentException e) {
+            completionHandler.failed(e);
+            return;
+        }
+
         prepareForReply(httpRequest, completionHandler);
         downstreamFilter.write(header, new CompletionHandler<ByteBuffer>() {
             @Override

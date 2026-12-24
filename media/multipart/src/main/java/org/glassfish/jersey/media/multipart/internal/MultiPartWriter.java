@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2012, 2025 Oracle and/or its affiliates. All rights reserved.
+ * Copyright (c) 2012, 2026 Oracle and/or its affiliates. All rights reserved.
  *
  * This program and the accompanying materials are made available under the
  * terms of the Eclipse Public License v. 2.0, which is available at
@@ -168,10 +168,13 @@ public class MultiPartWriter implements MessageBodyWriter<MultiPart> {
             // Iterate for the nested body parts
             for (final Map.Entry<String, List<String>> entry : bodyHeaders.entrySet()) {
                 // Write this header and its value(s)
-                writer.write(entry.getKey());
+                final String name = entry.getKey();
+                checkNoLineBreak(name, name);
+                writer.write(name);
                 writer.write(':');
                 boolean first = true;
                 for (final String value : entry.getValue()) {
+                    checkNoLineBreak(name, value);
                     if (first) {
                         writer.write(' ');
                         first = false;
@@ -232,6 +235,16 @@ public class MultiPartWriter implements MessageBodyWriter<MultiPart> {
         writer.write(boundaryString);
         writer.write("--\r\n");
         writer.flush();
+    }
+
+    /**
+     * A CR or LF in a body part header would terminate that header, letting the rest of the value be read as further
+     * headers or even as further body parts.
+     */
+    private static void checkNoLineBreak(final String name, final String value) {
+        if (value != null && (value.indexOf('\r') != -1 || value.indexOf('\n') != -1)) {
+            throw new IllegalArgumentException(LocalizationMessages.ILLEGAL_BODY_PART_HEADER(name));
+        }
     }
 
 }
