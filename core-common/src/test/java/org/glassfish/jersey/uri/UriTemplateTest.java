@@ -1021,6 +1021,14 @@ public class UriTemplateTest {
     }
 
     @Test
+    void testInvalidPercentEncoding() {
+        _assertMatchingThrowsIAE("/uri/%");
+        _assertMatchingThrowsIAE("/uri/%2");
+        _assertMatchingThrowsIAE("/uri/%GG");
+        _assertMatchingThrowsIAE("/uri/%2G");
+    }
+
+    @Test
     public void ignoreLastComma() {
         UriTemplateParser parser = new UriTemplateParser("/{a,b,}");
         Assertions.assertEquals(2, parser.getNames().size());
