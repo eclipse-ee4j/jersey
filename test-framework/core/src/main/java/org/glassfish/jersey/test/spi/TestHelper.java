@@ -17,8 +17,8 @@
 
 package org.glassfish.jersey.test.spi;
 
-import java.lang.System.Logger;
-import java.lang.System.Logger.Level;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.net.URI;
@@ -37,7 +37,7 @@ import org.junit.platform.commons.support.ReflectionSupport;
  * @author Michal Gajdos
  */
 public final class TestHelper {
-    private static final Logger LOG = System.getLogger(TestHelper.class.getName());
+    private static final Logger LOG = Logger.getLogger(TestHelper.class.getName());
 
     /**
      * Create a human readable string from given URI. This method replaces {@code 0} port (start container at first available
