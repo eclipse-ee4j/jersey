@@ -54,7 +54,7 @@ jobs:
         fetch-depth: 0
         ref: ${{ steps.pr.outputs.ref || github.ref }}
     - name: Set up JDK
-      uses: actions/setup-java@v4.1.0
+      uses: actions/setup-java@v6
       with:
         distribution: 'temurin'
         java-version: ${{ matrix.java_version }}
