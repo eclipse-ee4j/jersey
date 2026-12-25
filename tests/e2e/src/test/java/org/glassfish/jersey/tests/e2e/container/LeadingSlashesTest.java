@@ -20,7 +20,6 @@ package org.glassfish.jersey.tests.e2e.container;
 import java.net.URI;
 import java.util.ArrayList;
 import java.util.Collection;
-import java.util.Set;
 
 import javax.ws.rs.Encoded;
 import javax.ws.rs.GET;
@@ -36,14 +35,12 @@ import org.glassfish.jersey.server.ResourceConfig;
 import org.glassfish.jersey.server.ServerProperties;
 import org.glassfish.jersey.test.spi.TestContainerFactory;
 import org.glassfish.jersey.test.spi.TestHelper;
-
-import static org.junit.jupiter.api.Assertions.assertNotEquals;
-
 import org.junit.jupiter.api.DynamicContainer;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestFactory;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assumptions.assumeFalse;
 
 /**
@@ -177,7 +174,7 @@ public class LeadingSlashesTest {
         private void skipTest() {
             String containerName = getTestContainer().getName();
             // since Jetty 11.0.5 and latest patches of all JDK versions.
-            assumeFalse(Set.of("JettyTestContainer", "JdkHttpServerTestContainer").contains(containerName),
+            assumeFalse("JettyTestContainer".equals(containerName) || "JdkHttpServerTestContainer".equals(containerName),
                 "Detected container which returns HTTP 400 for multiple leading slashes: " + containerName);
         }
 
