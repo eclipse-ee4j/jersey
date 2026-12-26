@@ -1,4 +1,5 @@
 /*
+ * Copyright (c) 2026 Contributors to the Eclipse Foundation.
  * Copyright (c) 2015, 2025 Oracle and/or its affiliates. All rights reserved.
  *
  * This program and the accompanying materials are made available under the
@@ -16,10 +17,15 @@
 
 package org.glassfish.jersey.jdkhttp;
 
+import com.sun.net.httpserver.HttpServer;
+import com.sun.net.httpserver.HttpsConfigurator;
+import com.sun.net.httpserver.HttpsServer;
+
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.URI;
 
+import javax.net.ssl.SSLContext;
 import javax.ws.rs.GET;
 import javax.ws.rs.Path;
 import javax.ws.rs.ProcessingException;
@@ -27,20 +33,15 @@ import javax.ws.rs.client.Client;
 import javax.ws.rs.client.ClientBuilder;
 import javax.ws.rs.core.UriBuilder;
 
-import javax.net.ssl.SSLContext;
-import javax.net.ssl.SSLHandshakeException;
-
 import org.glassfish.jersey.SslConfigurator;
-import org.glassfish.jersey.internal.util.JdkVersion;
 import org.glassfish.jersey.message.internal.ReaderWriter;
 import org.glassfish.jersey.server.ResourceConfig;
-
 import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
-
-import com.sun.net.httpserver.HttpServer;
-import com.sun.net.httpserver.HttpsConfigurator;
-import com.sun.net.httpserver.HttpsServer;
+import org.junit.jupiter.api.TestInfo;
+import org.junit.jupiter.api.condition.DisabledOnJre;
+import org.junit.jupiter.api.condition.JRE;
 
 import static org.hamcrest.CoreMatchers.instanceOf;
 import static org.hamcrest.CoreMatchers.not;
@@ -55,20 +56,23 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
  */
 public class JdkHttpsServerTest extends AbstractJdkHttpServerTester {
 
-    private static final String TRUSTSTORE_CLIENT_FILE = "./truststore_client";
+    private static final String TRUSTSTORE_CLIENT_FILE = "truststore_client";
     private static final String TRUSTSTORE_CLIENT_PWD = "asdfgh";
-    private static final String KEYSTORE_CLIENT_FILE = "./keystore_client";
+    private static final String KEYSTORE_CLIENT_FILE = "keystore_client";
     private static final String KEYSTORE_CLIENT_PWD = "asdfgh";
 
-    private static final String KEYSTORE_SERVER_FILE = "./keystore_server";
+    private static final String KEYSTORE_SERVER_FILE = "keystore_server";
     private static final String KEYSTORE_SERVER_PWD = "asdfgh";
-    private static final String TRUSTSTORE_SERVER_FILE = "./truststore_server";
+    private static final String TRUSTSTORE_SERVER_FILE = "truststore_server";
     private static final String TRUSTSTORE_SERVER_PWD = "asdfgh";
 
-    private HttpServer server;
     private final URI httpsUri = UriBuilder.fromUri("https://localhost/").port(getPort()).build();
     private final URI httpUri = UriBuilder.fromUri("http://localhost/").port(getPort()).build();
     private final ResourceConfig rc = new ResourceConfig(TestResource.class);
+
+    private static SSLContext defaultSSLContext;
+    private HttpServer server;
+    private Client client;
 
     @Path("/testHttps")
     public static class TestResource {
@@ -86,10 +90,7 @@ public class JdkHttpsServerTest extends AbstractJdkHttpServerTester {
     public void testCreateHttpsServerNoSslContext() throws Exception {
         server = JdkHttpServerFactory.createHttpServer(httpsUri, rc, null, false);
         assertThat(server, instanceOf(HttpsServer.class));
-
-        if (JdkVersion.getJdkVersion().getMajor() > 8) {
-            server.start(); // Address already in bind otherwise
-        }
+        server.start();
     }
 
     /**
@@ -108,13 +109,15 @@ public class JdkHttpsServerTest extends AbstractJdkHttpServerTester {
      * @throws Exception
      */
     @Test
-    public void testCreateHttpsServerDefaultSslContext() throws Throwable {
-        assertThrows(SSLHandshakeException.class, () -> {
-            server = JdkHttpServerFactory.createHttpServer(httpsUri, rc, SSLContext.getDefault(), true);
+    public void testCreateHttpsServerDefaultSslContext() throws Exception {
+        // JDK8 throws SocketException but later throw SSLHandshakeException
+        // This method is also on JDK8 affected also by testCreateHttpsServerRoundTrip
+        assertThrows(IOException.class, () -> {
+            server = JdkHttpServerFactory.createHttpServer(httpsUri, rc, defaultSSLContext, true);
             assertThat(server, instanceOf(HttpsServer.class));
 
             // access the https server with not configured client
-            final Client client = ClientBuilder.newBuilder().newClient();
+            client = ClientBuilder.newClient();
             try {
                 client.target(updatePort(httpsUri)).path("testHttps").request().get(String.class);
             } catch (final ProcessingException e) {
@@ -129,13 +132,12 @@ public class JdkHttpsServerTest extends AbstractJdkHttpServerTester {
      * @throws Exception
      */
     @Test
-    public void testHttpsServerNoSslContextDelayedStart() throws Throwable {
+    public void testHttpsServerNoSslContextDelayedStart() throws Exception {
         assertThrows(IOException.class, () -> {
             server = JdkHttpServerFactory.createHttpServer(httpsUri, rc, null, false);
             assertThat(server, instanceOf(HttpsServer.class));
             server.start();
-
-            final Client client = ClientBuilder.newBuilder().newClient();
+            client = ClientBuilder.newClient();
             try {
                 client.target(updatePort(httpsUri)).path("testHttps").request().get(String.class);
             } catch (final ProcessingException e) {
@@ -149,7 +151,7 @@ public class JdkHttpsServerTest extends AbstractJdkHttpServerTester {
      * @throws Exception
      */
     @Test
-    public void testConfigureSslContextAfterStart() throws Throwable {
+    public void testConfigureSslContextAfterStart() throws Exception {
         assertThrows(IllegalStateException.class, () -> {
             server = JdkHttpServerFactory.createHttpServer(httpsUri, rc, null, false);
             assertThat(server, instanceOf(HttpsServer.class));
@@ -163,18 +165,17 @@ public class JdkHttpsServerTest extends AbstractJdkHttpServerTester {
      * @throws IOException
      */
     @Test
+    @DisabledOnJre(value = JRE.JAVA_8, disabledReason = "JDK8 is stateful and tests influence each other.")
     public void testCreateHttpsServerRoundTrip() throws IOException {
         final SSLContext serverSslContext = getServerSslContext();
-
-        server = JdkHttpServerFactory.createHttpServer(httpsUri, rc, serverSslContext, true);
-
+        server = JdkHttpServerFactory.createHttpServer(httpsUri, rc, serverSslContext, false);
+        server.start();
         final SSLContext foundContext = ((HttpsServer) server).getHttpsConfigurator().getSSLContext();
         assertEquals(serverSslContext, foundContext);
 
         final SSLContext clientSslContext = getClientSslContext();
-        final Client client = ClientBuilder.newBuilder().sslContext(clientSslContext).build();
+        client = ClientBuilder.newBuilder().sslContext(clientSslContext).build();
         final String response = client.target(updatePort(httpsUri)).path("testHttps").request().get(String.class);
-
         assertEquals("test", response);
     }
 
@@ -190,30 +191,29 @@ public class JdkHttpsServerTest extends AbstractJdkHttpServerTester {
     }
 
     private SSLContext getClientSslContext() throws IOException {
-        final InputStream trustStore = JdkHttpsServerTest.class.getResourceAsStream(TRUSTSTORE_CLIENT_FILE);
-        final InputStream keyStore = JdkHttpsServerTest.class.getResourceAsStream(KEYSTORE_CLIENT_FILE);
-
-
-        final SslConfigurator sslConfigClient = SslConfigurator.newInstance()
-                .trustStoreBytes(ReaderWriter.readFromAsBytes(trustStore))
-                .trustStorePassword(TRUSTSTORE_CLIENT_PWD)
-                .keyStoreBytes(ReaderWriter.readFromAsBytes(keyStore))
-                .keyPassword(KEYSTORE_CLIENT_PWD);
-
-        return sslConfigClient.createSSLContext();
+        try (
+            InputStream trustStore = JdkHttpsServerTest.class.getResourceAsStream(TRUSTSTORE_CLIENT_FILE);
+            InputStream keyStore = JdkHttpsServerTest.class.getResourceAsStream(KEYSTORE_CLIENT_FILE)) {
+            final SslConfigurator sslConfigClient = SslConfigurator.newInstance()
+                    .trustStoreBytes(ReaderWriter.readFromAsBytes(trustStore))
+                    .trustStorePassword(TRUSTSTORE_CLIENT_PWD)
+                    .keyStoreBytes(ReaderWriter.readFromAsBytes(keyStore))
+                    .keyPassword(KEYSTORE_CLIENT_PWD);
+            return sslConfigClient.createSSLContext();
+        }
     }
 
     private SSLContext getServerSslContext() throws IOException {
-        final InputStream trustStore = JdkHttpsServerTest.class.getResourceAsStream(TRUSTSTORE_SERVER_FILE);
-        final InputStream keyStore = JdkHttpsServerTest.class.getResourceAsStream(KEYSTORE_SERVER_FILE);
-
-        final SslConfigurator sslConfigServer = SslConfigurator.newInstance()
-                .keyStoreBytes(ReaderWriter.readFromAsBytes(keyStore))
-                .keyPassword(KEYSTORE_SERVER_PWD)
-                .trustStoreBytes(ReaderWriter.readFromAsBytes(trustStore))
-                .trustStorePassword(TRUSTSTORE_SERVER_PWD);
-
-        return sslConfigServer.createSSLContext();
+        try (
+            InputStream trustStore = JdkHttpsServerTest.class.getResourceAsStream(TRUSTSTORE_SERVER_FILE);
+            InputStream keyStore = JdkHttpsServerTest.class.getResourceAsStream(KEYSTORE_SERVER_FILE)) {
+            final SslConfigurator sslConfigServer = SslConfigurator.newInstance()
+                    .keyStoreBytes(ReaderWriter.readFromAsBytes(keyStore))
+                    .keyPassword(KEYSTORE_SERVER_PWD)
+                    .trustStoreBytes(ReaderWriter.readFromAsBytes(trustStore))
+                    .trustStorePassword(TRUSTSTORE_SERVER_PWD);
+            return sslConfigServer.createSSLContext();
+        }
     }
 
 
@@ -221,11 +221,20 @@ public class JdkHttpsServerTest extends AbstractJdkHttpServerTester {
         return UriBuilder.fromUri(httpsUri).port(server.getAddress().getPort()).build();
     }
 
+    @BeforeAll
+    public static  void initAndBackupDefaultSSLConext() throws Exception {
+        defaultSSLContext = SSLContext.getDefault();
+    }
+
     @AfterEach
-    public void tearDown() {
+    public void shutdown(TestInfo info) throws Exception {
+        if (client != null) {
+            client.close();
+        }
         if (server != null) {
             server.stop(0);
             server = null;
         }
+        SSLContext.setDefault(defaultSSLContext);
     }
 }

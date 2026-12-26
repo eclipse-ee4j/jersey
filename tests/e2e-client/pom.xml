@@ -43,6 +43,8 @@
                     <enableAssertions>false</enableAssertions>
                     <systemPropertyVariables>
                         <sun.net.http.allowRestrictedHeaders>true</sun.net.http.allowRestrictedHeaders>
+                        <jdk.tls.server.protocols>TLSv1.2</jdk.tls.server.protocols>
+                        <java.security.properties>${project.build.directory}/test-classes/disabled_tls.properties</java.security.properties>
                     </systemPropertyVariables>
                 </configuration>
                 <executions>
@@ -221,49 +223,18 @@
         <dependency>
             <groupId>org.junit.platform</groupId>
             <artifactId>junit-platform-suite</artifactId>
-            <version>${junit-platform-suite.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.slf4j</groupId>
+            <artifactId>slf4j-jdk14</artifactId>
+            <version>${slf4j.version}</version>
             <scope>test</scope>
         </dependency>
 
     </dependencies>
 
     <profiles>
-        <profile>
-            <id>jdk11+</id>
-            <activation>
-                <jdk>[11,)</jdk>
-            </activation>
-            <dependencies>
-                <dependency>
-                    <groupId>com.sun.xml.bind</groupId>
-                    <artifactId>jaxb-osgi</artifactId>
-                    <scope>test</scope>
-                </dependency>
-            </dependencies>
-            <properties>
-                <!-- https://bugs.openjdk.java.net/browse/JDK-8211426 -->
-                <surefire.security.argline>-Djdk.tls.server.protocols=TLSv1.2</surefire.security.argline>
-            </properties>
-        </profile>
-        <profile>
-            <id>jdk26+</id>
-            <activation>
-                <jdk>[26,)</jdk>
-            </activation>
-            <properties>
-                <surefire.security.argline>
-                    -Djdk.tls.server.protocols=TLSv1.2
-                    -Djava.security.properties=${project.build.directory}/test-classes/disabled_tls.properties
-                </surefire.security.argline>
-            </properties>
-        </profile>
-        <profile>
-            <id>xdk</id>
-            <properties>
-                <!-- do not use security manager for xdk -->
-                <surefire.security.argline />
-            </properties>
-        </profile>
         <profile>
             <id>sonar</id>
             <build>

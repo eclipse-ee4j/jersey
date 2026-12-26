@@ -1,4 +1,5 @@
 /*
+ * Copyright (c) 2026 Contributors to the Eclipse Foundation.
  * Copyright (c) 2015, 2023 Oracle and/or its affiliates. All rights reserved.
  *
  * This program and the accompanying materials are made available under the
@@ -16,28 +17,25 @@
 
 package org.glassfish.jersey.tests.e2e.client.connector.ssl;
 
-import java.util.Arrays;
-import java.util.List;
-
+import javax.net.ssl.HostnameVerifier;
+import javax.net.ssl.SSLSession;
 import javax.ws.rs.ProcessingException;
 import javax.ws.rs.client.Client;
 import javax.ws.rs.client.ClientBuilder;
 import javax.ws.rs.core.Response;
 
-import javax.net.ssl.HostnameVerifier;
-import javax.net.ssl.SSLSession;
-
 import org.glassfish.jersey.client.ClientConfig;
 import org.glassfish.jersey.client.authentication.HttpAuthenticationFeature;
 import org.glassfish.jersey.client.spi.ConnectorProvider;
 import org.glassfish.jersey.grizzly.connector.GrizzlyConnectorProvider;
-import org.glassfish.jersey.jetty.connector.JettyClientProperties;
-
 import org.glassfish.jersey.jetty.connector.JettyConnectorProvider;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.fail;
+import static org.junit.jupiter.api.Assumptions.assumeFalse;
 
 /**
  * SSL connector hostname verification tests.
@@ -49,6 +47,8 @@ public class SslConnectorHostnameVerifierTest extends AbstractConnectorServerTes
     private static final String CLIENT_TRUST_STORE = "truststore-example_com-client";
     private static final String SERVER_KEY_STORE = "keystore-example_com-server";
 
+    private Client client;
+
     @Override
     protected String serverKeyStore() {
         return SERVER_KEY_STORE;
@@ -59,6 +59,13 @@ public class SslConnectorHostnameVerifierTest extends AbstractConnectorServerTes
         return CLIENT_TRUST_STORE;
     }
 
+    @AfterEach
+    public void closeClient() {
+        if (client != null) {
+            client.close();
+        }
+    }
+
     /**
      * Test to apply {@link HostnameVerifier} along with SSL in the predefined connectors
      *
@@ -67,14 +74,12 @@ public class SslConnectorHostnameVerifierTest extends AbstractConnectorServerTes
     @ParameterizedTest
     @MethodSource("testData")
     public void testHostnameVerifierApplied(ConnectorProvider connectorProvider) throws Exception {
-        // Grizzly connector does not support Hostname Verification
-        if (isExcluded(Arrays.asList(GrizzlyConnectorProvider.class), connectorProvider)) {
-            return;
-        }
+        assumeFalse(
+            connectorProvider instanceof JettyConnectorProvider || connectorProvider instanceof GrizzlyConnectorProvider,
+            () -> connectorProvider + " does not supported custom HostNameVerifier.");
 
-        final Client client = ClientBuilder.newBuilder()
-                .withConfig(getClientConfig(JettyConnectorProvider.class.isAssignableFrom(connectorProvider.getClass()))
-                        .connectorProvider(connectorProvider))
+        client = ClientBuilder.newBuilder()
+                .withConfig(new ClientConfig().connectorProvider(connectorProvider))
                 .register(HttpAuthenticationFeature.basic("user", "password"))
                 .hostnameVerifier(new CustomHostnameVerifier())
                 .sslContext(getSslContext())
@@ -85,30 +90,12 @@ public class SslConnectorHostnameVerifierTest extends AbstractConnectorServerTes
             fail("HostnameVerifier was not applied by " + connectorProvider.getClass());
         } catch (ProcessingException pex) {
             CustomHostnameVerifier.HostnameVerifierException hve = getHVE(pex);
-
-            if (hve != null) {
-                assertEquals(CustomHostnameVerifier.EX_VERIFIER_MESSAGE, hve.getMessage());
-            } else {
+            if (hve == null) {
                 fail("Invalid wrapped exception.", pex);
+            } else {
+                assertEquals(CustomHostnameVerifier.EX_VERIFIER_MESSAGE, hve.getMessage());
             }
         }
-    }
-
-    private static final ClientConfig getClientConfig(boolean enableSslHostnameVerification) {
-        final ClientConfig config = new ClientConfig();
-        return enableSslHostnameVerification ? config
-                .property(JettyClientProperties.ENABLE_SSL_HOSTNAME_VERIFICATION, Boolean.FALSE)
-                : config;
-    }
-
-    private boolean isExcluded(List<Class<? extends ConnectorProvider>> excluded, ConnectorProvider connectorProvider) {
-        for (Class<?> clazz : excluded) {
-            if (clazz.isAssignableFrom(connectorProvider.getClass())) {
-                return true;
-            }
-        }
-
-        return false;
     }
 
     private static CustomHostnameVerifier.HostnameVerifierException getHVE(final Throwable stacktrace) {
