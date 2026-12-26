@@ -1,4 +1,5 @@
 /*
+ * Copyright (c) 2026 Contributors to the Eclipse Foundation.
  * Copyright (c) 2012, 2022 Oracle and/or its affiliates. All rights reserved.
  *
  * This program and the accompanying materials are made available under the
@@ -52,7 +53,7 @@ import org.glassfish.jersey.client.ClientConfig;
 import org.glassfish.jersey.server.ResourceConfig;
 import org.glassfish.jersey.spi.ThreadPoolExecutorProvider;
 import org.glassfish.jersey.test.JerseyTest;
-
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotSame;
@@ -69,6 +70,16 @@ import static javax.ws.rs.client.Entity.text;
  */
 public class BasicClientTest extends JerseyTest {
 
+    private Client client;
+
+    @AfterEach
+    public void closeClient() {
+        if (client != null) {
+            client.close();
+            client = null;
+        }
+    }
+
     @Override
     protected Application configure() {
         //        enable(TestProperties.LOG_TRAFFIC);
@@ -80,7 +91,7 @@ public class BasicClientTest extends JerseyTest {
     public void testCustomExecutorsAsync() throws ExecutionException, InterruptedException {
         ClientConfig jerseyConfig = new ClientConfig();
         jerseyConfig.register(CustomExecutorProvider.class).register(ThreadInterceptor.class);
-        Client client = ClientBuilder.newClient(jerseyConfig);
+        client = ClientBuilder.newClient(jerseyConfig);
         runCustomExecutorTestAsync(client);
     }
 
@@ -88,7 +99,7 @@ public class BasicClientTest extends JerseyTest {
     public void testCustomExecutorsInstanceAsync() throws ExecutionException, InterruptedException {
         ClientConfig jerseyConfig = new ClientConfig();
         jerseyConfig.register(new CustomExecutorProvider()).register(ThreadInterceptor.class);
-        Client client = ClientBuilder.newClient(jerseyConfig);
+        client = ClientBuilder.newClient(jerseyConfig);
         runCustomExecutorTestAsync(client);
     }
 
@@ -96,7 +107,7 @@ public class BasicClientTest extends JerseyTest {
     public void testCustomExecutorsSync() throws ExecutionException, InterruptedException {
         ClientConfig jerseyConfig = new ClientConfig();
         jerseyConfig.register(CustomExecutorProvider.class).register(ThreadInterceptor.class);
-        Client client = ClientBuilder.newClient(jerseyConfig);
+        client = ClientBuilder.newClient(jerseyConfig);
         runCustomExecutorTestSync(client);
     }
 
@@ -104,25 +115,25 @@ public class BasicClientTest extends JerseyTest {
     public void testCustomExecutorsInstanceSync() throws ExecutionException, InterruptedException {
         ClientConfig jerseyConfig = new ClientConfig();
         jerseyConfig.register(new CustomExecutorProvider()).register(ThreadInterceptor.class);
-        Client client = ClientBuilder.newClient(jerseyConfig);
+        client = ClientBuilder.newClient(jerseyConfig);
         runCustomExecutorTestSync(client);
     }
 
     private void runCustomExecutorTestAsync(Client client) throws InterruptedException, ExecutionException {
         AsyncInvoker async = client.target(getBaseUri()).path("resource").request().async();
-
         Future<Response> f1 = async.post(text("post"));
-        final Response response = f1.get();
-        final String entity = response.readEntity(String.class);
-        assertEquals("custom-async-request-post", entity);
+        try (Response response = f1.get()) {
+            final String entity = response.readEntity(String.class);
+            assertEquals("custom-async-request-post", entity);
+        }
     }
 
     private void runCustomExecutorTestSync(Client client) {
         WebTarget target = client.target(getBaseUri()).path("resource");
-        final Response response = target.request().post(text("post"));
-
-        final String entity = response.readEntity(String.class);
-        assertNotSame("custom-async-request-post", entity);
+        try (Response response = target.request().post(text("post"))) {
+            final String entity = response.readEntity(String.class);
+            assertNotSame("custom-async-request-post", entity);
+        }
     }
 
     @Test
@@ -268,8 +279,9 @@ public class BasicClientTest extends JerseyTest {
     public void testSyncClientInvocation() throws InterruptedException, ExecutionException {
         final WebTarget resource = target().path("resource");
 
-        Response r1 = resource.request().post(text("post1"));
-        assertEquals("post1", r1.readEntity(String.class));
+        try (Response r1 = resource.request().post(text("post1"))) {
+            assertEquals("post1", r1.readEntity(String.class));
+        }
 
         String r2 = resource.request().post(text("post2"), String.class);
         assertEquals("post2", r2);
@@ -284,9 +296,10 @@ public class BasicClientTest extends JerseyTest {
     public void testSyncClientInvocationErrorResponse() throws InterruptedException, ExecutionException {
         final WebTarget errorResource = target().path("resource").path("error");
 
-        Response r1 = errorResource.request().get();
-        assertEquals(404, r1.getStatus());
-        assertEquals("error", r1.readEntity(String.class));
+        try (Response r1 = errorResource.request().get()) {
+            assertEquals(404, r1.getStatus());
+            assertEquals("error", r1.readEntity(String.class));
+        }
 
         try {
             errorResource.request().get(String.class);
@@ -325,7 +338,7 @@ public class BasicClientTest extends JerseyTest {
     }
 
     protected WebTarget abortingTarget() {
-        Client client = ClientBuilder.newClient();
+        client = ClientBuilder.newClient();
         client.register(new ClientRequestFilter() {
             @Override
             public void filter(ClientRequestContext ctx) throws IOException {
