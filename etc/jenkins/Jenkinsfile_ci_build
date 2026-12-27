@@ -16,7 +16,7 @@ pipeline {
             agent any
             tools {
                 jdk 'temurin-jdk25-latest'
-                maven 'apache-maven-latest'
+                maven 'apache-maven-3-latest'
             }
             steps {
                 // Fastest possible check
@@ -42,3 +42,4 @@ pipeline {
         }
     }
 }
+-
