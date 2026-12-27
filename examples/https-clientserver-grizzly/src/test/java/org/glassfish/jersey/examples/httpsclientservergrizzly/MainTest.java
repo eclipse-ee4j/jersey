@@ -1,4 +1,5 @@
 /*
+ * Copyright (c) 2026 Contributors to the Eclipse Foundation.
  * Copyright (c) 2010, 2022 Oracle and/or its affiliates. All rights reserved.
  *
  * This program and the accompanying materials are made available under the
@@ -40,13 +41,14 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  */
 public class MainTest {
 
-    private static final String TRUSTORE_CLIENT_FILE = "./truststore_client";
+    private static final String TRUSTORE_CLIENT_FILE = "truststore_client";
     private static final String TRUSTSTORE_CLIENT_PWD = "asdfgh";
-    private static final String KEYSTORE_CLIENT_FILE = "./keystore_client";
+    private static final String KEYSTORE_CLIENT_FILE = "keystore_client";
     private static final String KEYSTORE_CLIENT_PWD = "asdfgh";
 
     private final Object serverGuard = new Object();
-    private Server server = null;
+    private Server server;
+    private Client client;
 
     @BeforeEach
     public void setUp() throws Exception {
@@ -61,6 +63,10 @@ public class MainTest {
 
     @AfterEach
     public void tearDown() throws Exception {
+        if (client != null) {
+            client.close();
+            client = null;
+        }
         synchronized (serverGuard) {
             if (server == null) {
                 throw new IllegalStateException("Test run sync issue: There is no SSL-secured HTTP test server to stop.");
@@ -101,7 +107,7 @@ public class MainTest {
                 .keyPassword(KEYSTORE_CLIENT_PWD);
 
         final SSLContext sslContext = sslConfig.createSSLContext();
-        Client client = ClientBuilder.newBuilder().withConfig(clientConfig)
+        client = ClientBuilder.newBuilder().withConfig(clientConfig)
                 .sslContext(sslContext).build();
 
         // client basic auth demonstration
@@ -110,10 +116,9 @@ public class MainTest {
         System.out.println("Client: GET " + Server.BASE_URI);
 
         WebTarget target = client.target(Server.BASE_URI);
-
-        final Response response = target.path("/").request().get(Response.class);
-
-        assertEquals(200, response.getStatus());
+        try (Response response = target.path("/").request().get(Response.class)) {
+            assertEquals(200, response.getStatus());
+        }
     }
 
 
@@ -138,7 +143,7 @@ public class MainTest {
                 .keyStoreFile(KEYSTORE_CLIENT_FILE)
                 .keyPassword(KEYSTORE_CLIENT_PWD);
 
-        Client client = ClientBuilder.newBuilder().withConfig(clientConfig).sslContext(sslConfig
+        client = ClientBuilder.newBuilder().withConfig(clientConfig).sslContext(sslConfig
                 .createSSLContext()).build();
 
         System.out.println("Client: GET " + Server.BASE_URI);
@@ -146,16 +151,12 @@ public class MainTest {
         WebTarget target = client.target(Server.BASE_URI);
         target.register(LoggingFeature.class);
 
-        Response response;
-
-        try {
-            response = target.path("/").request().get(Response.class);
+        try (Response response = target.path("/").request().get(Response.class)) {
+            assertEquals(401, response.getStatus());
         } catch (Exception e) {
             e.printStackTrace();
             throw new RuntimeException(e);
         }
-
-        assertEquals(401, response.getStatus());
     }
 
     /**
@@ -167,7 +168,7 @@ public class MainTest {
                 .trustStoreFile(TRUSTORE_CLIENT_FILE)
                 .trustStorePassword(TRUSTSTORE_CLIENT_PWD);
 
-        Client client = ClientBuilder.newBuilder()
+        client = ClientBuilder.newBuilder()
                 .withConfig(clientConfig)
                 .sslContext(sslConfig.createSSLContext()).build();
 
