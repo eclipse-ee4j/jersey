@@ -10,8 +10,8 @@ pipeline {
         buildDiscarder(logRotator(numToKeepStr:'15', artifactNumToKeepStr: '2' ))
     }
     tools {
-        jdk 'oracle-jdk8-latest'
-        maven 'apache-maven-latest'
+        jdk 'temurin-jdk8-latest'
+        maven 'apache-maven-3-latest'
     }
     environment {
         MVN = 'mvn -B -q -Ddoclint=none -Dmaven.test.failure.ignore=true -Dadditionalparam="-Xdoclint:none" -Dorg.slf4j.simpleLogger.log.org.apache.maven.cli.transfer.Slf4jMavenTransferListener=warn'

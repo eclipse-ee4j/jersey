@@ -56,6 +56,13 @@ public interface TestContainer {
     public void stop();
 
     /**
+     * @return simple name of this class.
+     */
+    default String getName() {
+        return getClass().getSimpleName();
+    }
+
+    /**
      * optional method to configure container before it's being started
      *
      * @since 2.44

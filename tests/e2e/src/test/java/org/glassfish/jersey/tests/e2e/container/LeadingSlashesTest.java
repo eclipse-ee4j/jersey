@@ -1,4 +1,5 @@
 /*
+ * Copyright (c) 2026 Contributors to the Eclipse Foundation.
  * Copyright (c) 2015, 2022 Oracle and/or its affiliates. All rights reserved.
  *
  * This program and the accompanying materials are made available under the
@@ -38,8 +39,9 @@ import org.junit.jupiter.api.DynamicContainer;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestFactory;
 
-import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assumptions.assumeFalse;
 
 /**
  * Test Jersey container implementation of URL resolving.
@@ -125,44 +127,55 @@ public class LeadingSlashesTest {
         @Test
         public void testSimpleSlashes() {
             Response result = call("/simple");
-            assertEquals(CONTAINER_RESPONSE, result.readEntity(String.class));
+            assertEquals(CONTAINER_RESPONSE, result.readEntity(String.class), getTestContainerFactory().toString());
 
             result = call("//simple");
-            assertNotEquals(CONTAINER_RESPONSE, result.readEntity(String.class));
+            assertNotEquals(CONTAINER_RESPONSE, result.readEntity(String.class), getTestContainerFactory().toString());
         }
 
         @Test
         public void testSlashesWithBeginningEmpty() {
             Response result = call("/test");
-            assertEquals(CONTAINER_RESPONSE, result.readEntity(String.class));
+            assertEquals(CONTAINER_RESPONSE, result.readEntity(String.class), getTestContainerFactory().toString());
         }
 
         @Test
         public void testSlashesWithBeginningEmptyPathParam() {
+            skipTest();
             Response result = call("///test");
-            assertEquals("-", result.readEntity(String.class));
+            assertEquals("-", result.readEntity(String.class), getTestContainerFactory().toString());
         }
 
         @Test
         public void testSlashesWithBeginningEmptyPathParamWithQueryParams() {
+            skipTest();
             URI hostPort = UriBuilder.fromUri("http://localhost/").port(getPort()).build();
             WebTarget target = client().target(hostPort).path("///testParams")
                     .queryParam("bar", "Container")
                     .queryParam("baz", "Response");
 
             Response result = target.request().get();
-            assertEquals("PATH PARAM: -, QUERY PARAM Container-Response", result.readEntity(String.class));
+            assertEquals("PATH PARAM: -, QUERY PARAM Container-Response", result.readEntity(String.class),
+                getTestContainerFactory().toString());
         }
 
         @Test
         public void testEncodedQueryParams() {
+            skipTest();
             URI hostPort = UriBuilder.fromUri("http://localhost/").port(getPort()).build();
             WebTarget target = client().target(hostPort).path("///encoded")
                     .queryParam("query", "%dummy23+a");
 
             Response response = target.request().get();
-            assertEquals(200, response.getStatus());
-            assertEquals("true:%25dummy23%2Ba", response.readEntity(String.class));
+            assertEquals(200, response.getStatus(), getTestContainerFactory().toString());
+            assertEquals("true:%25dummy23%2Ba", response.readEntity(String.class), getTestContainerFactory().toString());
+        }
+
+        private void skipTest() {
+            String containerName = getTestContainer().getName();
+            // since Jetty 11.0.5 and latest patches of all JDK versions.
+            assumeFalse("JettyTestContainer".equals(containerName) || "JdkHttpServerTestContainer".equals(containerName),
+                "Detected container which returns HTTP 400 for multiple leading slashes: " + containerName);
         }
 
         private Response call(String path) {
