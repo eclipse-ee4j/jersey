@@ -1,4 +1,5 @@
 /*
+ * Copyright (c) 2026 Contributors to the Eclipse Foundation.
  * Copyright (c) 2010, 2022 Oracle and/or its affiliates. All rights reserved.
  *
  * This program and the accompanying materials are made available under the
@@ -27,9 +28,9 @@ import org.glassfish.jersey.client.ClientConfig;
 import org.glassfish.jersey.client.authentication.HttpAuthenticationFeature;
 import org.glassfish.jersey.client.spi.ConnectorProvider;
 import org.glassfish.jersey.logging.LoggingFeature;
-
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -53,18 +54,18 @@ public class SslConnectorConfigurationTest extends AbstractConnectorServerTest {
         final SSLContext sslContext = getSslContext();
 
         final ClientConfig cc = new ClientConfig().connectorProvider(connectorProvider);
-        final Client client = ClientBuilder.newBuilder()
+        try (Client client = ClientBuilder.newBuilder()
                 .withConfig(cc)
                 .sslContext(sslContext)
-                .build();
+                .build()) {
+            // client basic auth demonstration
+            client.register(HttpAuthenticationFeature.basic("user", "password"));
+            final WebTarget target = client.target(Server.BASE_URI).register(LoggingFeature.class);
 
-        // client basic auth demonstration
-        client.register(HttpAuthenticationFeature.basic("user", "password"));
-        final WebTarget target = client.target(Server.BASE_URI).register(LoggingFeature.class);
-
-        final Response response = target.path("/").request().get(Response.class);
-
-        assertEquals(200, response.getStatus());
+            try (Response response = target.path("/").request().get(Response.class)) {
+                assertEquals(200, response.getStatus());
+            }
+        }
     }
 
     /**
@@ -79,16 +80,17 @@ public class SslConnectorConfigurationTest extends AbstractConnectorServerTest {
         final SSLContext sslContext = getSslContext();
 
         final ClientConfig cc = new ClientConfig().connectorProvider(connectorProvider);
-        final Client client = ClientBuilder.newBuilder()
+        try (Client client = ClientBuilder.newBuilder()
                 .withConfig(cc)
                 .sslContext(sslContext)
-                .build();
+                .build()) {
 
-        final WebTarget target = client.target(Server.BASE_URI).register(LoggingFeature.class);
+            final WebTarget target = client.target(Server.BASE_URI).register(LoggingFeature.class);
 
-        final Response response = target.path("/").request().get(Response.class);
-
-        assertEquals(401, response.getStatus());
+            try (Response response = target.path("/").request().get(Response.class)) {
+                assertEquals(401, response.getStatus());
+            }
+        }
     }
 
     /**
@@ -103,21 +105,22 @@ public class SslConnectorConfigurationTest extends AbstractConnectorServerTest {
         final SSLContext sslContext = getSslContext();
 
         final ClientConfig cc = new ClientConfig().connectorProvider(connectorProvider);
-        final Client client = ClientBuilder.newBuilder()
+        try (Client client = ClientBuilder.newBuilder()
                 .withConfig(cc)
                 .sslContext(sslContext)
-                .build();
+                .build()) {
 
-        WebTarget target = client.target(Server.BASE_URI).register(LoggingFeature.class);
+            WebTarget target = client.target(Server.BASE_URI).register(LoggingFeature.class);
 
-        boolean caught = false;
-        try {
-            target.path("/").request().get(String.class);
-        } catch (Exception e) {
-            caught = true;
+            boolean caught = false;
+            try {
+                target.path("/").request().get(String.class);
+            } catch (Exception e) {
+                caught = true;
+            }
+
+            assertTrue(caught);
         }
-
-        assertTrue(caught);
     }
 
     /**
@@ -129,22 +132,23 @@ public class SslConnectorConfigurationTest extends AbstractConnectorServerTest {
         final SSLContext sslContext = getSslContext();
 
         final ClientConfig cc = new ClientConfig().connectorProvider(connectorProvider);
-        final Client client = ClientBuilder.newBuilder()
+        try (Client client = ClientBuilder.newBuilder()
                 .withConfig(cc)
                 .sslContext(sslContext)
-                .build();
+                .build()) {
 
-        // client basic auth demonstration
-        HttpAuthenticationFeature authFeature = HttpAuthenticationFeature.basicBuilder()
-                .nonPreemptive()
-                .credentials("user", "password")
-                .build();
+            // client basic auth demonstration
+            HttpAuthenticationFeature authFeature = HttpAuthenticationFeature.basicBuilder()
+                    .nonPreemptive()
+                    .credentials("user", "password")
+                    .build();
 
-        client.register(authFeature);
-        final WebTarget target = client.target(Server.BASE_URI).register(LoggingFeature.class);
+            client.register(authFeature);
+            final WebTarget target = client.target(Server.BASE_URI).register(LoggingFeature.class);
 
-        final Response response = target.path("/").request().get(Response.class);
-
-        assertEquals(200, response.getStatus());
+            try (Response response = target.path("/").request().get(Response.class)) {
+                assertEquals(200, response.getStatus());
+            }
+        }
     }
 }
