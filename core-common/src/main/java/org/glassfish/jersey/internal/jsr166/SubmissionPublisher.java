@@ -159,8 +159,7 @@ public class SubmissionPublisher<T> implements Flow.Publisher<T>, SubmittableFlo
         n |= n >>> 4;
         n |= n >>> 8;
         n |= n >>> 16;
-        return (n <= 0) ? 1 : // at least 1
-                (n >= BUFFER_CAPACITY_LIMIT) ? BUFFER_CAPACITY_LIMIT : n + 1;
+        return (n <= 0) ? 1 : (n >= BUFFER_CAPACITY_LIMIT) ? BUFFER_CAPACITY_LIMIT : n + 1;
     }
 
     // default Executor setup; nearly the same as CompletableFuture
@@ -176,6 +175,7 @@ public class SubmissionPublisher<T> implements Flow.Publisher<T>, SubmittableFlo
      * Fallback if ForkJoinPool.commonPool() cannot support parallelism
      */
     private static final class ThreadPerTaskExecutor implements Executor {
+        @Override
         public void execute(Runnable r) {
             new Thread(r).start();
         }
@@ -299,6 +299,7 @@ public class SubmissionPublisher<T> implements Flow.Publisher<T>, SubmittableFlo
      * @param subscriber the subscriber
      * @throws NullPointerException if subscriber is null
      */
+    @Override
     public void subscribe(Flow.Subscriber<? super T> subscriber) {
         if (subscriber == null) {
             throw new NullPointerException();
@@ -363,6 +364,7 @@ public class SubmissionPublisher<T> implements Flow.Publisher<T>, SubmittableFlo
      * @throws NullPointerException       if item is null
      * @throws RejectedExecutionException if thrown by Executor
      */
+    @Override
     public int submit(T item) {
         if (item == null) {
             throw new NullPointerException();
@@ -457,6 +459,7 @@ public class SubmissionPublisher<T> implements Flow.Publisher<T>, SubmittableFlo
      * @throws NullPointerException       if item is null
      * @throws RejectedExecutionException if thrown by Executor
      */
+    @Override
     public int offer(T item,
                      BiPredicate<Flow.Subscriber<? super T>, ? super T> onDrop) {
         return doOffer(0L, item, onDrop);
@@ -505,6 +508,7 @@ public class SubmissionPublisher<T> implements Flow.Publisher<T>, SubmittableFlo
      * @throws NullPointerException       if item is null
      * @throws RejectedExecutionException if thrown by Executor
      */
+    @Override
     public int offer(T item, long timeout, TimeUnit unit,
                      BiPredicate<Flow.Subscriber<? super T>, ? super T> onDrop) {
         return doOffer(unit.toNanos(timeout), item, onDrop);
@@ -587,6 +591,7 @@ public class SubmissionPublisher<T> implements Flow.Publisher<T>, SubmittableFlo
      * Upon return, this method does <em>NOT</em> guarantee that all
      * subscribers have yet completed.
      */
+    @Override
     public void close() {
         if (!closed) {
             BufferedSubscription<T> b;
@@ -615,6 +620,7 @@ public class SubmissionPublisher<T> implements Flow.Publisher<T>, SubmittableFlo
      * @param error the {@code onError} argument sent to subscribers
      * @throws NullPointerException if error is null
      */
+    @Override
     public void closeExceptionally(Throwable error) {
         if (error == null) {
             throw new NullPointerException();
@@ -652,6 +658,7 @@ public class SubmissionPublisher<T> implements Flow.Publisher<T>, SubmittableFlo
      *
      * @return the exception, or null if none
      */
+    @Override
     public Throwable getClosedException() {
         return closedException;
     }
@@ -723,6 +730,7 @@ public class SubmissionPublisher<T> implements Flow.Publisher<T>, SubmittableFlo
      *
      * @return the maximum per-subscriber buffer capacity
      */
+    @Override
     public int getMaxBufferCapacity() {
         return maxBufferCapacity;
     }
@@ -796,6 +804,7 @@ public class SubmissionPublisher<T> implements Flow.Publisher<T>, SubmittableFlo
      *
      * @return the estimate, or zero if no subscribers
      */
+    @Override
     public long estimateMinimumDemand() {
         long min = Long.MAX_VALUE;
         boolean nonEmpty = false;
@@ -830,6 +839,7 @@ public class SubmissionPublisher<T> implements Flow.Publisher<T>, SubmittableFlo
      *
      * @return the estimate
      */
+    @Override
     public int estimateMaximumLag() {
         int max = 0;
         synchronized (this) {
@@ -870,6 +880,7 @@ public class SubmissionPublisher<T> implements Flow.Publisher<T>, SubmittableFlo
      * upon any error or cancellation
      * @throws NullPointerException if consumer is null
      */
+    @Override
     public CompletableFuture<Void> consume(Consumer<? super T> consumer) {
         if (consumer == null) {
             throw new NullPointerException();
@@ -894,6 +905,7 @@ public class SubmissionPublisher<T> implements Flow.Publisher<T>, SubmittableFlo
             this.consumer = consumer;
         }
 
+        @Override
         public final void onSubscribe(Flow.Subscription subscription) {
             this.subscription = subscription;
             status.whenComplete((v, e) -> subscription.cancel());
@@ -902,14 +914,17 @@ public class SubmissionPublisher<T> implements Flow.Publisher<T>, SubmittableFlo
             }
         }
 
+        @Override
         public final void onError(Throwable ex) {
             status.completeExceptionally(ex);
         }
 
+        @Override
         public final void onComplete() {
             status.complete(null);
         }
 
+        @Override
         public final void onNext(T item) {
             try {
                 consumer.accept(item);
@@ -937,18 +952,22 @@ public class SubmissionPublisher<T> implements Flow.Publisher<T>, SubmittableFlo
             this.consumer = consumer;
         }
 
+        @Override
         public final Void getRawResult() {
             return null;
         }
 
+        @Override
         public final void setRawResult(Void v) {
         }
 
+        @Override
         public final boolean exec() {
             consumer.consume();
             return false;
         }
 
+        @Override
         public final void run() {
             consumer.consume();
         }
@@ -1009,8 +1028,6 @@ public class SubmissionPublisher<T> implements Flow.Publisher<T>, SubmittableFlo
      * Addressing this may require allocating substantially more space
      * than users expect.
      */
-    @SuppressWarnings("serial")
-    @sun.misc.Contended
     private static final class BufferedSubscription<T>
             implements Flow.Subscription, ForkJoinPool.ManagedBlocker {
         // Order-sensitive field declarations
@@ -1156,8 +1173,8 @@ public class SubmissionPublisher<T> implements Flow.Publisher<T>, SubmittableFlo
                             for (int j = head; j != t; ++j) {
                                 long k = ((long) (j & mask) << ASHIFT) + ABASE;
                                 Object x = U.getObjectVolatile(a, k);
-                                if (x != null && // races with consumer
-                                        U.compareAndSwapObject(a, k, x, null)) {
+                                // races with consumer
+                                if (x != null && U.compareAndSwapObject(a, k, x, null)) {
                                     newArray[j & newMask] = x;
                                 }
                             }
@@ -1360,6 +1377,7 @@ public class SubmissionPublisher<T> implements Flow.Publisher<T>, SubmittableFlo
          * onError unless there is already a pending error), and
          * disables.
          */
+        @Override
         public void cancel() {
             for (int c;;) {
                 if ((c = ctl) == DISABLED) {
@@ -1379,6 +1397,7 @@ public class SubmissionPublisher<T> implements Flow.Publisher<T>, SubmittableFlo
         /**
          * Adds to demand and possibly starts task.
          */
+        @Override
         public void request(long n) {
             if (n > 0L) {
                 for (;;) {
@@ -1416,6 +1435,7 @@ public class SubmissionPublisher<T> implements Flow.Publisher<T>, SubmittableFlo
             }
         }
 
+        @Override
         public final boolean isReleasable() { // for ManagedBlocker
             T item = putItem;
             if (item != null) {
@@ -1427,6 +1447,7 @@ public class SubmissionPublisher<T> implements Flow.Publisher<T>, SubmittableFlo
             return true;
         }
 
+        @Override
         public final boolean block() { // for ManagedBlocker
             T item = putItem;
             if (item != null) {

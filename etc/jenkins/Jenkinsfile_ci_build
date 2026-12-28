@@ -1,56 +1,38 @@
 pipeline {
     agent none
 
+    environment {
+        MAVEN_OPTS = "-Xms1g -Xmx2g -Xss512k -XX:MaxGCPauseMillis=200 -XX:+UseShenandoahGC -XX:+UseStringDeduplication"
+    }
+
     options {
-          timeout(time: 30, activity: true, unit: 'HOURS')
-          buildDiscarder(logRotator(numToKeepStr:'15', artifactNumToKeepStr: '2' ))
           disableConcurrentBuilds()
+          buildDiscarder(logRotator(numToKeepStr:'15', artifactNumToKeepStr: '2' ))
+          timeout(time: 300, activity: true, unit: 'MINUTES')
     }
 
     stages {
         stage('Jersey build') {
-            parallel {
-                stage('JDK 8') {
-                    agent {
-                        label 'centos-7'
-                    }
-                    tools {
-                        jdk 'temurin-jdk8-latest'
-                        maven 'apache-maven-3-latest'
-                    }
-                    steps {
-                        sh '''
-                                bash ${WORKSPACE}/etc/jenkins/jenkins_build.sh
-                            '''
-                    }
+            agent any
+            tools {
+                jdk 'temurin-jdk21-latest'
+                maven 'apache-maven-3-latest'
+            }
+            steps {
+                withEnv(["JAVA8_HOME=${tool 'temurin-jdk8-latest'}"]) {
+                    // Fastest possible check
+                    sh 'mvn -V -B -e -ntp clean install -DskipTests -Djava8.home=${JAVA8_HOME}'
+
+                    // Tests
+                    sh 'mvn -B -e -ntp clean install -Djava8.home=${JAVA8_HOME}'
                 }
-                stage('JDK 11') {
-                    agent {
-                        label 'centos-7'
-                    }
-                    tools {
-                        jdk 'temurin-jdk11-latest'
-                        maven 'apache-maven-3-latest'
-                    }
-                    steps {
-                        sh '''
-                                bash ${WORKSPACE}/etc/jenkins/jenkins_build.sh
-                            '''
-                    }
+
+                // Tests with older JDK versions without recompilation for multirelease jars
+                withEnv(["JAVA_HOME=${tool 'temurin-jdk8-latest'}", "PATH+JDK=${tool 'temurin-jdk8-latest'}/bin"]) {
+                    sh 'mvn -B -e -ntp verify -DskipCompileMain=true -Djava.version.min=8 -pl :jersey-common,:e2e'
                 }
-                stage('JDK 21') {
-                    agent {
-                        label 'centos-7'
-                    }
-                    tools {
-                        jdk 'temurin-jdk21-latest'
-                        maven 'apache-maven-3-latest'
-                    }
-                    steps {
-                        sh '''
-                                bash ${WORKSPACE}/etc/jenkins/jenkins_build.sh
-                            '''
-                    }
+                withEnv(["JAVA_HOME=${tool 'temurin-jdk11-latest'}", "PATH+JDK=${tool 'temurin-jdk11-latest'}/bin"]) {
+                    sh 'mvn -B -e -ntp verify -DskipCompileMain=true -Djava.version.min=11 -pl :jersey-common,:e2e'
                 }
             }
         }

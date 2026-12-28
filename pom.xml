@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-
+    Copyright (c) 2026 Contributors to the Eclipse Foundation.
     Copyright (c) 2010, 2026 Oracle and/or its affiliates. All rights reserved.
 
     This program and the accompanying materials are made available under the
@@ -320,18 +320,12 @@
                     <version>${compiler.mvn.plugin.version}</version>
                     <inherited>true</inherited>
                     <configuration>
-                        <source>${java.version}</source>
-                        <target>${java.version}</target>
-                        <compilerArguments>
-                            <!--<Werror />-->
-                            <!-- TODO work towards eliminating all warnings in order to be able to enable the -Xlint option -->
-                            <!--Xlint/-->
-                        </compilerArguments>
                         <showWarnings>false</showWarnings>
                         <fork>false</fork>
-                        <excludes>
-                            <exclude>module-info.java</exclude>
-                        </excludes>
+                        <source>8</source>
+                        <target>8</target>
+                        <release>8</release>
+                        <skipMain>${skipCompileMain}</skipMain>
                     </configuration>
                 </plugin>
                 <plugin>
@@ -421,13 +415,12 @@
                     <artifactId>maven-surefire-plugin</artifactId>
                     <version>${surefire.mvn.plugin.version}</version>
                     <configuration>
-                        <!-- print full stack trace if error -->
                         <trimStackTrace>false</trimStackTrace>
                         <!-- for convenience reasons, 'argLine' should not be overridden in child poms. if needed, a property should be declared and used here -->
                         <argLine>
                             -Xmx${surefire.maxmem.argline}m -Dfile.encoding=UTF8 ${surefire.security.argline} ${surefire.coverage.argline}
                         </argLine>
-                        <skipTests>${skip.tests}</skipTests>
+                        <skipTests>${skipTests}</skipTests>
                         <properties>
                             <configurationParameters>
                                 junit.jupiter.execution.parallel.enabled=true
@@ -435,27 +428,50 @@
                                 junit.jupiter.execution.parallel.mode.default=same_thread
                             </configurationParameters>
                         </properties>
+                        <forkNode implementation="org.apache.maven.plugin.surefire.extensions.SurefireForkNodeFactory" />
+                        <statelessTestsetInfoReporter implementation="org.apache.maven.plugin.surefire.extensions.junit5.JUnit5StatelessTestsetInfoTreeReporter" />
                         <systemPropertyVariables>
-                            <jersey.config.test.container.port>${jersey.config.test.container.port}
-                            </jersey.config.test.container.port>
+                            <jersey.config.test.container.port>${jersey.config.test.container.port}</jersey.config.test.container.port>
                         </systemPropertyVariables>
                         <threadCount>124</threadCount>
                     </configuration>
                     <dependencies>
                         <dependency>
-                            <groupId>org.apache.maven.surefire</groupId>
-                            <artifactId>surefire-logger-api</artifactId>
-                            <version>${surefire.mvn.plugin.version}</version>
-                            <!-- to get around bug https://github.com/junit-team/junit5/issues/1367 -->
-                            <optional>true</optional>
-                        </dependency>
-                        <dependency>
-                            <groupId>org.apache.maven.surefire</groupId>
-                            <artifactId>surefire-api</artifactId>
-                            <version>${surefire.mvn.plugin.version}</version>
-                            <optional>true</optional>
+                            <groupId>me.fabriciorby</groupId>
+                            <artifactId>maven-surefire-junit5-tree-reporter</artifactId>
+                            <version>${junit5-surefire-tree-reporter.version}</version>
                         </dependency>
                     </dependencies>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-failsafe-plugin</artifactId>
+                    <version>${failsafe.mvn.plugin.version}</version>
+                    <configuration>
+                        <trimStackTrace>false</trimStackTrace>
+                        <skipITs>${skipITs}</skipITs>
+                        <argLine>${failsafe.coverage.argline}</argLine>
+                        <forkNode implementation="org.apache.maven.plugin.surefire.extensions.SurefireForkNodeFactory" />
+                        <statelessTestsetInfoReporter implementation="org.apache.maven.plugin.surefire.extensions.junit5.JUnit5StatelessTestsetInfoTreeReporter" />
+                        <systemPropertyVariables>
+                            <jersey.config.test.container.port>${jersey.config.test.container.port}</jersey.config.test.container.port>
+                        </systemPropertyVariables>
+                    </configuration>
+                    <dependencies>
+                        <dependency>
+                            <groupId>me.fabriciorby</groupId>
+                            <artifactId>maven-surefire-junit5-tree-reporter</artifactId>
+                            <version>${junit5-surefire-tree-reporter.version}</version>
+                        </dependency>
+                    </dependencies>
+                    <executions>
+                        <execution>
+                            <goals>
+                                <goal>integration-test</goal>
+                                <goal>verify</goal>
+                            </goals>
+                        </execution>
+                    </executions>
                 </plugin>
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
@@ -502,7 +518,6 @@
                         <verbose>true</verbose>
                         <doclint>none</doclint>
                         <maxmemory>256m</maxmemory>
-                        <source>8</source>
                     </configuration>
                     <executions>
                         <execution>
@@ -527,14 +542,6 @@
                             </goals>
                         </execution>
                     </executions>
-                </plugin>
-                <plugin>
-                    <groupId>org.apache.maven.plugins</groupId>
-                    <artifactId>maven-deploy-plugin</artifactId>
-                    <version>${deploy.mvn.plugin.version}</version>
-                    <configuration>
-                        <retryFailedDeploymentCount>10</retryFailedDeploymentCount>
-                    </configuration>
                 </plugin>
                 <plugin>
                     <groupId>org.ops4j.pax.exam</groupId>
@@ -584,22 +591,16 @@
                     <artifactId>maven-checkstyle-plugin</artifactId>
                     <version>${checkstyle.mvn.plugin.version}</version>
                     <configuration>
-                        <configLocation>etc/config/checkstyle.xml</configLocation>
-                        <suppressionsLocation>etc/config/checkstyle-suppressions.xml</suppressionsLocation>
+                        <configLocation>${maven.multiModuleProjectDirectory}/etc/config/checkstyle.xml</configLocation>
+                        <suppressionsLocation>${maven.multiModuleProjectDirectory}/etc/config/checkstyle-suppressions.xml</suppressionsLocation>
                         <outputFile>${project.build.directory}/checkstyle/checkstyle-result.xml</outputFile>
+                        <excludes>**/module-info.java</excludes>
                     </configuration>
                     <dependencies>
                         <dependency>
                             <groupId>com.puppycrawl.tools</groupId>
                             <artifactId>checkstyle</artifactId>
                             <version>${checkstyle.version}</version>
-                            <exclusions>
-                                <!-- MCHECKSTYLE-156 -->
-                                <exclusion>
-                                    <groupId>com.sun</groupId>
-                                    <artifactId>tools</artifactId>
-                                </exclusion>
-                            </exclusions>
                         </dependency>
                     </dependencies>
                 </plugin>
@@ -633,30 +634,6 @@
                 </plugin>
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
-                    <artifactId>maven-failsafe-plugin</artifactId>
-                    <version>${failsafe.mvn.plugin.version}</version>
-                    <configuration>
-                        <!-- print full stack trace if error -->
-                        <trimStackTrace>false</trimStackTrace>
-                        <skipTests>${skip.tests}</skipTests>
-                        <skipITs>${skip.tests}</skipITs>
-                        <argLine>${failsafe.coverage.argline}</argLine>
-                        <systemPropertyVariables>
-                            <jersey.config.test.container.port>${jersey.config.test.container.port}
-                            </jersey.config.test.container.port>
-                        </systemPropertyVariables>
-                    </configuration>
-                    <executions>
-                        <execution>
-                            <goals>
-                                <goal>integration-test</goal>
-                                <goal>verify</goal>
-                            </goals>
-                        </execution>
-                    </executions>
-                </plugin>
-                <plugin>
-                    <groupId>org.apache.maven.plugins</groupId>
                     <artifactId>maven-war-plugin</artifactId>
                     <version>${war.mvn.plugin.version}</version>
                     <configuration>
@@ -680,8 +657,14 @@
                     <extensions>true</extensions>
                     <configuration>
                         <instructions>
-                            <_versionpolicy>[$(version;==;$(@)),$(version;+;$(@)))</_versionpolicy>
+                            <!-- Version overrides are not warnings, but serious errors -->
+                            <_fixupmessages>"Version for package * is set to different values in the source *";restrict:=warning;is:=error</_fixupmessages>
                             <_nodefaultversion>false</_nodefaultversion>
+                            <_noimportjava>true</_noimportjava>
+                            <_versionpolicy>[$(version;==;$(@)),$(version;+;$(@)))</_versionpolicy>
+                            <!-- Strip -M1, -RC1, -SNAPSHOT qualifiers using versioncleanup -->
+                            <project.version.osgi>${versionmask;===;${version_cleanup;${project.version}}}</project.version.osgi>
+                            <Bundle-Version>$${project.version.osgi}</Bundle-Version>
                             <Include-Resource>{maven-resources},${project.build.directory}/legal</Include-Resource>
                         </instructions>
                     </configuration>
@@ -769,9 +752,90 @@
                         </dependency>
                     </dependencies>
                 </plugin>
+                <plugin>
+                    <groupId>org.codehaus.mojo</groupId>
+                    <artifactId>versions-maven-plugin</artifactId>
+                    <version>2.22.0</version>
+                    <executions>
+                        <execution>
+                            <id>default-cli</id>
+                            <phase>validate</phase>
+                            <goals>
+                                <goal>display-dependency-updates</goal>
+                            </goals>
+                            <configuration>
+                                <ruleSet>
+                                    <rules>
+                                        <rule>
+                                            <!-- Don't update to experimental releases -->
+                                            <ignoreVersions>
+                                                <ignoreVersion>
+                                                    <type>regex</type>
+                                                    <version>.*-M.*</version>
+                                                </ignoreVersion>
+                                                <ignoreVersion>
+                                                    <type>regex</type>
+                                                    <version>.*-alpha.*</version>
+                                                </ignoreVersion>
+                                                <ignoreVersion>
+                                                    <type>regex</type>
+                                                    <version>.*-beta.*</version>
+                                                </ignoreVersion>
+                                                <ignoreVersion>
+                                                    <type>regex</type>
+                                                    <version>.*(-RC|rc).*</version>
+                                                </ignoreVersion>
+                                                <ignoreVersion>
+                                                    <type>regex</type>
+                                                    <version>.*payara.*</version>
+                                                </ignoreVersion>
+                                            </ignoreVersions>
+                                        </rule>
+                                        <rule>
+                                            <!-- Duplicates 2.0.1 -->
+                                            <groupId>jakarta.inject</groupId>
+                                            <artifactId>jakarta.inject-api</artifactId>
+                                            <ignoreVersions>
+                                                <ignoreVersion>
+                                                    <version>2.0.1.MR</version>
+                                                </ignoreVersion>
+                                            </ignoreVersions>
+                                        </rule>
+                                    </rules>
+                                </ruleSet>
+                            </configuration>
+                        </execution>
+                    </executions>
+                </plugin>
             </plugins>
         </pluginManagement>
         <plugins>
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>flatten-maven-plugin</artifactId>
+                <version>1.10.1</version>
+                <configuration>
+                    <updatePomFile>true</updatePomFile>
+                    <flattenMode>resolveCiFriendliesOnly</flattenMode>
+                    <flattenedPomFilename>${project.build.directory}/flattenedPom.xml</flattenedPomFilename>
+                </configuration>
+                <executions>
+                    <execution>
+                        <id>flatten.clean</id>
+                        <phase>clean</phase>
+                        <goals>
+                            <goal>clean</goal>
+                        </goals>
+                    </execution>
+                    <execution>
+                        <id>flatten</id>
+                        <phase>process-resources</phase>
+                        <goals>
+                            <goal>flatten</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
             <plugin>
                 <groupId>org.commonjava.maven.plugins</groupId>
                 <artifactId>directory-maven-plugin</artifactId>
@@ -845,7 +909,7 @@
                             <goal>check</goal>
                         </goals>
                         <configuration>
-                            <configLocation>etc/config/checkstyle-verify.xml</configLocation>
+                            <configLocation>${maven.multiModuleProjectDirectory}/etc/config/checkstyle-verify.xml</configLocation>
                             <consoleOutput>true</consoleOutput>
                             <failOnViolation>true</failOnViolation>
                             <includeTestSourceDirectory>true</includeTestSourceDirectory>
@@ -866,89 +930,43 @@
 
     <profiles>
         <profile>
-            <id>jdk8</id>
+            <id>old-jdk</id>
+            <!-- Disable unsupported plugins, not needed for testing -->
             <activation>
-                <jdk>1.8</jdk>
+                <jdk>[1.8,17)</jdk>
             </activation>
-            <properties>
-                <checkstyle.version>9.3</checkstyle.version>
-                <istack.mvn.plugin.version>3.0.9</istack.mvn.plugin.version>
-                <jboss.logging.version>3.4.2.Final</jboss.logging.version>
-                <testng.version>7.5</testng.version>
-            </properties>
             <build>
-                <pluginManagement>
-                    <plugins>
-                        <plugin>
-                            <groupId>org.apache.maven.plugins</groupId>
-                            <artifactId>maven-compiler-plugin</artifactId>
-                            <inherited>true</inherited>
-                            <configuration>
-                                <source>${java.version}</source>
-                                <target>${java.version}</target>
-                                <excludes>
-                                    <exclude>module-info.java</exclude>
-                                </excludes>
-                            </configuration>
-                        </plugin>
-                    </plugins>
-                </pluginManagement>
-            </build>
-        </profile>
-        <profile>
-            <id>jdk11+</id>
-            <!--
-                JDK 9 & 10 is unsupported (as well as <release>9</release>)
-                module-info for java.xml.bind is taken from JDK (lib/ct.sym/9-modules)
-                and it depends on java.activation which clashes with javax.activation
-            -->
-            <activation>
-                <jdk>[11,)</jdk>
-            </activation>
-            <dependencyManagement>
-                <dependencies>
-                    <dependency>
-                        <groupId>com.sun.activation</groupId>
-                        <artifactId>jakarta.activation</artifactId>
-                        <version>${jakarta.activation.version}</version>
-                    </dependency>
-                </dependencies>
-            </dependencyManagement>
-            <build>
-                <pluginManagement>
-                    <plugins>
-                        <plugin>
-                            <groupId>org.apache.maven.plugins</groupId>
-                            <artifactId>maven-compiler-plugin</artifactId>
-                            <inherited>true</inherited>
-                            <executions>
-<!-- when module.info
-                                <execution>
-                                    <id>default-compile</id>
-                                    <configuration>
-                                        compile everything to ensure module-info contains right entries
-                                        <release>11</release>
-                                    </configuration>
-                                </execution>
--->
-                                <execution>
-                                    <id>base-compile</id>
-                                    <goals>
-                                        <goal>compile</goal>
-                                    </goals>
-                                    <!-- recompile everything for target VM except the module-info.java -->
-                                    <configuration>
-                                        <excludes>
-                                            <exclude>module-info.java</exclude>
-                                        </excludes>
-                                        <source>1.8</source>
-                                        <target>1.8</target>
-                                    </configuration>
-                                </execution>
-                            </executions>
-                        </plugin>
-                    </plugins>
-                </pluginManagement>
+                <plugins>
+                    <plugin>
+                        <artifactId>maven-checkstyle-plugin</artifactId>
+                        <executions>
+                            <execution>
+                                <id>verify</id>
+                                <phase />
+                            </execution>
+                        </executions>
+                    </plugin>
+                    <plugin>
+                        <groupId>com.sun.istack</groupId>
+                        <artifactId>istack-commons-maven-plugin</artifactId>
+                        <executions>
+                            <execution>
+                                <id>default</id>
+                                <phase />
+                            </execution>
+                        </executions>
+                    </plugin>
+                    <plugin>
+                        <groupId>org.apache.felix</groupId>
+                        <artifactId>maven-bundle-plugin</artifactId>
+                        <executions>
+                            <execution>
+                                <id>osgi-bundle</id>
+                                <phase />
+                            </execution>
+                        </executions>
+                    </plugin>
+                </plugins>
             </build>
         </profile>
         <profile>
@@ -1548,6 +1566,12 @@
                 <version>${jta.api.version}</version>
             </dependency>
 
+            <dependency>
+                <groupId>com.sun.activation</groupId>
+                <artifactId>jakarta.activation</artifactId>
+                <version>${jakarta.activation.version}</version>
+            </dependency>
+
             <!--<dependency>
                 <groupId>com.google.guava</groupId>
                 <artifactId>guava</artifactId>
@@ -1632,6 +1656,13 @@
                 <groupId>org.glassfish.grizzly</groupId>
                 <artifactId>grizzly-http-client</artifactId>
                 <version>${grizzly.client.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>com.google.guava</groupId>
+                <artifactId>guava</artifactId>
+                <version>${guava.version}</version>
+                <scope>test</scope>
             </dependency>
 
             <dependency>
@@ -1792,7 +1823,7 @@
             <dependency>
                 <groupId>com.fasterxml.jackson.core</groupId>
                 <artifactId>jackson-annotations</artifactId>
-                <version>${jackson.version}</version>
+                <version>${jackson.annotation.version}</version>
             </dependency>
 
             <dependency>
@@ -1837,14 +1868,12 @@
                 <version>${osgi.version}</version>
                 <scope>provided</scope>
             </dependency>
-
             <dependency>
                 <groupId>org.osgi</groupId>
                 <artifactId>org.osgi.compendium</artifactId>
                 <version>${osgi.compendium.version}</version>
                 <scope>provided</scope>
             </dependency>
-
             <dependency>
                 <groupId>org.osgi</groupId>
                 <artifactId>org.osgi.service.cm</artifactId>
@@ -1961,28 +1990,24 @@
                 <version>${pax.exam.version}</version>
                 <scope>test</scope>
             </dependency>
-
             <dependency>
                 <groupId>org.ops4j.pax.exam</groupId>
                 <artifactId>pax-exam-junit4</artifactId>
                 <version>${pax.exam.version}</version>
                 <scope>test</scope>
             </dependency>
-
             <dependency>
                 <groupId>org.ops4j.pax.exam</groupId>
                 <artifactId>pax-exam-container-forked</artifactId>
                 <version>${pax.exam.version}</version>
                 <scope>test</scope>
             </dependency>
-
             <dependency>
                 <groupId>org.ops4j.pax.exam</groupId>
                 <artifactId>pax-exam-junit-extender-impl</artifactId>
                 <version>1.2.4</version>
                 <scope>test</scope>
             </dependency>
-
             <dependency>
                 <groupId>org.ops4j.pax.exam</groupId>
                 <artifactId>pax-exam-link-mvn</artifactId>
@@ -2084,9 +2109,9 @@
             </dependency>
 
             <dependency>
-               <groupId>com.google.code.gson</groupId>
-               <artifactId>gson</artifactId>
-               <version>${gson.version}</version>
+                <groupId>com.google.code.gson</groupId>
+                <artifactId>gson</artifactId>
+                <version>${gson.version}</version>
             </dependency>
 
             <dependency>
@@ -2101,12 +2126,22 @@
                 <version>${opentracing.version}</version>
             </dependency>
 
+            <dependency>
+                <groupId>com.sun</groupId>
+                <artifactId>tools</artifactId>
+                <version>1.8.0</version>
+                <scope>system</scope>
+                <systemPath>${java8.home}/lib/tools.jar</systemPath>
+            </dependency>
+
         </dependencies>
     </dependencyManagement>
 
     <properties>
         <!-- We have code specific sources for 21 and older -->
         <java.version.min>21</java.version.min>
+        <!-- Must be provided from the outside -->
+        <java8.home></java8.home>
         <archetype.mvn.plugin.version>3.4.0</archetype.mvn.plugin.version>
 
         <findbugs.skip>false</findbugs.skip>
@@ -2117,14 +2152,13 @@
         <findbugs.glassfish.logging.validLoggerPrefixes>
             javax.enterprise
         </findbugs.glassfish.logging.validLoggerPrefixes>
-        <java.version>1.8</java.version>
         <jersey.repackaged.prefix>jersey.repackaged</jersey.repackaged.prefix>
         <netbeans.hint.license>gf-cddl-gpl</netbeans.hint.license>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
-        <release.tests.args>-Dmaven.test.skip=false</release.tests.args>
-        <release.preparationGoals>clean install</release.preparationGoals>
         <skip.tests>false</skip.tests>
+        <skipTests>${skip.tests}</skipTests>
+        <skipITs>${skip.tests}</skipITs>
         <xdk.absolute.path />
         <surefire.security.argline />
         <surefire.coverage.argline />
@@ -2134,29 +2168,24 @@
 
         <!-- Versions of Maven plugins -->
         <antrun.mvn.plugin.version>3.1.0</antrun.mvn.plugin.version>
-        <mvn.ant.version>1.10.15</mvn.ant.version>
+        <mvn.ant.version>1.10.18</mvn.ant.version>
         <assembly.mvn.plugin.version>3.7.1</assembly.mvn.plugin.version>
         <clean.mvn.plugin.version>3.5.0</clean.mvn.plugin.version>
-        <enforcer.mvn.plugin.version>3.6.1</enforcer.mvn.plugin.version>
-        <exec.mvn.plugin.version>3.5.1</exec.mvn.plugin.version>
-        <buildhelper.mvn.plugin.version>3.6.1</buildhelper.mvn.plugin.version>
+        <enforcer.mvn.plugin.version>3.6.3</enforcer.mvn.plugin.version>
+        <exec.mvn.plugin.version>3.8.0</exec.mvn.plugin.version>
+        <buildhelper.mvn.plugin.version>3.6.2</buildhelper.mvn.plugin.version>
         <buildnumber.mvn.plugin.version>3.2.1</buildnumber.mvn.plugin.version>
         <checkstyle.mvn.plugin.version>3.6.0</checkstyle.mvn.plugin.version>
         <checkstyle.version>10.23.1</checkstyle.version>
-        <compiler.mvn.plugin.version>3.14.0</compiler.mvn.plugin.version>
-        <!--
-        Special version of the compiler plugin just for the jersey-common. All versions above
-        generate too much for OSGi manifest.mf imports (awt etc). The version 3.11.0 however
-        introduces the fix for the excludeTests issue. Which makes it preferable for the whole project
-        but the jersey-common module which has to have the separate version for OSGi reasons.
-         -->
-        <compiler.common.mvn.plugin.version>3.9.0</compiler.common.mvn.plugin.version>
-        <cyclonedx.mvn.plugin.version>2.9.1</cyclonedx.mvn.plugin.version>
+        <compiler.mvn.plugin.version>3.16.0</compiler.mvn.plugin.version>
+        <!-- Used by Jenkins to compile with 21 but test with other releases too -->
+        <skipCompileMain>false</skipCompileMain>
+
+        <cyclonedx.mvn.plugin.version>2.9.3</cyclonedx.mvn.plugin.version>
         <dependency.mvn.plugin.version>3.8.1</dependency.mvn.plugin.version>
         <deploy.mvn.plugin.version>3.1.4</deploy.mvn.plugin.version>
         <ear.mvn.plugin.version>3.4.0</ear.mvn.plugin.version>
-        <failsafe.mvn.plugin.version>3.5.3</failsafe.mvn.plugin.version>
-        <felix.mvn.plugin.version>5.1.9</felix.mvn.plugin.version>
+        <felix.mvn.plugin.version>6.2.0</felix.mvn.plugin.version>
         <findbugs.mvn.plugin.version>3.0.5</findbugs.mvn.plugin.version>
         <gfembedded.mvn.plugin.version>5.1</gfembedded.mvn.plugin.version>
         <install.mvn.plugin.version>3.1.4</install.mvn.plugin.version>
@@ -2169,10 +2198,13 @@
         <resources.mvn.plugin.version>3.3.1</resources.mvn.plugin.version>
         <shade.mvn.plugin.version>3.6.0</shade.mvn.plugin.version>
         <source.mvn.plugin.version>3.3.1</source.mvn.plugin.version>
-        <surefire.mvn.plugin.version>3.5.3</surefire.mvn.plugin.version>
+        <!-- Last version supporting suites is 3.5.6 -->
+        <surefire.mvn.plugin.version>3.5.6</surefire.mvn.plugin.version>
+        <failsafe.mvn.plugin.version>${surefire.mvn.plugin.version}</failsafe.mvn.plugin.version>
+        <junit5-surefire-tree-reporter.version>2.2.1</junit5-surefire-tree-reporter.version>
         <war.mvn.plugin.version>3.4.0</war.mvn.plugin.version>
-        <wiremock.mvn.plugin.version>2.11.0</wiremock.mvn.plugin.version>
         <xml.mvn.plugin.version>1.1.0</xml.mvn.plugin.version>
+        <harness.testing.mvn.plugin.version>3.5.1</harness.testing.mvn.plugin.version>
         <!-- END of Versions of Maven plugins -->
 
         <!-- Dependency versions -->
@@ -2181,39 +2213,49 @@
         <arquillian.weld.version>2.1.0.Final</arquillian.weld.version>
         <!-- asm is now source integrated - keeping this property to see the version -->
         <!-- see core-server/src/main/java/jersey/repackaged/asm/.. -->
-        <asm.version>9.9</asm.version>
+        <asm.version>9.10.1</asm.version>
         <!--required for spring (ext) modules integration -->
-        <aspectj.weaver.version>1.9.22.1</aspectj.weaver.version>
-<!--        <bnd.plugin.version>2.3.6</bnd.plugin.version>-->
-<!--        <commons-lang3.version>3.3.2</commons-lang3.version>-->
-        <commons.logging.version>1.3.5</commons.logging.version>
-        <fasterxml.classmate.version>1.7.0</fasterxml.classmate.version>
+        <aspectj.weaver.version>1.9.25.1</aspectj.weaver.version>
+        <bouncycastle.version>1.70</bouncycastle.version>
+        <commons.codec.version>1.18.0</commons.codec.version>
+        <commons.logging.version>1.4.0</commons.logging.version>
+        <fasterxml.classmate.version>1.7.3</fasterxml.classmate.version>
         <felix.eventadmin.version>1.6.4</felix.eventadmin.version>
         <felix.framework.security.version>2.8.4</felix.framework.security.version>
         <felix.framework.version>7.0.5</felix.framework.version>
         <findbugs.glassfish.version>1.7</findbugs.glassfish.version>
-        <freemarker.version>2.3.34</freemarker.version>
-        <gae.version>2.0.38</gae.version>
-        <groovy.version>5.0.0-alpha-12</groovy.version>
-        <gson.version>2.13.1</gson.version>
-        <guava.version>33.4.8-jre</guava.version>
-        <hamcrest.version>3.0</hamcrest.version>
+        <freemarker.version>2.3.35</freemarker.version>
+        <gae.version>2.0.3</gae.version>
+        <groovy.version>5.1.3</groovy.version>
+        <gson.version>2.14.0</gson.version>
+
+        <micrometer.version>1.15.3</micrometer.version>
+        <micrometer-tracing.version>1.0.12</micrometer-tracing.version>
+
+        <!-- microprofile -->
+        <microprofile.config.version>2.0.1</microprofile.config.version>
+        <microprofile.rest.client.version>2.0</microprofile.rest.client.version>
         <helidon.version>1.4.15</helidon.version>
         <helidon.connector.version>2.6.12</helidon.connector.version>
-        <xmlunit.version>2.10.3</xmlunit.version>
+        <smallrye.config.version>1.4.1</smallrye.config.version>
+
+        <guava.version>33.4.8-jre</guava.version>
+        <hamcrest.version>3.0</hamcrest.version>
+        <xmlunit.version>2.14.0</xmlunit.version>
         <httpclient.version>4.5.14</httpclient.version>
-        <httpclient5.version>5.5</httpclient5.version>
-        <jackson.version>2.19.1</jackson.version>
+        <httpclient5.version>5.6.6</httpclient5.version>
+        <jackson.version>2.23.1</jackson.version>
+        <jackson.annotation.version>2.23</jackson.annotation.version>
         <jackson1.version>1.9.13</jackson1.version>
-        <javassist.version>3.30.2-GA</javassist.version>
+        <javassist.version>3.33.0-GA</javassist.version>
         <jersey1.version>1.19.3</jersey1.version>
         <jersey1.last.final.version>${jersey1.version}</jersey1.last.final.version>
         <jettison.version>1.5.7</jettison.version>
         <jboss.vfs.version>3.3.2.Final</jboss.vfs.version>
         <jboss.vfs.jdk8.version>3.2.17.Final</jboss.vfs.jdk8.version>
-        <jboss.logging.version>3.6.1.Final</jboss.logging.version>
+        <jboss.logging.version>3.6.3.Final</jboss.logging.version>
         <jmh.version>1.37</jmh.version>
-        <jmockit.version>1.49</jmockit.version>
+        <jmockit.version>1.50</jmockit.version>
         <junit4.version>4.13.2</junit4.version>
         <junit5.version>5.13.4</junit5.version>
         <junit5.jdk8.version>5.10.5</junit5.jdk8.version>
@@ -2226,14 +2268,19 @@
         <osgi.version>6.0.0</osgi.version>
         <osgi.framework.version>1.10.0</osgi.framework.version>
         <osgi.compendium.version>5.0.0</osgi.compendium.version>
-        <pax.exam.version>4.13.4</pax.exam.version> <!-- with 4.13.5 tests not working -->
-        <pax.web.version>0.7.4</pax.web.version><!-- TODO: UPGRADE! -->
+        <osgi.service.cm.version>1.6.1</osgi.service.cm.version>
+        <pax.exam.version>4.14.0</pax.exam.version>
+        <pax.web.version>8.0.38</pax.web.version>
         <reactive.streams.version>1.0.4</reactive.streams.version>
         <rxjava.version>1.3.8</rxjava.version>
         <rxjava2.version>2.2.21</rxjava2.version>
         <simple.version>6.0.1</simple.version>
-        <slf4j.version>2.0.17</slf4j.version>
-        <smallrye.config.version>1.4.1</smallrye.config.version>
+
+        <servlet2.version>2.5</servlet2.version>
+        <servlet3.version>3.1.0</servlet3.version>
+        <servlet4.version>4.0.4</servlet4.version>
+
+        <slf4j.version>2.0.20</slf4j.version>
         <spring4.version>4.3.30.RELEASE</spring4.version>
         <spring5.version>5.3.39</spring5.version>
         <testng.version>7.11.0</testng.version>
@@ -2282,16 +2329,8 @@
         <jsp.version>2.3.6</jsp.version>
         <jstl.version>1.2.7</jstl.version>
         <jta.api.version>1.3.3</jta.api.version>
-        <micrometer.version>1.15.3</micrometer.version>
-        <micrometer-tracing.version>1.0.12</micrometer-tracing.version>
-        <microprofile.config.version>2.0.1</microprofile.config.version>
-        <microprofile.rest.client.version>2.0</microprofile.rest.client.version>
-        <mimepull.version>1.9.15</mimepull.version>
         <moxy.version>2.7.16</moxy.version>
-        <osgi.service.cm.version>1.6.1</osgi.service.cm.version>
-        <servlet2.version>2.5</servlet2.version>
-        <servlet3.version>3.1.0</servlet3.version>
-        <servlet4.version>4.0.4</servlet4.version>
         <yasson.version>1.0.11</yasson.version>
+        <mimepull.version>1.11.0</mimepull.version>
     </properties>
 </project>
