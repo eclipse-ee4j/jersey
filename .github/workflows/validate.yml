@@ -15,7 +15,7 @@ name: "Validate"
 on: [pull_request, push]
 
 env:
-  JAVA_VERSION: '8'
+  JAVA_VERSION: '21'
   JAVA_DISTRO: 'temurin'
 
 concurrency:
@@ -25,9 +25,14 @@ concurrency:
 jobs:
   checkstyle:
     timeout-minutes: 10
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
+      - name: Set up JDK 8
+        uses: actions/setup-java@v6
+        with:
+          distribution: ${{ env.JAVA_DISTRO }}
+          java-version: '8'
       - name: Set up JDK ${{ env.JAVA_VERSION }}
         uses: actions/setup-java@v6
         with:
@@ -35,39 +40,46 @@ jobs:
           java-version: ${{ env.JAVA_VERSION }}
           cache: maven
       - name: Checkstyle
-        run: etc/scripts/checkstyle.sh
+        run: mvn -V -B -ntp checkstyle:checkstyle-aggregate -Dcheckstyle.output.format="plain" -Dcheckstyle.output.file=checkstyle.log -Djava8.home="$JAVA_HOME_8_X64"
       - name: Upload checkstyle info
+        if: always()
         uses: actions/upload-artifact@v7
         with:
           name: checkstyle_results
           path: target/checkstyle/checkstyle-result.xml
           retention-days: 5
+
   apidocs:
     timeout-minutes: 30
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
-      - name: Set up JDK 17
+      - name: Set up JDK 8
         uses: actions/setup-java@v6
         with:
           distribution: ${{ env.JAVA_DISTRO }}
-          java-version: 17
-          cache: maven
-      - name: Build JDK17+ required modules
-        run: mvn -B -U -V clean install -DskipTests -pl :jersey-helidon-connector -am
+          java-version: '8'
       - name: Set up JDK ${{ env.JAVA_VERSION }}
         uses: actions/setup-java@v6
         with:
           distribution: ${{ env.JAVA_DISTRO }}
           java-version: ${{ env.JAVA_VERSION }}
           cache: maven
+      - name: Build JDK17+ required modules
+        run: mvn -V -B -ntp clean install -DskipTests -Djava8.home="$JAVA_HOME_8_X64" -pl :jersey-helidon-connector -am
       - name: Build ApiDocs
-        run: etc/scripts/apidocs.sh
+        run: mvn -B -ntp clean install -Ppre-release -pl :apidocs -am -DskipTests -Djava8.home="$JAVA_HOME_8_X64"
+
   archetypes:
     timeout-minutes: 45
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
+      - name: Set up JDK 8
+        uses: actions/setup-java@v6
+        with:
+          distribution: ${{ env.JAVA_DISTRO }}
+          java-version: '8'
       - name: Set up JDK ${{ env.JAVA_VERSION }}
         uses: actions/setup-java@v6
         with:
@@ -75,4 +87,4 @@ jobs:
           java-version: ${{ env.JAVA_VERSION }}
           cache: maven
       - name: Test archetypes
-        run: etc/scripts/test-archetypes.sh
+        run: mvn -V -B -ntp clean install -pl org.glassfish.jersey.archetypes:project -Djava8.home="$JAVA_HOME_8_X64"
