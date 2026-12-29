@@ -24,24 +24,26 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 import java.util.logging.Logger;
 
+import javax.inject.Inject;
 import javax.ws.rs.client.Client;
 import javax.ws.rs.client.ClientBuilder;
 import javax.ws.rs.client.WebTarget;
 import javax.ws.rs.core.UriBuilder;
 
-import javax.inject.Inject;
-
 import org.glassfish.jersey.internal.util.JdkVersion;
 import org.glassfish.jersey.internal.util.PropertiesHelper;
-
+import org.junit.Before;
+import org.junit.Test;
 import org.ops4j.pax.exam.Configuration;
 import org.ops4j.pax.exam.Option;
+import org.ops4j.pax.exam.options.WrappedUrlProvisionOption.OverwriteMode;
 import org.osgi.framework.Bundle;
 import org.osgi.framework.BundleContext;
 import org.osgi.framework.BundleException;
 import org.osgi.service.event.Event;
 import org.osgi.service.event.EventConstants;
 import org.osgi.service.event.EventHandler;
+
 import static org.junit.Assert.assertEquals;
 import static org.ops4j.pax.exam.CoreOptions.junitBundles;
 import static org.ops4j.pax.exam.CoreOptions.mavenBundle;
@@ -49,6 +51,7 @@ import static org.ops4j.pax.exam.CoreOptions.options;
 import static org.ops4j.pax.exam.CoreOptions.systemPackage;
 import static org.ops4j.pax.exam.CoreOptions.systemProperty;
 import static org.ops4j.pax.exam.CoreOptions.vmOption;
+import static org.ops4j.pax.exam.CoreOptions.wrappedBundle;
 
 /**
  * @author Jakub Podlesak
@@ -62,7 +65,7 @@ public abstract class AbstractHttpServiceTest {
     public static final long MAX_WAITING_SECONDS = 10L;
 
     /** Latch for blocking the testing thread until the runtime is ready and Jersey deployed */
-    final CountDownLatch countDownLatch = new CountDownLatch(1);
+    private final CountDownLatch countDownLatch = new CountDownLatch(1);
 
     private static final int port = getProperty("jersey.config.test.container.port", 8080);
     private static final String CONTEXT = "/jersey-http-service";
@@ -150,36 +153,40 @@ public abstract class AbstractHttpServiceTest {
 
     public List<Option> grizzlyOptions() {
         return Arrays.asList(options(
-                mavenBundle().groupId("org.glassfish.grizzly.osgi").artifactId("grizzly-httpservice-bundle").versionAsInProject()
+            wrappedBundle(
+                mavenBundle("org.apache.felix", "org.apache.felix.http.api").versionAsInProject())
+                    .overwriteManifest(OverwriteMode.MERGE).imports("javax.servlet.*;version=\"2\"", "*"),
+            mavenBundle().groupId("org.glassfish.grizzly.osgi").artifactId("grizzly-httpservice-bundle").versionAsInProject()
         ));
     }
 
     public List<Option> jettyOptions() {
         return Arrays.asList(options(
-                mavenBundle().groupId("org.ops4j.pax.web").artifactId("pax-web-jetty-bundle").versionAsInProject(),
-                mavenBundle().groupId("org.ops4j.pax.web").artifactId("pax-web-extender-war").versionAsInProject()));
+            mavenBundle().groupId("org.ow2.asm").artifactId("asm").versionAsInProject(),
+            mavenBundle().groupId("org.ow2.asm").artifactId("asm-tree").versionAsInProject(),
+            mavenBundle().groupId("org.ow2.asm").artifactId("asm-commons").versionAsInProject(),
+            mavenBundle().groupId("org.ow2.asm").artifactId("asm-analysis").versionAsInProject(),
+            mavenBundle().groupId("org.ow2.asm").artifactId("asm-util").versionAsInProject(),
+            mavenBundle().groupId("org.apache.aries.spifly").artifactId("org.apache.aries.spifly.dynamic.bundle")
+                .versionAsInProject(),
+            mavenBundle().groupId("org.slf4j").artifactId("slf4j-jdk14").versionAsInProject(),
+            mavenBundle().groupId("org.slf4j").artifactId("slf4j-api").versionAsInProject(),
+            mavenBundle().groupId("org.ops4j.pax.web").artifactId("pax-web-api").versionAsInProject(),
+            mavenBundle().groupId("org.ops4j.pax.web").artifactId("pax-web-spi").versionAsInProject(),
+            mavenBundle().groupId("org.ops4j.pax.web").artifactId("pax-web-jetty-bundle").versionAsInProject(),
+            mavenBundle().groupId("org.ops4j.pax.web").artifactId("pax-web-tomcat-common").versionAsInProject(),
+            mavenBundle().groupId("org.ops4j.pax.web").artifactId("pax-web-extender-war").versionAsInProject()
+        ));
     }
 
-    @SuppressWarnings("UnusedDeclaration")
     public class WebEventHandler implements EventHandler {
 
         @Override
         public void handleEvent(Event event) {
             countDownLatch.countDown();
         }
-
-        public WebEventHandler(String handlerName) {
-            this.handlerName = handlerName;
-        }
-
-        private final String handlerName;
-
-        protected String getHandlerName() {
-            return handlerName;
-        }
     }
 
-    @SuppressWarnings("UnusedDeclaration")
     @Configuration
     public Option[] configuration() {
         final List<Option> options = new LinkedList<>();
@@ -191,12 +198,14 @@ public abstract class AbstractHttpServiceTest {
         return options.toArray(new Option[options.size()]);
     }
 
-    public void defaultMandatoryBeforeMethod() {
+    @Before
+    public void beforeEach() {
         LOGGER.fine("Registering event handler for jersey/test/DEPLOYED");
-        bundleContext.registerService(EventHandler.class.getName(), new WebEventHandler("Deploy Handler"),
+        bundleContext.registerService(EventHandler.class.getName(), new WebEventHandler(),
                 getHandlerServiceProperties("jersey/test/DEPLOYED"));
     }
 
+    @Test
     public void defaultHttpServiceTestMethod() throws Exception {
         // log the list of bundles and result of the attempt to start
         StringBuilder sb = new StringBuilder();
@@ -228,21 +237,23 @@ public abstract class AbstractHttpServiceTest {
                     + " seconds. Waiting timed out.");
         }
 
-        Client c = ClientBuilder.newClient();
-        final WebTarget target = c.target(baseUri);
-
-        String result = target.path("/status").request().build("GET").invoke().readEntity(String.class);
-
-        LOGGER.info("JERSEY RESULT = " + result);
-        assertEquals("active", result);
+        Client client = ClientBuilder.newClient();
+        try {
+            final WebTarget target = client.target(baseUri);
+            String result = target.path("/status").request().build("GET").invoke().readEntity(String.class);
+            LOGGER.info("JERSEY RESULT = " + result);
+            assertEquals("active", result);
+        } finally {
+            client.close();
+        }
     }
 
     public static int getProperty(final String varName, int defaultValue) {
-        if (null == varName) {
+        if (varName == null) {
             return defaultValue;
         }
         String varValue = AccessController.doPrivileged(PropertiesHelper.getSystemProperty(varName));
-        if (null != varValue) {
+        if (varValue != null) {
             try {
                 return Integer.parseInt(varValue);
             } catch (NumberFormatException e) {
@@ -252,9 +263,8 @@ public abstract class AbstractHttpServiceTest {
         return defaultValue;
     }
 
-    @SuppressWarnings({"UseOfObsoleteCollectionType", "unchecked"})
-    private Dictionary getHandlerServiceProperties(String... topics) {
-        Dictionary result = new Hashtable();
+    private Dictionary<String, String[]> getHandlerServiceProperties(String... topics) {
+        Dictionary<String, String[]> result = new Hashtable<>();
         result.put(EventConstants.EVENT_TOPIC, topics);
         return result;
     }
