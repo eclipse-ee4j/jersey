@@ -2133,24 +2133,12 @@
                 <artifactId>opentracing-util</artifactId>
                 <version>${opentracing.version}</version>
             </dependency>
-
-            <!-- Required to compile doclets for Java 8 with Java 12+ -->
-            <dependency>
-                <groupId>com.sun</groupId>
-                <artifactId>tools</artifactId>
-                <version>1.8.0</version>
-                <scope>system</scope>
-                <systemPath>${java8.home}/lib/tools.jar</systemPath>
-            </dependency>
-
         </dependencies>
     </dependencyManagement>
 
     <properties>
         <!-- We have code specific sources for 21 and older -->
         <java.version.min>21</java.version.min>
-        <!-- Must be provided from the outside -->
-        <java8.home></java8.home>
         <archetype.mvn.plugin.version>3.4.0</archetype.mvn.plugin.version>
 
         <findbugs.skip>false</findbugs.skip>

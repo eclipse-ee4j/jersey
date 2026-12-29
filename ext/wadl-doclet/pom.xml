@@ -33,6 +33,11 @@
         documentation.
     </description>
 
+    <properties>
+        <!-- Must be provided from the outside -->
+        <java8.home></java8.home>
+    </properties>
+
     <dependencies>
         <dependency>
             <groupId>jakarta.xml.bind</groupId>
@@ -52,9 +57,14 @@
             <artifactId>jersey-server</artifactId>
             <version>${project.version}</version>
         </dependency>
+        <!-- Required to compile doclets for Java 8 with Java 12+ -->
         <dependency>
             <groupId>com.sun</groupId>
             <artifactId>tools</artifactId>
+            <version>1.8.0</version>
+            <scope>system</scope>
+            <systemPath>${java8.home}/lib/tools.jar</systemPath>
+            <optional>true</optional>
         </dependency>
     </dependencies>
 

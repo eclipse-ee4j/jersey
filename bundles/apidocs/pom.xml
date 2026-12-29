@@ -29,6 +29,11 @@
     <name>jersey-bundles-apidocs</name>
     <packaging>jar</packaging>
 
+    <properties>
+        <!-- Must be provided from the outside -->
+        <java8.home></java8.home>
+    </properties>
+
     <dependencies>
         <!-- CORE -->
         <dependency>
@@ -121,13 +126,6 @@
             <groupId>org.glassfish.jersey.containers</groupId>
             <artifactId>jersey-container-servlet-core</artifactId>
             <version>${project.version}</version>
-        </dependency>
-        <!-- need to explicitly include the servlet dependency here
-              as it is scoped as provided in the jersey-servet modules -->
-        <dependency>
-            <groupId>org.glassfish</groupId>
-            <artifactId>javax.servlet</artifactId>
-            <version>3.1.1</version>
         </dependency>
         <dependency>
             <groupId>org.glassfish.jersey.containers</groupId>
@@ -250,6 +248,28 @@
             <artifactId>oauth1-signature</artifactId>
             <version>${project.version}</version>
         </dependency>
+
+        <!-- provided dependencies -->
+        <dependency>
+            <groupId>jakarta.servlet</groupId>
+            <artifactId>jakarta.servlet-api</artifactId>
+            <version>${servlet4.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>jakarta.persistence</groupId>
+            <artifactId>jakarta.persistence-api</artifactId>
+        </dependency>
+
+        <!-- jersey-wadl-doclet needs these classes -->
+        <dependency>
+            <groupId>com.sun</groupId>
+            <artifactId>tools</artifactId>
+            <version>1.8.0</version>
+            <scope>system</scope>
+            <systemPath>${java8.home}/lib/tools.jar</systemPath>
+            <optional>true</optional>
+        </dependency>
+
     </dependencies>
     <profiles>
         <profile>

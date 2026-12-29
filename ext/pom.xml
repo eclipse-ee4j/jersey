@@ -56,7 +56,6 @@
         <module>servlet-portability</module>
         <module>spring4</module>
         <module>spring5</module>
-        <module>wadl-doclet</module>
         <module>microprofile</module>
     </modules>
 
@@ -79,4 +78,18 @@
             <scope>test</scope>
         </dependency>
     </dependencies>
+
+    <profiles>
+        <profile>
+            <id>wadl-doclet</id>
+            <activation>
+                <property>
+                    <name>java8.home</name>
+                </property>
+            </activation>
+            <modules>
+                <module>wadl-doclet</module>
+            </modules>
+        </profile>
+    </profiles>
 </project>
