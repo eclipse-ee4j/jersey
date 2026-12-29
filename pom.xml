@@ -2173,7 +2173,7 @@
         <buildhelper.mvn.plugin.version>3.6.2</buildhelper.mvn.plugin.version>
         <buildnumber.mvn.plugin.version>3.2.1</buildnumber.mvn.plugin.version>
         <checkstyle.mvn.plugin.version>3.6.0</checkstyle.mvn.plugin.version>
-        <checkstyle.version>10.23.1</checkstyle.version>
+        <checkstyle.version>10.26.1</checkstyle.version>
         <compiler.mvn.plugin.version>3.16.0</compiler.mvn.plugin.version>
         <!-- Used by Jenkins to compile with 21 but test with other releases too -->
         <skipCompileMain>false</skipCompileMain>
