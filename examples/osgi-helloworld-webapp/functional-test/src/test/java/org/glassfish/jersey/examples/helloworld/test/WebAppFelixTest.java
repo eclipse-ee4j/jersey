@@ -17,7 +17,6 @@ import java.util.logging.Logger;
 import javax.ws.rs.client.WebTarget;
 import javax.ws.rs.core.Response;
 
-import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.ops4j.pax.exam.CoreOptions;
@@ -25,6 +24,7 @@ import org.ops4j.pax.exam.Option;
 import org.ops4j.pax.exam.junit.PaxExam;
 import org.ops4j.pax.exam.spi.reactors.ExamReactorStrategy;
 import org.ops4j.pax.exam.spi.reactors.PerSuite;
+
 import static org.junit.Assert.assertEquals;
 import static org.ops4j.pax.exam.CoreOptions.mavenBundle;
 
@@ -43,11 +43,6 @@ public class WebAppFelixTest extends AbstractWebAppTest {
                         .versionAsInProject()
         )
         );
-    }
-
-    @Before
-    public void before() throws Exception {
-        defaultMandatoryBeforeMethod();
     }
 
     @Test

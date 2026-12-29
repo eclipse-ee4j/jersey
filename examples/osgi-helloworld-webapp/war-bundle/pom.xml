@@ -55,9 +55,9 @@
             <scope>provided</scope>
         </dependency>
         <dependency>
-            <groupId>javax.servlet</groupId>
-            <artifactId>servlet-api</artifactId>
-            <version>${servlet2.version}</version>
+            <groupId>jakarta.servlet</groupId>
+            <artifactId>jakarta.servlet-api</artifactId>
+            <version>${servlet4.version}</version>
             <scope>provided</scope>
         </dependency>
 
@@ -97,7 +97,6 @@
                     </supportedProjectTypes>
                     <instructions>
                         <Bundle-SymbolicName>${project.artifactId}</Bundle-SymbolicName>
-                        <Bundle-ClassPath>.,WEB-INF/classes</Bundle-ClassPath>
                         <Import-Package>
                             org.glassfish.jersey.servlet,
                             <!--
@@ -129,7 +128,7 @@
                         <Embed-Dependency>*;scope=compile|runtime</Embed-Dependency>
                         <Embed-Transitive>true</Embed-Transitive>
                         <Webapp-Context>helloworld</Webapp-Context>
-                        <Web-ContextPath>helloworld</Web-ContextPath>
+                        <Web-ContextPath>/helloworld</Web-ContextPath>
                         <Bundle-Activator>org.glassfish.jersey.examples.osgi.helloworld.WebAppContextListener</Bundle-Activator>
                         <_wab>src/main/webapp</_wab>
                     </instructions>

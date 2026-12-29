@@ -79,7 +79,6 @@ public abstract class AbstractHttpServiceTest {
     public abstract List<Option> osgiRuntimeOptions();
 
     public List<Option> genericOsgiOptions() {
-        @SuppressWarnings("RedundantStringToString")
         final String bundleLocation = mavenBundle()
                 .groupId("org.glassfish.jersey.examples.osgi-http-service")
                 .artifactId("bundle")
@@ -105,6 +104,7 @@ public abstract class AbstractHttpServiceTest {
                 // javax.annotation has to go first!
                 mavenBundle().groupId("jakarta.annotation").artifactId("jakarta.annotation-api").versionAsInProject(),
                 mavenBundle().groupId("jakarta.servlet").artifactId("jakarta.servlet-api").versionAsInProject(),
+                mavenBundle().groupId("jakarta.validation").artifactId("jakarta.validation-api").versionAsInProject(),
 
                 mavenBundle("org.ops4j.pax.url", "pax-url-mvn").versionAsInProject(),
                 junitBundles(),
@@ -126,9 +126,6 @@ public abstract class AbstractHttpServiceTest {
                 systemPackage("com.sun.source.tree"),
                 systemPackage("com.sun.source.util"),
 
-                // validation
-                mavenBundle().groupId("jakarta.validation").artifactId("jakarta.validation-api").versionAsInProject(),
-
                 // Jersey bundles
                 mavenBundle().groupId("org.glassfish.jersey.core").artifactId("jersey-common").versionAsInProject(),
                 mavenBundle().groupId("org.glassfish.jersey.core").artifactId("jersey-server").versionAsInProject(),
@@ -139,8 +136,7 @@ public abstract class AbstractHttpServiceTest {
 
                 // JAX-RS API
                 mavenBundle().groupId("jakarta.ws.rs").artifactId("jakarta.ws.rs-api").versionAsInProject()
-
-                ));
+            ));
 
         final String localRepository = AccessController.doPrivileged(PropertiesHelper.getSystemProperty("localRepository"));
         if (localRepository != null) {
