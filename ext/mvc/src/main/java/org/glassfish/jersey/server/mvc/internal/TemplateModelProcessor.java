@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2013, 2025 Oracle and/or its affiliates. All rights reserved.
+ * Copyright (c) 2013, 2026 Oracle and/or its affiliates. All rights reserved.
  *
  * This program and the accompanying materials are made available under the
  * terms of the Eclipse Public License v. 2.0, which is available at
@@ -167,7 +167,7 @@ class TemplateModelProcessor implements ModelProcessor {
 
             // Template name extracted from path param.
             final String pathTemplate = requestContext.getUriInfo().getPathParameters().getFirst(IMPLICIT_VIEW_PATH_PARAMETER);
-            if (pathTemplate != null) {
+            if (pathTemplate != null && isSingleSegment(pathTemplate)) {
                 templateNames.add(pathTemplate);
             }
 
@@ -198,6 +198,21 @@ class TemplateModelProcessor implements ModelProcessor {
             }
 
             return templateNames;
+        }
+
+        /**
+         * Returns a flag whether the given {@value #IMPLICIT_VIEW_PATH_PARAMETER} value is still the single URI segment the
+         * enhancing method matched. The value is percent-decoded before it gets here, so an encoded separator or dot-segment
+         * would otherwise turn the template name into a path pointing outside the resolving class directory.
+         *
+         * @param pathTemplate decoded {@value #IMPLICIT_VIEW_PATH_PARAMETER} value.
+         * @return {@code true} if the value can be used as a template name.
+         */
+        private boolean isSingleSegment(final String pathTemplate) {
+            return pathTemplate.indexOf('/') == -1
+                    && pathTemplate.indexOf('\\') == -1
+                    && !".".equals(pathTemplate)
+                    && !"..".equals(pathTemplate);
         }
     }
 
