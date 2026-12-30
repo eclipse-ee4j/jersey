@@ -22,16 +22,20 @@ import java.util.List;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
+import java.util.logging.Level;
 import java.util.logging.Logger;
 
 import javax.inject.Inject;
 import javax.ws.rs.client.Client;
 import javax.ws.rs.client.ClientBuilder;
+import javax.ws.rs.client.Invocation;
 import javax.ws.rs.client.WebTarget;
+import javax.ws.rs.core.Response;
 import javax.ws.rs.core.UriBuilder;
 
 import org.glassfish.jersey.internal.util.JdkVersion;
 import org.glassfish.jersey.internal.util.PropertiesHelper;
+import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
 import org.ops4j.pax.exam.Configuration;
@@ -58,14 +62,8 @@ import static org.ops4j.pax.exam.CoreOptions.wrappedBundle;
  */
 public abstract class AbstractHttpServiceTest {
 
-    @Inject
-    BundleContext bundleContext;
-
     /** maximum waiting time for runtime initialization and Jersey deployment */
     public static final long MAX_WAITING_SECONDS = 10L;
-
-    /** Latch for blocking the testing thread until the runtime is ready and Jersey deployed */
-    private final CountDownLatch countDownLatch = new CountDownLatch(1);
 
     private static final int port = getProperty("jersey.config.test.container.port", 8080);
     private static final String CONTEXT = "/jersey-http-service";
@@ -73,6 +71,11 @@ public abstract class AbstractHttpServiceTest {
     private static final String BundleLocationProperty = "jersey.bundle.location";
 
     private static final Logger LOGGER = Logger.getLogger(AbstractHttpServiceTest.class.getName());
+
+    @Inject
+    BundleContext bundleContext;
+
+    private Client client;
 
     public abstract List<Option> httpServiceProviderOptions();
 
@@ -94,14 +97,8 @@ public abstract class AbstractHttpServiceTest {
                     ? vmOption("--add-opens=java.base/java.net=ALL-UNNAMED")
                     : null,
 
-                // do not remove the following line
-                // systemProperty("org.ops4j.pax.logging.DefaultServiceLog.level").value("FINEST"),
+                systemProperty("org.ops4j.pax.logging.DefaultServiceLog.level").value("INFO"),
 
-                // uncomment for logging (do not remove the following two lines)
-                // mavenBundle("org.ops4j.pax.logging", "pax-logging-api", "1.4"),
-                // mavenBundle("org.ops4j.pax.logging", "pax-logging-service", "1.4"),
-
-                // javax.annotation has to go first!
                 mavenBundle().groupId("jakarta.annotation").artifactId("jakarta.annotation-api").versionAsInProject(),
                 mavenBundle().groupId("jakarta.servlet").artifactId("jakarta.servlet-api").versionAsInProject(),
                 mavenBundle().groupId("jakarta.validation").artifactId("jakarta.validation-api").versionAsInProject(),
@@ -109,7 +106,6 @@ public abstract class AbstractHttpServiceTest {
                 mavenBundle("org.ops4j.pax.url", "pax-url-mvn").versionAsInProject(),
                 junitBundles(),
 
-                // HK2
                 mavenBundle().groupId("org.glassfish.hk2").artifactId("hk2-api").versionAsInProject(),
                 mavenBundle().groupId("org.glassfish.hk2").artifactId("osgi-resource-locator").versionAsInProject(),
                 mavenBundle().groupId("org.glassfish.hk2").artifactId("hk2-locator").versionAsInProject(),
@@ -118,23 +114,19 @@ public abstract class AbstractHttpServiceTest {
                 mavenBundle().groupId("org.glassfish.hk2.external").artifactId("aopalliance-repackaged").versionAsInProject(),
                 mavenBundle().groupId("org.javassist").artifactId("javassist").versionAsInProject(),
 
-                //JAXB-API
                 mavenBundle().groupId("jakarta.xml.bind").artifactId("jakarta.xml.bind-api").versionAsInProject(),
-                //SUN JAXB IMPL OSGI
                 mavenBundle().groupId("com.sun.xml.bind").artifactId("jaxb-osgi").versionAsInProject().versionAsInProject(),
                 getActivationBundle(),
                 systemPackage("com.sun.source.tree"),
                 systemPackage("com.sun.source.util"),
 
-                // Jersey bundles
                 mavenBundle().groupId("org.glassfish.jersey.core").artifactId("jersey-common").versionAsInProject(),
                 mavenBundle().groupId("org.glassfish.jersey.core").artifactId("jersey-server").versionAsInProject(),
                 mavenBundle().groupId("org.glassfish.jersey.core").artifactId("jersey-client").versionAsInProject(),
                 mavenBundle().groupId("org.glassfish.jersey.containers").artifactId("jersey-container-servlet-core")
-                .versionAsInProject(),
+                    .versionAsInProject(),
                 mavenBundle().groupId("org.glassfish.jersey.inject").artifactId("jersey-hk2").versionAsInProject(),
 
-                // JAX-RS API
                 mavenBundle().groupId("jakarta.ws.rs").artifactId("jakarta.ws.rs-api").versionAsInProject()
             ));
 
@@ -175,11 +167,31 @@ public abstract class AbstractHttpServiceTest {
         ));
     }
 
-    public class WebEventHandler implements EventHandler {
+    private static class WebEventHandler implements EventHandler {
+        /** Latch for blocking the testing thread until the runtime is ready and Jersey deployed */
+        private final CountDownLatch countDownLatch = new CountDownLatch(1);
 
         @Override
         public void handleEvent(Event event) {
             countDownLatch.countDown();
+        }
+
+        void waitForStartup() throws Exception {
+            LOGGER.info("Waiting for deployment events with timeout " + MAX_WAITING_SECONDS + " seconds...");
+            if (!countDownLatch.await(MAX_WAITING_SECONDS, TimeUnit.SECONDS)) {
+                throw new TimeoutException(
+                    "Deployemnt events did not arrive in " + MAX_WAITING_SECONDS + " seconds. Waiting timed out.");
+            }
+            LOGGER.info("Deployment events successfuly detected!");
+        }
+
+        static WebEventHandler register(BundleContext bundleContext) {
+            LOGGER.fine("Registering event handler for deployment events");
+            Dictionary<String, String[]> dictionary = new Hashtable<>();
+            dictionary.put(EventConstants.EVENT_TOPIC, new String[] {"jersey/test/DEPLOYED"});
+            WebEventHandler eventHandler = new WebEventHandler();
+            bundleContext.registerService(EventHandler.class, eventHandler, dictionary);
+            return eventHandler;
         }
     }
 
@@ -195,14 +207,8 @@ public abstract class AbstractHttpServiceTest {
     }
 
     @Before
-    public void beforeEach() {
-        LOGGER.fine("Registering event handler for jersey/test/DEPLOYED");
-        bundleContext.registerService(EventHandler.class.getName(), new WebEventHandler(),
-                getHandlerServiceProperties("jersey/test/DEPLOYED"));
-    }
-
-    @Test
-    public void defaultHttpServiceTestMethod() throws Exception {
+    public void beforeEach() throws Exception {
+        WebEventHandler eventHandler = WebEventHandler.register(bundleContext);
         // log the list of bundles and result of the attempt to start
         StringBuilder sb = new StringBuilder();
         sb.append("-- Bundle list -- \n");
@@ -219,32 +225,45 @@ public abstract class AbstractHttpServiceTest {
             sb.append(b.getLocation()).append("\n");
         }
         sb.append("-- \n\n");
-        LOGGER.fine(sb.toString());
+        LOGGER.info(sb.toString());
 
         // start the example bundle
         bundleContext.installBundle(
                 AccessController.doPrivileged(PropertiesHelper.getSystemProperty(BundleLocationProperty))
         ).start();
 
-        LOGGER.fine("Waiting for jersey/test/DEPLOYED event with timeout " + MAX_WAITING_SECONDS + " seconds...");
-        if (!countDownLatch.await(MAX_WAITING_SECONDS, TimeUnit.SECONDS)) {
-            throw new TimeoutException("The event jersey/test/DEPLOYED did not arrive in "
-                    + MAX_WAITING_SECONDS
-                    + " seconds. Waiting timed out.");
-        }
+        eventHandler.waitForStartup();
+        client = ClientBuilder.newClient();
+        LOGGER.info("Client is ready: " + client);
+    }
 
-        Client client = ClientBuilder.newClient();
-        try {
-            final WebTarget target = client.target(baseUri);
-            String result = target.path("/status").request().build("GET").invoke().readEntity(String.class);
-            LOGGER.info("JERSEY RESULT = " + result);
-            assertEquals("active", result);
-        } finally {
+    @After
+    public void closeClient() {
+        if (client != null) {
             client.close();
         }
     }
 
-    public static int getProperty(final String varName, int defaultValue) {
+    @Test
+    public void defaultHttpServiceTestMethod() throws Exception {
+        final WebTarget target = client.target(baseUri).path("status");
+        final Invocation invocation = target.request().buildGet();
+        long deadline = System.currentTimeMillis() + TimeUnit.SECONDS.toMillis(MAX_WAITING_SECONDS);
+        while (System.currentTimeMillis() < deadline) {
+            try (Response response = invocation.invoke()) {
+                if (response.getStatus() != 404) {
+                    break;
+                }
+            } catch (Exception ignored) {
+                LOGGER.log(Level.INFO, "Ignoring exception", ignored);
+            }
+            Thread.sleep(100);
+        }
+        String result = invocation.invoke().readEntity(String.class);
+        assertEquals("active", result);
+    }
+
+    private static int getProperty(final String varName, int defaultValue) {
         if (varName == null) {
             return defaultValue;
         }
@@ -257,12 +276,6 @@ public abstract class AbstractHttpServiceTest {
             }
         }
         return defaultValue;
-    }
-
-    private Dictionary<String, String[]> getHandlerServiceProperties(String... topics) {
-        Dictionary<String, String[]> result = new Hashtable<>();
-        result.put(EventConstants.EVENT_TOPIC, topics);
-        return result;
     }
 
     private static Option getActivationBundle() {

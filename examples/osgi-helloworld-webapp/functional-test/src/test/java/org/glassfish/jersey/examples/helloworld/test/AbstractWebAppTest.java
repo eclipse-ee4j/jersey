@@ -34,7 +34,9 @@ import java.util.logging.Logger;
 import javax.inject.Inject;
 import javax.ws.rs.client.Client;
 import javax.ws.rs.client.ClientBuilder;
+import javax.ws.rs.client.Invocation;
 import javax.ws.rs.client.WebTarget;
+import javax.ws.rs.core.Response;
 import javax.ws.rs.core.UriBuilder;
 
 import org.glassfish.jersey.internal.util.JdkVersion;
@@ -45,7 +47,7 @@ import org.ops4j.pax.exam.Configuration;
 import org.ops4j.pax.exam.Option;
 import org.osgi.framework.Bundle;
 import org.osgi.framework.BundleContext;
-import org.osgi.framework.Constants;
+import org.osgi.framework.BundleException;
 import org.osgi.framework.ServiceReference;
 import org.osgi.service.condpermadmin.ConditionalPermissionAdmin;
 import org.osgi.service.condpermadmin.ConditionalPermissionInfo;
@@ -68,9 +70,7 @@ import static org.ops4j.pax.exam.CoreOptions.vmOption;
  */
 public abstract class AbstractWebAppTest {
 
-    /**
-     * maximum waiting time for runtime initialization and Jersey deployment
-     */
+    /** maximum waiting time for runtime initialization and Jersey deployment */
     public static final long MAX_WAITING_SECONDS = 10L;
     private static final int port = getProperty("jersey.config.test.container.port", 8080);
     private static final String runtimePolicy = AccessController.doPrivileged(
@@ -80,16 +80,10 @@ public abstract class AbstractWebAppTest {
     private static final URI baseUri = UriBuilder.fromUri("http://localhost").port(port).path(CONTEXT).build();
     private static final Logger LOGGER = Logger.getLogger(AbstractWebAppTest.class.getName());
 
-    /**
-     * Latch for blocking the testing thread until the runtime is ready and
-     * Jersey deployed
-     */
-    private final CountDownLatch countDownLatch = new CountDownLatch(1);
-
-    private Client client;
-
     @Inject
     private BundleContext bundleContext;
+
+    private Client client;
 
     /**
      * Allow subclasses to define additional OSGi configuration - called after
@@ -103,9 +97,47 @@ public abstract class AbstractWebAppTest {
     @Before
     public void beforeEach() throws Exception {
         updatePermissionsFromFile();
-        bundleContext.registerService(EventHandler.class.getName(), new WebEventHandler(),
-            getHandlerServiceProperties("jersey/test/DEPLOYED"));
+        WebEventHandler eventHandler = WebEventHandler.register(bundleContext);
+        // log the list of bundles and result of the attempt to start
+        StringBuilder sb = new StringBuilder();
+        sb.append("-- Bundle list -- \n");
+        for (Bundle b : bundleContext.getBundles()) {
+            sb.append(String.format("%1$5s", "[" + b.getBundleId() + "]")).append(" ")
+                    .append(String.format("%1$-70s", b.getSymbolicName())).append(" | ")
+                    .append(String.format("%1$-20s", b.getVersion())).append(" |");
+            try {
+                b.start();
+                sb.append(" STARTED  | ");
+            } catch (BundleException e) {
+                sb.append(" *FAILED* | ").append(e.getMessage());
+            }
+            sb.append(b.getLocation()).append("\n");
+        }
+        sb.append("-- \n\n");
+        LOGGER.info(sb.toString());
+
+        final Bundle warBundle = lookupWarBundle();
+        warBundle.stop();
+        warBundle.start();
+
+        eventHandler.waitForStartup();
         assertNotNull(System.getSecurityManager());
+        client = ClientBuilder.newClient();
+        LOGGER.info("Client is ready: " + client);
+
+        final WebTarget target = client.target(baseUri).path("webresources").path("helloworld");
+        final Invocation invocation = target.request().buildGet();
+        long deadline = System.currentTimeMillis() + TimeUnit.SECONDS.toMillis(MAX_WAITING_SECONDS);
+        while (System.currentTimeMillis() < deadline) {
+            try (Response response = invocation.invoke()) {
+                if (response.getStatus() != 404) {
+                    break;
+                }
+            } catch (Exception ignored) {
+                LOGGER.log(Level.INFO, "Ignoring exception", ignored);
+            }
+            Thread.sleep(100);
+        }
     }
 
     @After
@@ -281,17 +313,31 @@ public abstract class AbstractWebAppTest {
         }
     }
 
-    /**
-     * After the war bundle is loaded and initialized, it sends custom OSGi
-     * event "jersey/test/DEPLOYED"; This class handles the event (releases the
-     * waiting lock)
-     */
-    public class WebEventHandler implements EventHandler {
+    private static class WebEventHandler implements EventHandler {
+        /** Latch for blocking the testing thread until the runtime is ready and Jersey deployed */
+        private final CountDownLatch countDownLatch = new CountDownLatch(1);
 
         @Override
         public void handleEvent(Event event) {
-            LOGGER.log(Level.FINE, () -> "Event: " + event);
             countDownLatch.countDown();
+        }
+
+        void waitForStartup() throws Exception {
+            LOGGER.info("Waiting for deployment events with timeout " + MAX_WAITING_SECONDS + " seconds...");
+            if (!countDownLatch.await(MAX_WAITING_SECONDS, TimeUnit.SECONDS)) {
+                throw new TimeoutException(
+                    "Deployemnt events did not arrive in " + MAX_WAITING_SECONDS + " seconds. Waiting timed out.");
+            }
+            LOGGER.info("Deployment events successfuly detected!");
+        }
+
+        static WebEventHandler register(BundleContext bundleContext) {
+            LOGGER.fine("Registering event handler for deployment events");
+            Dictionary<String, String[]> dictionary = new Hashtable<>();
+            dictionary.put(EventConstants.EVENT_TOPIC, new String[] {"jersey/test/DEPLOYED"});
+            WebEventHandler eventHandler = new WebEventHandler();
+            bundleContext.registerService(EventHandler.class, eventHandler, dictionary);
+            return eventHandler;
         }
     }
 
@@ -309,35 +355,8 @@ public abstract class AbstractWebAppTest {
         return options.toArray(new Option[options.size()]);
     }
 
-    /**
-     * The test method itself - installs the war-bundle and sends two testing
-     * requests
-     *
-     * @throws Exception
-     */
     public WebTarget webAppTestTarget(String appRoot) throws Exception {
-
-        LOGGER.info(bundleList());
-
-        // restart war bundle...
-        final Bundle warBundle = lookupWarBundle();
-        warBundle.stop();
-        warBundle.start();
-
-        // and wait until it's ready
-        LOGGER.fine("Waiting for jersey/test/DEPLOYED event with timeout " + MAX_WAITING_SECONDS + " seconds...");
-        if (!countDownLatch.await(MAX_WAITING_SECONDS, TimeUnit.SECONDS)) {
-            throw new TimeoutException("The event jersey/test/DEPLOYED did not arrive in "
-                    + MAX_WAITING_SECONDS
-                    + " seconds. Waiting timed out.");
-        }
-        // Servlets are initialized AFTER the event.
-        Thread.sleep(1000L);
-        client = ClientBuilder.newClient();
-
-        // server should be listening now and everything should be initialized
         return client.target(baseUri).path(appRoot);
-
     }
 
     private Bundle lookupWarBundle() {
@@ -349,7 +368,7 @@ public abstract class AbstractWebAppTest {
         return null;
     }
 
-    public static int getProperty(final String varName, int defaultValue) {
+    private static int getProperty(final String varName, int defaultValue) {
         if (varName == null) {
             return defaultValue;
         }
@@ -362,38 +381,5 @@ public abstract class AbstractWebAppTest {
             }
         }
         return defaultValue;
-    }
-
-    private Dictionary<String, String[]> getHandlerServiceProperties(String... topics) {
-        Dictionary<String, String[]> result = new Hashtable<>();
-        result.put(EventConstants.EVENT_TOPIC, topics);
-        return result;
-    }
-
-    private String bundleList() {
-        StringBuilder sb = new StringBuilder();
-        sb.append("-- Bundle list -- \n");
-        for (Bundle b : bundleContext.getBundles()) {
-            sb.append(String.format("%1$5s", "[" + b.getBundleId() + "]")).append(" ")
-                    .append(String.format("%1$-70s", b.getSymbolicName())).append(" | ")
-                    .append(String.format("%1$-20s", b.getVersion())).append(" |");
-            sb.append(stateString(b)).append(" |");
-            sb.append(b.getLocation()).append("\n");
-        }
-        sb.append("-- \n\n");
-        return sb.toString();
-    }
-
-    private String stateString(Bundle b) {
-        switch (b.getState()) {
-            case Bundle.ACTIVE:
-                return "ACTIVE";
-            case Bundle.INSTALLED:
-                return "INSTALLED";
-            case Bundle.RESOLVED:
-                return "RESOLVED";
-            default:
-                return "???";
-        }
     }
 }
