@@ -19,7 +19,7 @@
 ### About Jersey
 
 Jersey is a REST framework that provides JAX-RS Reference Implementation and more.
-Jersey provides its own APIs that extend the JAX-RS toolkit with
+Jersey provides its own [APIs][jersey-api] that extend the JAX-RS toolkit with
 additional features and utilities to further simplify RESTful service and client
 development. Jersey also exposes numerous extension SPIs so that developers may
 extend Jersey to best suit their needs.
@@ -47,6 +47,7 @@ ask at [jersey-dev@eclipse.org][jersey-users] (need to [subscribe][jersey-users-
 You can follow us on [Twitter][jersey-twitter], too.
 
 [eca]: http://www.eclipse.org/legal/ECA.php
+[jersey-api]: https://eclipse-ee4j.github.io/jersey/
 [jersey-issues]: https://github.com/eclipse-ee4j/jersey/issues
 [jersey-so]: http://stackoverflow.com/questions/tagged/jersey
 [jersey-users]: mailto:jersey-dev@eclipse.org
