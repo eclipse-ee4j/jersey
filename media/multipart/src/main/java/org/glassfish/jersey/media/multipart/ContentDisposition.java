@@ -1,4 +1,5 @@
 /*
+ * Copyright (c) 2026 Contributors to the Eclipse Foundation.
  * Copyright (c) 2010, 2025 Oracle and/or its affiliates. All rights reserved.
  *
  * This program and the accompanying materials are made available under the
@@ -260,7 +261,7 @@ public class ContentDisposition {
 
             final String fileNameValueChars = matcher.group(FILENAME_GROUP_NAME);
             if (isFilenameValueCharsEncoded(fileNameValueChars)) {
-                this.fileName = fileNameExt;
+                this.fileName = encodeAsciiFileName(fileNameExt);
             } else {
 
                 final String charset = matcher.group(CHARSET_GROUP_NAME);

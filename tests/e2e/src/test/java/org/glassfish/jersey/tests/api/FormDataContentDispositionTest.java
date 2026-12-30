@@ -1,4 +1,5 @@
 /*
+ * Copyright (c) 2026 Contributors to the Eclipse Foundation.
  * Copyright (c) 2014, 2024 Oracle and/or its affiliates. All rights reserved.
  *
  * This program and the accompanying materials are made available under the
@@ -25,6 +26,7 @@ import org.glassfish.jersey.message.internal.HttpHeaderReader;
 
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.fail;
 
 /**
@@ -98,6 +100,19 @@ public class FormDataContentDispositionTest extends ContentDispositionTest {
                 + "; name=\"testData\"";
 
         assertEquals(header, contentDisposition.toString());
+    }
+
+    @Test
+    public void testNameCannotTerminateQuotedString() throws ParseException {
+        final FormDataContentDisposition contentDisposition = FormDataContentDisposition
+                .name("field\"; filename=\"injected.txt").build();
+
+        assertEquals(contentDispositionType + "; name=\"field\\\"; filename=\\\"injected.txt\"",
+                contentDisposition.toString());
+
+        final FormDataContentDisposition reparsed = new FormDataContentDisposition(contentDisposition.toString());
+        assertEquals("field\"; filename=\"injected.txt", reparsed.getName());
+        assertNull(reparsed.getFileName());
     }
 
     protected void assertFormDataContentDisposition(final FormDataContentDisposition contentDisposition, final Date date) {

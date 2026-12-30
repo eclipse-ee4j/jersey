@@ -1,4 +1,5 @@
 /*
+ * Copyright (c) 2026 Contributors to the Eclipse Foundation.
  * Copyright (c) 2014, 2024 Oracle and/or its affiliates. All rights reserved.
  *
  * This program and the accompanying materials are made available under the
@@ -94,6 +95,15 @@ public class ContentDispositionTest {
         final ContentDisposition contentDisposition = ContentDisposition.type(contentDispositionType).fileName("\"rm\\ -rf\".sh")
                 .creationDate(date).modificationDate(date).readDate(date).size(312).build();
         assertEquals("\\\"rm\\\\ -rf\\\".sh", contentDisposition.getFileName());
+    }
+
+    @Test
+    public void testFileNameExtCannotTerminateQuotedString() throws ParseException {
+        final String header = contentDispositionType + ";filename*=\"UTF-8\\\"; filename=\\\"injected.txt'en'abc\"";
+        final ContentDisposition contentDisposition = new ContentDisposition(header);
+
+        assertEquals(contentDispositionType + "; filename=\"UTF-8\\\"; filename=\\\"injected.txt'en'abc\"",
+                contentDisposition.toString());
     }
 
     @Test
