@@ -47,7 +47,7 @@ ask at [jersey-dev@eclipse.org][jersey-users] (need to [subscribe][jersey-users-
 You can follow us on [Twitter][jersey-twitter], too.
 
 [eca]: http://www.eclipse.org/legal/ECA.php
-[jersey-api]: https://jersey.github.io/apidocs/latest/jersey/index.html
+[jersey-api]: https://eclipse-ee4j.github.io/jersey/
 [jersey-issues]: https://github.com/eclipse-ee4j/jersey/issues
 [jersey-so]: http://stackoverflow.com/questions/tagged/jersey
 [jersey-users]: mailto:jersey-dev@eclipse.org
