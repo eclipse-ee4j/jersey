@@ -271,12 +271,16 @@ public class UriTemplateParser {
                     regex.append("\\");
                     regex.append(c);
                 } else if (c == '%') {
+                    if (i + 2 >= s.length()
+                            || !UriComponent.isHexCharacter(s.charAt(i + 1))
+                            || !UriComponent.isHexCharacter(s.charAt(i + 2))) {
+                        throw new IllegalArgumentException(
+                                LocalizationMessages.ERROR_TEMPLATE_PARSER_INVALID_PERCENT_ENCODING(template));
+                    }
                     final char c1 = s.charAt(i + 1);
                     final char c2 = s.charAt(i + 2);
-                    if (UriComponent.isHexCharacter(c1) && UriComponent.isHexCharacter(c2)) {
-                        regex.append("%").append(HEX_TO_UPPERCASE_REGEX[c1]).append(HEX_TO_UPPERCASE_REGEX[c2]);
-                        i += 2;
-                    }
+                    regex.append("%").append(HEX_TO_UPPERCASE_REGEX[c1]).append(HEX_TO_UPPERCASE_REGEX[c2]);
+                    i += 2;
                 } else {
                     regex.append(c);
                 }
