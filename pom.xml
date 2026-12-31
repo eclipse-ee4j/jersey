@@ -278,7 +278,6 @@
                                         <version>3.9.16</version>
                                     </requireMavenVersion>
                                     <requireJavaVersion>
-                                        <!-- We build parts using virtual threads -->
                                         <version>[${java.version.min},)</version>
                                     </requireJavaVersion>
                                     <dependencyConvergence/>
@@ -2139,8 +2138,8 @@
 
     <properties>
         <revision>4.0.99-SNAPSHOT</revision>
-        <!-- 17+ Can be used for testing, 21+ for releases -->
-        <java.version.min>17</java.version.min>
+        <!-- We have code specific sources for 21 and older -->
+        <java.version.min>21</java.version.min>
         <archetype.mvn.plugin.version>3.4.0</archetype.mvn.plugin.version>
 
         <findbugs.skip>false</findbugs.skip>
