@@ -36,7 +36,7 @@ pipeline {
 
                 // Tests with JDK17 without recompilation for multirelease jars
                 withEnv(["JAVA_HOME=${tool 'temurin-jdk17-latest'}", "PATH+JDK=${tool 'temurin-jdk17-latest'}/bin"]) {
-                    sh 'mvn -B -e -ntp verify -Dcheckstyle.skip=true -DskipCompileMain=true -pl :jersey-common'
+                    sh 'mvn -V -B -e -ntp verify -Dcheckstyle.skip=true -DskipCompileMain=true -Djava.version.min=17 -pl :jersey-common,:e2e'
                 }
             }
         }

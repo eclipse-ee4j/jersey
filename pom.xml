@@ -613,8 +613,8 @@
                     <artifactId>maven-checkstyle-plugin</artifactId>
                     <version>${checkstyle.mvn.plugin.version}</version>
                     <configuration>
-                        <configLocation>etc/config/checkstyle.xml</configLocation>
-                        <suppressionsLocation>etc/config/checkstyle-suppressions.xml</suppressionsLocation>
+                        <configLocation>${maven.multiModuleProjectDirectory}/etc/config/checkstyle.xml</configLocation>
+                        <suppressionsLocation>${maven.multiModuleProjectDirectory}/etc/config/checkstyle-suppressions.xml</suppressionsLocation>
                         <outputFile>${project.build.directory}/checkstyle/checkstyle-result.xml</outputFile>
                         <excludes>**/module-info.java</excludes>
                     </configuration>
@@ -623,13 +623,6 @@
                             <groupId>com.puppycrawl.tools</groupId>
                             <artifactId>checkstyle</artifactId>
                             <version>${checkstyle.version}</version>
-                            <exclusions>
-                                <!-- MCHECKSTYLE-156 -->
-                                <exclusion>
-                                    <groupId>com.sun</groupId>
-                                    <artifactId>tools</artifactId>
-                                </exclusion>
-                            </exclusions>
                         </dependency>
                     </dependencies>
                 </plugin>
@@ -842,10 +835,11 @@
             <plugin>
                 <groupId>org.codehaus.mojo</groupId>
                 <artifactId>flatten-maven-plugin</artifactId>
-                <version>1.8.0</version>
+                <version>1.10.1</version>
                 <configuration>
                     <updatePomFile>true</updatePomFile>
                     <flattenMode>resolveCiFriendliesOnly</flattenMode>
+                    <flattenedPomFilename>${project.build.directory}/flattenedPom.xml</flattenedPomFilename>
                 </configuration>
                 <executions>
                     <execution>
@@ -933,7 +927,7 @@
                             <goal>check</goal>
                         </goals>
                         <configuration>
-                            <configLocation>etc/config/checkstyle-verify.xml</configLocation>
+                            <configLocation>${maven.multiModuleProjectDirectory}/etc/config/checkstyle-verify.xml</configLocation>
                             <consoleOutput>true</consoleOutput>
                             <failOnViolation>true</failOnViolation>
                             <includeTestSourceDirectory>true</includeTestSourceDirectory>
@@ -1068,8 +1062,6 @@
         <profile>
             <id>oss-release</id>
             <properties>
-                <!-- 17+ Can be used for testing, 21+ for releases -->
-                <java.version.min>21</java.version.min>
                 <release.projectName>Eclipse Jersey</release.projectName>
                 <release.autoPublish>false</release.autoPublish>
                 <release.waitUntil>published</release.waitUntil>
@@ -2179,7 +2171,7 @@
         <!-- Used by Jenkins to compile with 21 but test with 17 too -->
         <skipCompileMain>false</skipCompileMain>
 
-        <cyclonedx.mvn.plugin.version>2.8.1</cyclonedx.mvn.plugin.version>
+        <cyclonedx.mvn.plugin.version>2.9.3</cyclonedx.mvn.plugin.version>
         <dependency.mvn.plugin.version>3.8.1</dependency.mvn.plugin.version>
         <deploy.mvn.plugin.version>3.1.4</deploy.mvn.plugin.version>
         <ear.mvn.plugin.version>3.4.0</ear.mvn.plugin.version>
@@ -2224,7 +2216,7 @@
         <gson.version>2.14.0</gson.version>
 
         <jaeger.version>1.8.1</jaeger.version>
-        <org.codehaus.gmavenplus.version>4.3.1</org.codehaus.gmavenplus.version>
+        <org.codehaus.gmavenplus.version>5.1.0</org.codehaus.gmavenplus.version>
 
         <!-- micrometer -->
         <micrometer.version>1.17.1</micrometer.version>
@@ -2245,10 +2237,10 @@
         <hamcrest.version>3.0</hamcrest.version>
         <xmlunit.version>2.14.0</xmlunit.version>
         <httpclient.version>4.5.14</httpclient.version>
-        <httpclient5.version>5.6.4</httpclient5.version>
-        <jackson.version>2.22.3</jackson.version>
+        <httpclient5.version>5.6.6</httpclient5.version>
+        <jackson.version>2.23.1</jackson.version>
         <jackson3.version>3.2.3</jackson3.version>
-        <jackson.annotation.version>2.22</jackson.annotation.version>
+        <jackson.annotation.version>2.23</jackson.annotation.version>
         <javassist.version>3.33.0-GA</javassist.version>
         <jettison.version>1.5.7</jettison.version>
         <jboss.vfs.version>3.3.2.Final</jboss.vfs.version>
@@ -2267,8 +2259,7 @@
         <osgi.compendium.version>5.0.0</osgi.compendium.version>
         <osgi.service.cm.version>1.6.1</osgi.service.cm.version>
         <pax.exam.version>4.14.0</pax.exam.version>
-        <pax.exam.legacy.version>4.14.0</pax.exam.legacy.version>
-        <pax.web.version>0.8.1</pax.web.version>
+        <pax.web.version>8.0.38</pax.web.version>
         <pax.url.aether.version>2.7.1</pax.url.aether.version>
         <pax.logging.api.version>2.3.5</pax.logging.api.version>
         <reactive.streams.version>1.0.4</reactive.streams.version>

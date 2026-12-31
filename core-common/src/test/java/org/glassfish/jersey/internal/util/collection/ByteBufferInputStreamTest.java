@@ -29,7 +29,6 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import org.glassfish.jersey.internal.LocalizationMessages;
 
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.condition.EnabledOnJre;
 import org.junit.jupiter.api.condition.JRE;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -44,7 +43,6 @@ import static org.junit.jupiter.api.Assertions.fail;
  *
  * @author Marek Potociar
  */
-@EnabledOnJre(JRE.JAVA_17)
 public class ByteBufferInputStreamTest {
 
     @Test
