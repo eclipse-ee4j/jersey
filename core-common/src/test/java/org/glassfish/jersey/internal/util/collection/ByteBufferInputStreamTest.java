@@ -28,6 +28,9 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import org.glassfish.jersey.internal.LocalizationMessages;
 
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.condition.DisabledOnJre;
+import org.junit.jupiter.api.condition.JRE;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -272,7 +275,7 @@ public class ByteBufferInputStreamTest {
                     continue;
                 }
                 for (int p = 0; p < c; p++) {
-                    assertEquals((byte) (i & 0xFF), (byte) buffer[p], "At position: " + j);
+                    assertEquals((byte) (i & 0xFF), buffer[p], "At position: " + j);
                     if (++j % BUFFER_SIZE == 0) {
                         i++;
                         Thread.yield(); // Give the other thread a chance to run.
@@ -434,6 +437,7 @@ public class ByteBufferInputStreamTest {
      * @throws Exception in case of error.
      */
     @Test
+    @DisabledOnJre(value = JRE.JAVA_8, disabledReason = "ByteBuffer.clear is supported since Java 9")
     public void testAvailable() throws Exception {
         final int BUFFER_SIZE = 769;
         final ByteBufferInputStream bbis = new ByteBufferInputStream();
@@ -487,6 +491,7 @@ public class ByteBufferInputStreamTest {
      * @throws Exception in case of error.
      */
     @Test
+    @DisabledOnJre(value = JRE.JAVA_8, disabledReason = "ByteBuffer.flip is supported since Java 9")
     public void testCloseWithThrowable() throws Exception {
         final int BUFFER_SIZE = 769;
         ByteBuffer data = ByteBuffer.allocate(BUFFER_SIZE);

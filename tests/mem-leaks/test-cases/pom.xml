@@ -181,7 +181,7 @@
                             <configuration>
                                 <skip>${skip.tests}</skip>
                                 <scanIntervalSeconds>10</scanIntervalSeconds>
-                                <stopPort>9999</stopPort>
+                                <stopPort>${jersey.config.test.container.stop.port}</stopPort>
                                 <stopKey>STOP</stopKey>
                                 <contextPath>/${external.container.contextRoot}</contextPath>
                                 <jvmArgs>-Xms64m -Xmx${memleak.jetty.maxheap} -XX:PermSize=128m -XX:MaxPermSize=256m

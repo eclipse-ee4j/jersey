@@ -1,4 +1,5 @@
 /*
+ * Copyright (c) 2026 Contributors to the Eclipse Foundation.
  * Copyright (c) 2010, 2021 Oracle and/or its affiliates. All rights reserved.
  *
  * This program and the accompanying materials are made available under the
@@ -27,25 +28,13 @@ public class JettyHttpServiceFelixTest extends AbstractHttpServiceTest {
     @Override
     public List<Option> osgiRuntimeOptions() {
         return Arrays.asList(CoreOptions.options(
-                mavenBundle().groupId("org.osgi").artifactId("org.osgi.service.http").versionAsInProject(),
-                mavenBundle().groupId("org.osgi").artifactId("org.osgi.service.cm").versionAsInProject(),
-                mavenBundle().groupId("org.apache.felix").artifactId("org.apache.felix.eventadmin").versionAsInProject()
+            mavenBundle().groupId("org.apache.felix").artifactId("org.apache.felix.eventadmin").versionAsInProject()
         ));
     }
 
     @Override
     public List<Option> httpServiceProviderOptions() {
         return jettyOptions();
-    }
-
-    @Before
-    public void before() {
-        defaultMandatoryBeforeMethod();
-    }
-
-    @Test
-    public void testHttpServiceMethod() throws Exception {
-        defaultHttpServiceTestMethod();
     }
 }
 

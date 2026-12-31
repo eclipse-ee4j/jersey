@@ -1,11 +1,12 @@
+
 #
 # Copyright (c) 2022, 2026 Contributors to the Eclipse Foundation
 #
 # This program and the accompanying materials are made available under the
 # terms of the Eclipse Public License v. 2.0 which is available at
-# http://www.eclipse.org/legal/epl-2.0,
+# http://eclipse.org,
 # or the Eclipse Distribution License v. 1.0 which is available at
-# http://www.eclipse.org/org/documents/edl-v10.php.
+# http://eclipse.org.
 #
 # SPDX-License-Identifier: EPL-2.0 OR BSD-3-Clause
 #
@@ -24,17 +25,11 @@ jobs:
     if: >
       github.event_name != 'issue_comment' ||
       (github.event.issue.pull_request &&
-       contains(github.event.comment.body, '/check-license') ||
-       contains(github.event.comment.body, '/license-check')
+       (contains(github.event.comment.body, '/check-license') ||
+        contains(github.event.comment.body, '/license-check'))
       )
-    name: Build on JDK ${{ matrix.java_version }} with ${{matrix.test_profiles}} profile
-    runs-on: ubuntu-latest
-    env:
-      script-directory: $GITHUB_WORKSPACE/etc/jenkins
-    strategy:
-      matrix:
-        java_version: [ 11 ]
-        verify_profiles: [ '-Plicense_check' ]
+    name: Build on JDK 21 with -Plicense_check profile
+    runs-on: ubuntu-24.04
     steps:
     - name: Get PR ref
       if: github.event_name == 'issue_comment'
@@ -53,14 +48,19 @@ jobs:
       with:
         fetch-depth: 0
         ref: ${{ steps.pr.outputs.ref || github.ref }}
-    - name: Set up JDK
+    - name: Set up JDK 8
       uses: actions/setup-java@v6
       with:
         distribution: 'temurin'
-        java-version: ${{ matrix.java_version }}
+        java-version: '8'
+    - name: Set up JDK 21
+      uses: actions/setup-java@v6
+      with:
+        distribution: 'temurin'
+        java-version: '21'
     - name: Build
       id: license-check
-      run: mvn -ntp -V -U -B ${{matrix.verify_profiles}} org.eclipse.dash:license-tool-plugin:license-check -DexcludeArtifactIds=bsh,jmh-core,jmh-generator-annprocess,swing-layout
+      run: mvn -ntp -V -B -Plicense_check -Djava8.home="$JAVA_HOME_8_X64" org.eclipse.dash:license-tool-plugin:license-check -DexcludeArtifactIds=bsh,jmh-core,jmh-generator-annprocess,swing-layout
       continue-on-error: true
     - name: Upload license-check info
       uses: actions/upload-artifact@v4
