@@ -24,7 +24,7 @@ module org.glassfish.jersey.core.common {
     requires static java.desktop;
 
     // Filename-based auto-modules
-    requires static org.osgi.core;
+    requires static osgi.core;
     requires static osgi.resource.locator;
 
     exports org.glassfish.jersey;

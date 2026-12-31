@@ -1,4 +1,5 @@
 /*
+ * Copyright (c) 2026 Contributors to the Eclipse Foundation.
  * Copyright (c) 2010, 2023 Oracle and/or its affiliates. All rights reserved.
  *
  * This program and the accompanying materials are made available under the
@@ -10,11 +11,18 @@
 
 package org.glassfish.jersey.examples.helloworld.test;
 
+import jakarta.ws.rs.client.Client;
+import jakarta.ws.rs.client.ClientBuilder;
+import jakarta.ws.rs.client.Invocation;
+import jakarta.ws.rs.client.WebTarget;
+import jakarta.ws.rs.core.Response;
+import jakarta.ws.rs.core.UriBuilder;
+
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.net.URI;
 import java.nio.file.Files;
-import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.security.AccessController;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -27,22 +35,17 @@ import java.util.Set;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
+import java.util.logging.Level;
 import java.util.logging.Logger;
 
-import jakarta.ws.rs.client.Client;
-import jakarta.ws.rs.client.ClientBuilder;
-import jakarta.ws.rs.client.WebTarget;
-import jakarta.ws.rs.core.UriBuilder;
-
-import jakarta.inject.Inject;
-
-import org.glassfish.jersey.internal.util.JdkVersion;
 import org.glassfish.jersey.internal.util.PropertiesHelper;
-
+import org.junit.After;
+import org.junit.Before;
 import org.ops4j.pax.exam.Configuration;
 import org.ops4j.pax.exam.Option;
 import org.osgi.framework.Bundle;
 import org.osgi.framework.BundleContext;
+import org.osgi.framework.BundleException;
 import org.osgi.framework.ServiceReference;
 import org.osgi.service.condpermadmin.ConditionalPermissionAdmin;
 import org.osgi.service.condpermadmin.ConditionalPermissionInfo;
@@ -50,7 +53,9 @@ import org.osgi.service.condpermadmin.ConditionalPermissionUpdate;
 import org.osgi.service.event.Event;
 import org.osgi.service.event.EventConstants;
 import org.osgi.service.event.EventHandler;
+
 import static org.junit.Assert.assertNotNull;
+import static org.ops4j.pax.exam.CoreOptions.frameworkProperty;
 import static org.ops4j.pax.exam.CoreOptions.junitBundles;
 import static org.ops4j.pax.exam.CoreOptions.mavenBundle;
 import static org.ops4j.pax.exam.CoreOptions.options;
@@ -64,17 +69,8 @@ import static org.ops4j.pax.exam.CoreOptions.vmOption;
  */
 public abstract class AbstractWebAppTest {
 
-    @Inject
-    BundleContext bundleContext;
-    /**
-     * maximum waiting time for runtime initialization and Jersey deployment
-     */
+    /** maximum waiting time for runtime initialization and Jersey deployment */
     public static final long MAX_WAITING_SECONDS = 10L;
-    /**
-     * Latch for blocking the testing thread until the runtime is ready and
-     * Jersey deployed
-     */
-    final CountDownLatch countDownLatch = new CountDownLatch(1);
     private static final int port = getProperty("jersey.config.test.container.port", 8080);
     private static final String runtimePolicy = AccessController.doPrivileged(
             PropertiesHelper.getSystemProperty("runtime.policy"));
@@ -82,6 +78,11 @@ public abstract class AbstractWebAppTest {
     private static final String CONTEXT = "/helloworld";
     private static final URI baseUri = UriBuilder.fromUri("http://localhost").port(port).path(CONTEXT).build();
     private static final Logger LOGGER = Logger.getLogger(AbstractWebAppTest.class.getName());
+
+    @javax.inject.Inject
+    private BundleContext bundleContext;
+
+    private Client client;
 
     /**
      * Allow subclasses to define additional OSGi configuration - called after
@@ -91,105 +92,146 @@ public abstract class AbstractWebAppTest {
      */
     public abstract List<Option> osgiRuntimeOptions();
 
+
+    @Before
+    public void beforeEach() throws Exception {
+        updatePermissionsFromFile();
+        WebEventHandler eventHandler = WebEventHandler.register(bundleContext);
+        // log the list of bundles and result of the attempt to start
+        StringBuilder sb = new StringBuilder();
+        sb.append("-- Bundle list -- \n");
+        for (Bundle b : bundleContext.getBundles()) {
+            sb.append(String.format("%1$5s", "[" + b.getBundleId() + "]")).append(" ")
+                    .append(String.format("%1$-70s", b.getSymbolicName())).append(" | ")
+                    .append(String.format("%1$-20s", b.getVersion())).append(" |");
+            try {
+                b.start();
+                sb.append(" STARTED  | ");
+            } catch (BundleException e) {
+                sb.append(" *FAILED* | ").append(e.getMessage());
+            }
+            sb.append(b.getLocation()).append("\n");
+        }
+        sb.append("-- \n\n");
+        LOGGER.info(sb.toString());
+
+        final Bundle warBundle = lookupWarBundle();
+        warBundle.stop();
+        warBundle.start();
+
+        eventHandler.waitForStartup();
+        assertNotNull("Security Manager is not enabled!", System.getSecurityManager());
+        client = ClientBuilder.newClient();
+        LOGGER.info("Client is ready: " + client);
+
+        final WebTarget target = client.target(baseUri).path("webresources").path("helloworld");
+        final Invocation invocation = target.request().buildGet();
+        long deadline = System.currentTimeMillis() + TimeUnit.SECONDS.toMillis(MAX_WAITING_SECONDS);
+        while (System.currentTimeMillis() < deadline) {
+            try (Response response = invocation.invoke()) {
+                if (response.getStatus() != 404) {
+                    break;
+                }
+            } catch (Exception ignored) {
+                LOGGER.log(Level.INFO, "Ignoring exception", ignored);
+            }
+            Thread.sleep(100);
+        }
+    }
+
+    @After
+    public void closeClient() throws Exception {
+        if (client != null) {
+            client.close();
+        }
+    }
+
+
     /**
      * Generic OSGi options - defines which dependencies (bundles) should be
      * loaded into runtime
      */
     public List<Option> genericOsgiOptions() {
 
-        // uncomment for debugging using felix console (lookup gogo string in the commnented lines below)
-        String gogoVersion = "0.8.0";
-
-        @SuppressWarnings("RedundantStringToString")
         List<Option> options = Arrays.asList(options(
-                // vmOption("-Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=5005"),
-                // vmOption("-Djava.security.debug=scl"),
+            // vmOption("-Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=5005"),
+            // vmOption("-Djava.security.debug=scl"),
 
-                // uncomment for verbose class loading info
-                // vmOption("-verbose:class"),
-                getAddOpensForFelixFrameWorkSecurity(),
+            // uncomment for verbose class loading info
+            // vmOption("-verbose:class"),
+            getAddOpensForFelixFrameWorkSecurity(),
 
-                // bootDelegationPackage("org.glassfish.jersey.client.*"),
+            // bootDelegationPackage("org.glassfish.jersey.client.*"),
+            systemProperty("felix.policy").value(felixPolicy),
+            systemProperty("org.osgi.service.http.port").value(String.valueOf(port)),
+            systemProperty("org.osgi.framework.system.packages.extra").value("jakarta.annotation"),
+            systemProperty("jersey.config.test.container.port").value(String.valueOf(port)),
+            // systemProperty(BundleLocationProperty).value(bundleLocation),
 
-                systemProperty("java.security.manager").value(""),
-                systemProperty("felix.policy").value(felixPolicy),
-                systemProperty("java.security.policy").value(runtimePolicy),
-                systemProperty(org.osgi.framework.Constants.FRAMEWORK_SECURITY)
-                        .value(org.osgi.framework.Constants.FRAMEWORK_SECURITY_OSGI),
-                systemProperty("org.osgi.service.http.port").value(String.valueOf(port)),
-                systemProperty("org.osgi.framework.system.packages.extra").value("jakarta.annotation"),
-                systemProperty("jersey.config.test.container.port").value(String.valueOf(port)),
-                // systemProperty(BundleLocationProperty).value(bundleLocation),
+            // do not remove the following line
+            systemProperty("org.ops4j.pax.logging.DefaultServiceLog.level").value("INFO"),
 
-                // do not remove the following line
-                systemProperty("org.ops4j.pax.logging.DefaultServiceLog.level").value("FINEST"),
+            vmOption("--add-opens=java.base/java.net=ALL-UNNAMED"),
+            vmOption("-Djava.security.manager=allow"),
+            vmOption("-Djava.security.policy=" + runtimePolicy),
+            frameworkProperty("org.osgi.framework.security").value("osgi"),
 
-                JdkVersion.getJdkVersion().getMajor() > 16
-                    ? vmOption("--add-opens=java.base/java.net=ALL-UNNAMED")
-                    : null,
+            // uncomment the following 4 lines should you need to debug from th felix console
+            // mavenBundle().groupId("org.apache.felix").artifactId("org.apache.felix.gogo.runtime").version(gogoVersion),
+            // mavenBundle().groupId("org.apache.felix").artifactId("org.apache.felix.gogo.shell").version(gogoVersion),
+            // mavenBundle().groupId("org.apache.felix").artifactId("org.apache.felix.gogo.command").version(gogoVersion),
+            // mavenBundle().groupId("org.apache.felix").artifactId("org.apache.felix.shell.remote").versionAsInProject(),
+            mavenBundle("org.apache.felix", "org.apache.felix.framework.security").versionAsInProject(),
+//            mavenBundle("org.ops4j.pax.logging", "pax-logging-api").versionAsInProject(),
 
-                // uncomment the following 4 lines should you need to debug from th felix console
-                // mavenBundle().groupId("org.apache.felix").artifactId("org.apache.felix.gogo.runtime").version(gogoVersion),
-                // mavenBundle().groupId("org.apache.felix").artifactId("org.apache.felix.gogo.shell").version(gogoVersion),
-                // mavenBundle().groupId("org.apache.felix").artifactId("org.apache.felix.gogo.command").version(gogoVersion),
-                // mavenBundle().groupId("org.apache.felix").artifactId("org.apache.felix.shell.remote").versionAsInProject(),
-                mavenBundle("org.apache.felix", "org.apache.felix.framework.security").versionAsInProject(),
-                // uncomment for logging (do not remove the following two lines)
-                //                 mavenBundle("org.ops4j.pax.logging", "pax-logging-api", "1.4"),
-                //                 mavenBundle("org.ops4j.pax.logging", "pax-logging-service", "1.4"),
+            mavenBundle().groupId("jakarta.activation").artifactId("jakarta.activation-api").versionAsInProject(),
+            mavenBundle().groupId("jakarta.annotation").artifactId("jakarta.annotation-api").versionAsInProject(),
+            mavenBundle().groupId("jakarta.inject").artifactId("jakarta.inject-api").versionAsInProject(),
+            mavenBundle().groupId("jakarta.servlet").artifactId("jakarta.servlet-api").versionAsInProject(),
+            mavenBundle().groupId("jakarta.validation").artifactId("jakarta.validation-api").versionAsInProject(),
+            mavenBundle().groupId("jakarta.ws.rs").artifactId("jakarta.ws.rs-api").versionAsInProject(),
 
-                // jakarta.annotation must go first!
-                mavenBundle().groupId("jakarta.annotation").artifactId("jakarta.annotation-api").versionAsInProject(),
-                // pax exam dependencies
-                // mavenBundle("org.ops4j.pax.url", "pax-url-mvn"),
-                junitBundles(), // adds junit classes to the OSGi context
+            junitBundles(), // adds junit classes to the OSGi context
 
-                // HK2
-                mavenBundle().groupId("org.glassfish.hk2").artifactId("hk2-api").versionAsInProject(),
-                mavenBundle().groupId("org.glassfish.hk2").artifactId("osgi-resource-locator").versionAsInProject(),
-                mavenBundle().groupId("org.glassfish.hk2").artifactId("hk2-locator").versionAsInProject(),
-                mavenBundle().groupId("org.glassfish.hk2").artifactId("hk2-utils").versionAsInProject(),
-                mavenBundle().groupId("org.glassfish.hk2.external").artifactId("jakarta.inject").versionAsInProject(),
-                mavenBundle().groupId("org.glassfish.hk2.external").artifactId("aopalliance-repackaged").versionAsInProject(),
-                mavenBundle().groupId("org.javassist").artifactId("javassist").versionAsInProject(),
-                //JAXB-API
-                mavenBundle().groupId("jakarta.xml.bind").artifactId("jakarta.xml.bind-api").versionAsInProject(),
-                //SUN JAXB IMPL OSGI
-                mavenBundle().groupId("com.sun.xml.bind").artifactId("jaxb-osgi").versionAsInProject().versionAsInProject(),
-                getActivationBundle(),
-                systemPackage("com.sun.source.tree"),
-                systemPackage("com.sun.source.util"),
+            // HK2
+            mavenBundle().groupId("org.glassfish.hk2").artifactId("hk2-api").versionAsInProject(),
+            mavenBundle().groupId("org.glassfish.hk2").artifactId("osgi-resource-locator").versionAsInProject(),
+            mavenBundle().groupId("org.glassfish.hk2").artifactId("hk2-locator").versionAsInProject(),
+            mavenBundle().groupId("org.glassfish.hk2").artifactId("hk2-utils").versionAsInProject(),
+            mavenBundle().groupId("org.glassfish.hk2.external").artifactId("aopalliance-repackaged").versionAsInProject(),
+            mavenBundle().groupId("org.javassist").artifactId("javassist").versionAsInProject(),
+            //JAXB-API
+            mavenBundle().groupId("jakarta.xml.bind").artifactId("jakarta.xml.bind-api").versionAsInProject(),
+            //SUN JAXB IMPL OSGI
+            mavenBundle().groupId("com.sun.xml.bind").artifactId("jaxb-osgi").versionAsInProject().versionAsInProject(),
+            systemPackage("com.sun.source.tree"),
+            systemPackage("com.sun.source.util"),
 
-                // validation - required by jersey-container-servlet-core
-                mavenBundle().groupId("jakarta.validation").artifactId("jakarta.validation-api").versionAsInProject(),
-                // Jersey bundles
-                mavenBundle().groupId("org.glassfish.jersey.core").artifactId("jersey-common").versionAsInProject(),
-                mavenBundle().groupId("org.glassfish.jersey.core").artifactId("jersey-server").versionAsInProject(),
-                mavenBundle().groupId("org.glassfish.jersey.core").artifactId("jersey-client").versionAsInProject(),
-                mavenBundle().groupId("org.glassfish.jersey.containers").artifactId("jersey-container-servlet-core")
-                        .versionAsInProject(),
-                mavenBundle().groupId("org.glassfish.jersey.inject").artifactId("jersey-hk2").versionAsInProject(),
+            // Jersey bundles
+            mavenBundle().groupId("org.glassfish.jersey.core").artifactId("jersey-common").versionAsInProject(),
+            mavenBundle().groupId("org.glassfish.jersey.core").artifactId("jersey-server").versionAsInProject(),
+            mavenBundle().groupId("org.glassfish.jersey.core").artifactId("jersey-client").versionAsInProject(),
+            mavenBundle().groupId("org.glassfish.jersey.containers").artifactId("jersey-container-servlet")
+                    .versionAsInProject(),
+            mavenBundle().groupId("org.glassfish.jersey.inject").artifactId("jersey-hk2").versionAsInProject(),
 
-                // JAX-RS API
-                mavenBundle().groupId("jakarta.ws.rs").artifactId("jakarta.ws.rs-api").versionAsInProject(),
-
-                // Those two bundles have different (unique) maven coordinates, but represent the same OSGi bundle in two
-                // different versions.
-                // (see the maven bundle plugin configuration in each of the two pom.xml files
-                // Both bundles are explicitly loaded here to ensure, that both co-exist within the OSGi runtime;
-                mavenBundle().groupId("org.glassfish.jersey.examples.osgi-helloworld-webapp")
-                             .artifactId("additional-bundle").versionAsInProject(),
-                // The alternate-version-bundle contains the same resource in the same package
-                // (org.glassfish.jersey.examples.osgi.helloworld.additional.resource.AdditionalResource),
-                // mapped to the same URI (/additional), but returning a different string as a response.
-                // ---> if the test passes, it ensures, that Jersey sees/uses the correct version of the bundle
-                mavenBundle().groupId("org.glassfish.jersey.examples.osgi-helloworld-webapp")
-                             .artifactId("alternate-version-bundle").versionAsInProject(),
-                mavenBundle().groupId("org.glassfish.jersey.examples.osgi-helloworld-webapp")
-                             .artifactId("war-bundle").type("war").versionAsInProject()
-                // uncomment for debugging
-                // vmOption( "-Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=5005" )
-                ));
+            // Those two bundles have different (unique) maven coordinates, but represent the same OSGi bundle in two
+            // different versions.
+            // (see the maven bundle plugin configuration in each of the two pom.xml files
+            // Both bundles are explicitly loaded here to ensure, that both co-exist within the OSGi runtime;
+            mavenBundle().groupId("org.glassfish.jersey.examples.osgi-helloworld-webapp")
+                         .artifactId("additional-bundle").versionAsInProject(),
+            // The alternate-version-bundle contains the same resource in the same package
+            // (org.glassfish.jersey.examples.osgi.helloworld.additional.resource.AdditionalResource),
+            // mapped to the same URI (/additional), but returning a different string as a response.
+            // ---> if the test passes, it ensures, that Jersey sees/uses the correct version of the bundle
+            mavenBundle().groupId("org.glassfish.jersey.examples.osgi-helloworld-webapp")
+                         .artifactId("alternate-version-bundle").versionAsInProject(),
+            mavenBundle().groupId("org.glassfish.jersey.examples.osgi-helloworld-webapp")
+                         .artifactId("war-bundle").type("war").versionAsInProject()
+            // uncomment for debugging
+            // vmOption( "-Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=5005" )
+        ));
 
         final String localRepository = AccessController.doPrivileged(PropertiesHelper.getSystemProperty("localRepository"));
         if (localRepository != null) {
@@ -200,35 +242,40 @@ public abstract class AbstractWebAppTest {
         return options;
     }
 
-    private static Option getActivationBundle() {
-        return JdkVersion.getJdkVersion().getMajor() > 8
-                ? mavenBundle().groupId("com.sun.activation").artifactId("jakarta.activation").versionAsInProject()
-                : null;
-    }
 
     private static Option getAddOpensForFelixFrameWorkSecurity() {
-        return JdkVersion.getJdkVersion().getMajor() > 8
-                ? vmOption("--add-opens=java.base/jdk.internal.loader=ALL-UNNAMED")
-                : null;
+        return vmOption("--add-opens=java.base/jdk.internal.loader=ALL-UNNAMED");
     }
 
     public List<Option> jettyOptions() {
         return Arrays.asList(options(
-                mavenBundle().groupId("org.ops4j.pax.web").artifactId("pax-web-jetty-bundle").versionAsInProject(),
-                mavenBundle().groupId("org.ops4j.pax.web").artifactId("pax-web-extender-war").versionAsInProject()));
+            mavenBundle().groupId("org.ow2.asm").artifactId("asm").versionAsInProject(),
+            mavenBundle().groupId("org.ow2.asm").artifactId("asm-tree").versionAsInProject(),
+            mavenBundle().groupId("org.ow2.asm").artifactId("asm-commons").versionAsInProject(),
+            mavenBundle().groupId("org.ow2.asm").artifactId("asm-analysis").versionAsInProject(),
+            mavenBundle().groupId("org.ow2.asm").artifactId("asm-util").versionAsInProject(),
+            mavenBundle().groupId("org.apache.aries.spifly").artifactId("org.apache.aries.spifly.dynamic.bundle")
+                .versionAsInProject(),
+            mavenBundle().groupId("org.apache.felix").artifactId("org.apache.felix.configadmin").versionAsInProject(),
+            mavenBundle().groupId("org.slf4j").artifactId("slf4j-jdk14").versionAsInProject(),
+            mavenBundle().groupId("org.slf4j").artifactId("slf4j-api").versionAsInProject(),
+            mavenBundle().groupId("org.ops4j.pax.web").artifactId("pax-web-api").versionAsInProject(),
+            mavenBundle().groupId("org.ops4j.pax.web").artifactId("pax-web-spi").versionAsInProject(),
+            mavenBundle().groupId("org.ops4j.pax.web").artifactId("pax-web-jetty-bundle").versionAsInProject(),
+            mavenBundle().groupId("org.ops4j.pax.web").artifactId("pax-web-tomcat-common").versionAsInProject(),
+            mavenBundle().groupId("org.ops4j.pax.web").artifactId("pax-web-extender-war").versionAsInProject()
+        ));
     }
 
     private void updatePermissionsFromFile() throws IOException {
-
-        final ServiceReference cpaRef = bundleContext.getServiceReference(ConditionalPermissionAdmin.class.getName());
+        final ServiceReference<ConditionalPermissionAdmin> cpaRef = bundleContext
+            .getServiceReference(ConditionalPermissionAdmin.class);
         final ConditionalPermissionAdmin conditionalPermissionAdmin = (ConditionalPermissionAdmin) bundleContext
                 .getService(cpaRef);
         final ConditionalPermissionUpdate permissionUpdate = conditionalPermissionAdmin.newConditionalPermissionUpdate();
-        final List conditionalPermissionInfos = permissionUpdate.getConditionalPermissionInfos();
+        final List<ConditionalPermissionInfo> conditionalPermissionInfos = permissionUpdate.getConditionalPermissionInfos();
 
-        try {
-
-            final BufferedReader reader = Files.newBufferedReader(Path.of(felixPolicy));
+        try (BufferedReader reader = Files.newBufferedReader(Paths.get(felixPolicy))) {
             String line;
             final Set<String> cpiNames = new HashSet<String>();
 
@@ -243,43 +290,43 @@ public abstract class AbstractWebAppTest {
                     conditionalPermissionInfos.add(cpi);
                 }
             }
-            reader.close();
             permissionUpdate.commit();
-
         } finally {
             bundleContext.ungetService(cpaRef);
         }
     }
 
-    /**
-     * After the war bundle is loaded and initialized, it sends custom OSGi
-     * event "jersey/test/DEPLOYED"; This class handles the event (releases the
-     * waiting lock)
-     */
-    @SuppressWarnings("UnusedDeclaration")
-    public class WebEventHandler implements EventHandler {
+    private static class WebEventHandler implements EventHandler {
+        /** Latch for blocking the testing thread until the runtime is ready and Jersey deployed */
+        private final CountDownLatch countDownLatch = new CountDownLatch(1);
 
         @Override
         public void handleEvent(Event event) {
             countDownLatch.countDown();
         }
 
-        public WebEventHandler(String handlerName) {
-            this.handlerName = handlerName;
+        void waitForStartup() throws Exception {
+            LOGGER.info("Waiting for deployment events with timeout " + MAX_WAITING_SECONDS + " seconds...");
+            if (!countDownLatch.await(MAX_WAITING_SECONDS, TimeUnit.SECONDS)) {
+                throw new TimeoutException(
+                    "Deployemnt events did not arrive in " + MAX_WAITING_SECONDS + " seconds. Waiting timed out.");
+            }
+            LOGGER.info("Deployment events successfuly detected!");
         }
-        private final String handlerName;
 
-        protected String getHandlerName() {
-            return handlerName;
+        static WebEventHandler register(BundleContext bundleContext) {
+            LOGGER.fine("Registering event handler for deployment events");
+            Dictionary<String, String[]> dictionary = new Hashtable<>();
+            dictionary.put(EventConstants.EVENT_TOPIC, new String[] {"jersey/test/DEPLOYED"});
+            WebEventHandler eventHandler = new WebEventHandler();
+            bundleContext.registerService(EventHandler.class, eventHandler, dictionary);
+            return eventHandler;
         }
     }
 
     /**
      * Configuration method called by pax-exam framework
-     *
-     * @return
      */
-    @SuppressWarnings("UnusedDeclaration")
     @Configuration
     public Option[] configuration() {
         List<Option> options = new LinkedList<Option>();
@@ -291,45 +338,8 @@ public abstract class AbstractWebAppTest {
         return options.toArray(new Option[options.size()]);
     }
 
-    /**
-     * Registers the event handler for custom jersey/test/DEPLOYED event
-     */
-    public void defaultMandatoryBeforeMethod() throws Exception {
-        bundleContext.registerService(EventHandler.class.getName(),
-                new WebEventHandler("Deploy Handler"), getHandlerServiceProperties("jersey/test/DEPLOYED"));
-
-        assertNotNull(System.getSecurityManager());
-
-        updatePermissionsFromFile();
-    }
-
-    /**
-     * The test method itself - installs the war-bundle and sends two testing
-     * requests
-     *
-     * @throws Exception
-     */
     public WebTarget webAppTestTarget(String appRoot) throws Exception {
-
-        LOGGER.info(bundleList());
-
-        // restart war bundle...
-        final Bundle warBundle = lookupWarBundle();
-        warBundle.stop();
-        warBundle.start();
-
-        // and wait until it's ready
-        LOGGER.fine("Waiting for jersey/test/DEPLOYED event with timeout " + MAX_WAITING_SECONDS + " seconds...");
-        if (!countDownLatch.await(MAX_WAITING_SECONDS, TimeUnit.SECONDS)) {
-            throw new TimeoutException("The event jersey/test/DEPLOYED did not arrive in "
-                    + MAX_WAITING_SECONDS
-                    + " seconds. Waiting timed out.");
-        }
-        final Client c = ClientBuilder.newClient();
-
-        // server should be listening now and everything should be initialized
-        return c.target(baseUri + appRoot);
-
+        return client.target(baseUri).path(appRoot);
     }
 
     private Bundle lookupWarBundle() {
@@ -342,11 +352,11 @@ public abstract class AbstractWebAppTest {
     }
 
     private static int getProperty(final String varName, int defaultValue) {
-        if (null == varName) {
+        if (varName == null) {
             return defaultValue;
         }
         String varValue = AccessController.doPrivileged(PropertiesHelper.getSystemProperty(varName));
-        if (null != varValue) {
+        if (varValue != null) {
             try {
                 return Integer.parseInt(varValue);
             } catch (NumberFormatException e) {
@@ -354,39 +364,5 @@ public abstract class AbstractWebAppTest {
             }
         }
         return defaultValue;
-    }
-
-    @SuppressWarnings({"UseOfObsoleteCollectionType", "unchecked"})
-    private Dictionary getHandlerServiceProperties(String... topics) {
-        Dictionary result = new Hashtable();
-        result.put(EventConstants.EVENT_TOPIC, topics);
-        return result;
-    }
-
-    private String bundleList() {
-        StringBuilder sb = new StringBuilder();
-        sb.append("-- Bundle list -- \n");
-        for (Bundle b : bundleContext.getBundles()) {
-            sb.append(String.format("%1$5s", "[" + b.getBundleId() + "]")).append(" ")
-                    .append(String.format("%1$-70s", b.getSymbolicName())).append(" | ")
-                    .append(String.format("%1$-20s", b.getVersion())).append(" |");
-            sb.append(stateString(b)).append(" |");
-            sb.append(b.getLocation()).append("\n");
-        }
-        sb.append("-- \n\n");
-        return sb.toString();
-    }
-
-    private String stateString(Bundle b) {
-        switch (b.getState()) {
-            case Bundle.ACTIVE:
-                return "ACTIVE";
-            case Bundle.INSTALLED:
-                return "INSTALLED";
-            case Bundle.RESOLVED:
-                return "RESOLVED";
-            default:
-                return "???";
-        }
     }
 }

@@ -104,7 +104,7 @@ org.objectweb.asm Version 9.10.1
 * License: Modified BSD (https://asm.ow2.io/license.html)
 * Copyright (c) 2000-2011 INRIA, France Telecom. All rights reserved.
 
-org.osgi.core version 6.0.0
+osgi.core version 8.0.0
 * License: Apache License, 2.0
 * Copyright (c) OSGi Alliance (2005, 2008). All Rights Reserved.
 
