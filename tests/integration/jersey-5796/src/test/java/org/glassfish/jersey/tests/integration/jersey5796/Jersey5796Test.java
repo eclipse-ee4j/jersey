@@ -1,4 +1,5 @@
 /*
+ * Copyright (c) 2026 Contributors to the Eclipse Foundation.
  * Copyright (c) 2025 Oracle and/or its affiliates. All rights reserved.
  *
  * This program and the accompanying materials are made available under the
@@ -16,8 +17,7 @@
 
 package org.glassfish.jersey.tests.integration.jersey5796;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-
+import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
 
 import jakarta.ws.rs.GET;
@@ -35,6 +35,9 @@ import org.glassfish.jersey.server.ChunkedOutput;
 import org.glassfish.jersey.server.ResourceConfig;
 import org.glassfish.jersey.test.JerseyTest;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.Timeout;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 
 public class Jersey5796Test extends JerseyTest {
@@ -47,6 +50,7 @@ public class Jersey5796Test extends JerseyTest {
     }
 
     @Test
+    @Timeout(value = 30, unit = TimeUnit.SECONDS)
     public void testMemoryLeak() throws Exception {
         ClientRuntimeCloseVerifier.closedClientRuntime = new AtomicInteger(0);
         Client client = ClientBuilder.newClient(new ClientConfig(ClientRuntimeCloseVerifier.class));

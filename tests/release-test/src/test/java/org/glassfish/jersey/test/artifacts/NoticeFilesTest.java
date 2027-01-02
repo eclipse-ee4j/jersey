@@ -173,7 +173,7 @@ public class NoticeFilesTest {
     private List<NoticeDependencyVersionPair> mainExpectedDependencies() {
         final List<NoticeDependencyVersionPair> dependencyPairs = new LinkedList<>();
         dependencyPairs.add(new NoticeDependencyVersionPair("org.objectweb.asm", "${asm.version}"));
-        dependencyPairs.add(new NoticeDependencyVersionPair("org.osgi.core", "${osgi.version}"));
+        dependencyPairs.add(new NoticeDependencyVersionPair("osgi.core", "${osgi.version}"));
         dependencyPairs.add(new NoticeDependencyVersionPair("Jackson JAX-RS Providers", "${jackson.version}"));
         dependencyPairs.add(new NoticeDependencyVersionPair("Javassist", "${javassist.version}"));
         dependencyPairs.add(new NoticeDependencyVersionPair("Hibernate Validator CDI", "${validation.impl.version}"));

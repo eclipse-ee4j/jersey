@@ -278,7 +278,6 @@
                                         <version>3.9.16</version>
                                     </requireMavenVersion>
                                     <requireJavaVersion>
-                                        <!-- We build parts using virtual threads -->
                                         <version>[${java.version.min},)</version>
                                     </requireJavaVersion>
                                     <dependencyConvergence/>
@@ -614,8 +613,8 @@
                     <artifactId>maven-checkstyle-plugin</artifactId>
                     <version>${checkstyle.mvn.plugin.version}</version>
                     <configuration>
-                        <configLocation>etc/config/checkstyle.xml</configLocation>
-                        <suppressionsLocation>etc/config/checkstyle-suppressions.xml</suppressionsLocation>
+                        <configLocation>${maven.multiModuleProjectDirectory}/etc/config/checkstyle.xml</configLocation>
+                        <suppressionsLocation>${maven.multiModuleProjectDirectory}/etc/config/checkstyle-suppressions.xml</suppressionsLocation>
                         <outputFile>${project.build.directory}/checkstyle/checkstyle-result.xml</outputFile>
                         <excludes>**/module-info.java</excludes>
                     </configuration>
@@ -624,13 +623,6 @@
                             <groupId>com.puppycrawl.tools</groupId>
                             <artifactId>checkstyle</artifactId>
                             <version>${checkstyle.version}</version>
-                            <exclusions>
-                                <!-- MCHECKSTYLE-156 -->
-                                <exclusion>
-                                    <groupId>com.sun</groupId>
-                                    <artifactId>tools</artifactId>
-                                </exclusion>
-                            </exclusions>
                         </dependency>
                     </dependencies>
                 </plugin>
@@ -773,6 +765,16 @@
                 </plugin>
                 <plugin>
                     <groupId>org.codehaus.mojo</groupId>
+                    <artifactId>flatten-maven-plugin</artifactId>
+                    <version>1.10.1</version>
+                    <configuration>
+                        <updatePomFile>true</updatePomFile>
+                        <flattenMode>resolveCiFriendliesOnly</flattenMode>
+                        <flattenedPomFilename>${project.build.directory}/flattenedPom.xml</flattenedPomFilename>
+                    </configuration>
+                </plugin>
+                <plugin>
+                    <groupId>org.codehaus.mojo</groupId>
                     <artifactId>versions-maven-plugin</artifactId>
                     <version>2.22.0</version>
                     <executions>
@@ -843,11 +845,6 @@
             <plugin>
                 <groupId>org.codehaus.mojo</groupId>
                 <artifactId>flatten-maven-plugin</artifactId>
-                <version>1.8.0</version>
-                <configuration>
-                    <updatePomFile>true</updatePomFile>
-                    <flattenMode>resolveCiFriendliesOnly</flattenMode>
-                </configuration>
                 <executions>
                     <execution>
                         <id>flatten.clean</id>
@@ -934,7 +931,7 @@
                             <goal>check</goal>
                         </goals>
                         <configuration>
-                            <configLocation>etc/config/checkstyle-verify.xml</configLocation>
+                            <configLocation>${maven.multiModuleProjectDirectory}/etc/config/checkstyle-verify.xml</configLocation>
                             <consoleOutput>true</consoleOutput>
                             <failOnViolation>true</failOnViolation>
                             <includeTestSourceDirectory>true</includeTestSourceDirectory>
@@ -1069,8 +1066,6 @@
         <profile>
             <id>oss-release</id>
             <properties>
-                <!-- 17+ Can be used for testing, 21+ for releases -->
-                <java.version.min>21</java.version.min>
                 <release.projectName>Eclipse Jersey</release.projectName>
                 <release.autoPublish>false</release.autoPublish>
                 <release.waitUntil>published</release.waitUntil>
@@ -1864,14 +1859,8 @@
 
             <dependency>
                 <groupId>org.osgi</groupId>
-                <artifactId>org.osgi.core</artifactId>
+                <artifactId>osgi.core</artifactId>
                 <version>${osgi.version}</version>
-                <scope>provided</scope>
-            </dependency>
-            <dependency>
-                <groupId>org.osgi</groupId>
-                <artifactId>org.osgi.compendium</artifactId>
-                <version>${osgi.compendium.version}</version>
                 <scope>provided</scope>
             </dependency>
             <dependency>
@@ -1926,16 +1915,6 @@
                 <version>${validation.impl.version}</version>
             </dependency>
 
-            <dependency>
-                <groupId>org.ops4j.pax.web</groupId>
-                <artifactId>pax-web-jetty-bundle</artifactId>
-                <version>${pax.web.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.ops4j.pax.web</groupId>
-                <artifactId>pax-web-extender-war</artifactId>
-                <version>${pax.web.version}</version>
-            </dependency>
             <dependency>
                 <groupId>org.openjdk.jmh</groupId>
                 <artifactId>jmh-core</artifactId>
@@ -2013,7 +1992,49 @@
                 <version>${pax.exam.version}</version>
                 <scope>test</scope>
             </dependency>
-
+            <dependency>
+                <groupId>org.ops4j.pax.exam</groupId>
+                <artifactId>pax-exam-servlet-bridge</artifactId>
+                <version>${pax.exam.version}</version>
+                <scope>test</scope>
+            </dependency>
+            <dependency>
+                <groupId>org.ops4j.pax.logging</groupId>
+                <artifactId>pax-logging-api</artifactId>
+                <version>${pax.logging.api.version}</version>
+                <scope>test</scope>
+            </dependency>
+            <dependency>
+                <groupId>org.ops4j.pax.web</groupId>
+                <artifactId>pax-web-jetty-bundle</artifactId>
+                <version>${pax.web.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.ops4j.pax.web</groupId>
+                <artifactId>pax-web-jetty</artifactId>
+                <version>${pax.web.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.ops4j.pax.web</groupId>
+                <artifactId>pax-web-tomcat-common</artifactId>
+                <version>${pax.web.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.ops4j.pax.web</groupId>
+                <artifactId>pax-web-extender-war</artifactId>
+                <version>${pax.web.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.ops4j.pax.web</groupId>
+                <artifactId>pax-web-extender-whiteboard</artifactId>
+                <version>${pax.web.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.ops4j.pax.web</groupId>
+                <artifactId>pax-web-api</artifactId>
+                <version>${pax.web.version}</version>
+                <scope>provided</scope>
+            </dependency>
             <dependency>
                 <groupId>org.junit</groupId>
                 <artifactId>junit-bom</artifactId>
@@ -2090,14 +2111,18 @@
                 <version>${felix.framework.version}</version>
                 <scope>test</scope>
             </dependency>
-
+            <dependency>
+                <groupId>org.apache.felix</groupId>
+                <artifactId>org.apache.felix.configadmin</artifactId>
+                <version>${felix.configadmin.version}</version>
+                <scope>test</scope>
+            </dependency>
             <dependency>
                 <groupId>org.apache.felix</groupId>
                 <artifactId>org.apache.felix.eventadmin</artifactId>
                 <version>${felix.eventadmin.version}</version>
                 <scope>test</scope>
             </dependency>
-
             <dependency>
                 <groupId>org.apache.felix</groupId>
                 <artifactId>org.apache.felix.framework.security</artifactId>
@@ -2139,8 +2164,8 @@
 
     <properties>
         <revision>4.0.99-SNAPSHOT</revision>
-        <!-- 17+ Can be used for testing, 21+ for releases -->
-        <java.version.min>17</java.version.min>
+        <!-- We have code specific sources for 21 and older -->
+        <java.version.min>21</java.version.min>
         <archetype.mvn.plugin.version>3.4.0</archetype.mvn.plugin.version>
 
         <findbugs.skip>false</findbugs.skip>
@@ -2180,7 +2205,7 @@
         <!-- Used by Jenkins to compile with 21 but test with 17 too -->
         <skipCompileMain>false</skipCompileMain>
 
-        <cyclonedx.mvn.plugin.version>2.8.1</cyclonedx.mvn.plugin.version>
+        <cyclonedx.mvn.plugin.version>2.9.3</cyclonedx.mvn.plugin.version>
         <dependency.mvn.plugin.version>3.8.1</dependency.mvn.plugin.version>
         <deploy.mvn.plugin.version>3.1.4</deploy.mvn.plugin.version>
         <ear.mvn.plugin.version>3.4.0</ear.mvn.plugin.version>
@@ -2216,6 +2241,7 @@
         <commons.codec.version>1.18.0</commons.codec.version>
         <commons.logging.version>1.4.0</commons.logging.version>
         <fasterxml.classmate.version>1.7.3</fasterxml.classmate.version>
+        <felix.configadmin.version>1.10.0</felix.configadmin.version>
         <felix.eventadmin.version>1.6.4</felix.eventadmin.version>
         <felix.framework.security.version>2.8.4</felix.framework.security.version>
         <felix.framework.version>7.0.5</felix.framework.version>
@@ -2225,7 +2251,7 @@
         <gson.version>2.14.0</gson.version>
 
         <jaeger.version>1.8.1</jaeger.version>
-        <org.codehaus.gmavenplus.version>4.3.1</org.codehaus.gmavenplus.version>
+        <org.codehaus.gmavenplus.version>5.1.0</org.codehaus.gmavenplus.version>
 
         <!-- micrometer -->
         <micrometer.version>1.17.1</micrometer.version>
@@ -2246,10 +2272,10 @@
         <hamcrest.version>3.0</hamcrest.version>
         <xmlunit.version>2.14.0</xmlunit.version>
         <httpclient.version>4.5.14</httpclient.version>
-        <httpclient5.version>5.6.4</httpclient5.version>
-        <jackson.version>2.22.3</jackson.version>
+        <httpclient5.version>5.6.6</httpclient5.version>
+        <jackson.version>2.23.1</jackson.version>
         <jackson3.version>3.2.3</jackson3.version>
-        <jackson.annotation.version>2.22</jackson.annotation.version>
+        <jackson.annotation.version>2.23</jackson.annotation.version>
         <javassist.version>3.33.0-GA</javassist.version>
         <jettison.version>1.5.7</jettison.version>
         <jboss.vfs.version>3.3.2.Final</jboss.vfs.version>
@@ -2263,13 +2289,11 @@
         <mustache.version>0.9.14</mustache.version>
         <netty.version>4.2.18.Final</netty.version>
         <opentracing.version>0.33.0</opentracing.version>
-        <osgi.version>6.0.0</osgi.version>
+        <osgi.version>8.0.0</osgi.version>
         <osgi.framework.version>1.10.0</osgi.framework.version>
-        <osgi.compendium.version>5.0.0</osgi.compendium.version>
         <osgi.service.cm.version>1.6.1</osgi.service.cm.version>
         <pax.exam.version>4.14.0</pax.exam.version>
-        <pax.exam.legacy.version>4.14.0</pax.exam.legacy.version>
-        <pax.web.version>0.8.1</pax.web.version>
+        <pax.web.version>11.1.4</pax.web.version>
         <pax.url.aether.version>2.7.1</pax.url.aether.version>
         <pax.logging.api.version>2.3.5</pax.logging.api.version>
         <reactive.streams.version>1.0.4</reactive.streams.version>

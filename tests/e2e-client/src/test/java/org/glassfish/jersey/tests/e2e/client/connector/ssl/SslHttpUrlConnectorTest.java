@@ -1,4 +1,5 @@
 /*
+ * Copyright (c) 2026 Contributors to the Eclipse Foundation.
  * Copyright (c) 2015, 2024 Oracle and/or its affiliates. All rights reserved.
  *
  * This program and the accompanying materials are made available under the
@@ -16,6 +17,10 @@
 
 package org.glassfish.jersey.tests.e2e.client.connector.ssl;
 
+import jakarta.ws.rs.client.Client;
+import jakarta.ws.rs.client.ClientBuilder;
+import jakarta.ws.rs.core.Response;
+
 import java.io.IOException;
 import java.io.PrintWriter;
 import java.io.StringWriter;
@@ -30,10 +35,6 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
 
-import jakarta.ws.rs.client.Client;
-import jakarta.ws.rs.client.ClientBuilder;
-import jakarta.ws.rs.core.Response;
-
 import javax.net.ssl.HttpsURLConnection;
 import javax.net.ssl.SSLContext;
 import javax.net.ssl.SSLSocketFactory;
@@ -44,13 +45,13 @@ import org.glassfish.jersey.client.HttpUrlConnectorProvider;
 import org.glassfish.jersey.client.authentication.HttpAuthenticationFeature;
 import org.glassfish.jersey.client.spi.ConnectorProvider;
 import org.glassfish.jersey.logging.LoggingFeature;
-
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assumptions.assumeFalse;
 
 /**
  * Test custom socket factory in HttpUrlConnection using SSL
@@ -80,16 +81,17 @@ public class SslHttpUrlConnectorTest extends AbstractConnectorServerTest {
                             }
                         }));
 
-        final Client client = ClientBuilder.newBuilder()
+        try (Client client = ClientBuilder.newBuilder()
                 .withConfig(cc)
                 .sslContext(sslContext)
                 .register(HttpAuthenticationFeature.basic("user", "password"))
                 .register(LoggingFeature.class)
-                .build();
-
-        final Response response = client.target(Server.BASE_URI).path("/").request().get();
-        assertEquals(200, response.getStatus());
-        assertTrue(socketFactory.isVisited());
+                .build()) {
+            try (Response response = client.target(Server.BASE_URI).path("/").request().get()) {
+                assertEquals(200, response.getStatus());
+                assertTrue(socketFactory.isVisited());
+            }
+        }
     }
 
     /**
@@ -100,44 +102,40 @@ public class SslHttpUrlConnectorTest extends AbstractConnectorServerTest {
     @ParameterizedTest
     @MethodSource("testData")
     public void testConcurrentRequestsWithCustomSSLContext(ConnectorProvider connectorProvider) throws Exception {
-        if (HttpUrlConnectorProvider.class.isInstance(connectorProvider)
-                || (Apache5ConnectorProvider.class.isInstance(connectorProvider))) {
-            return;
-        }
+        assumeFalse(connectorProvider instanceof Apache5ConnectorProvider,
+            () -> connectorProvider + " doesn't pass this test.");
         final SSLContext sslContext = getSslContext();
 
-        final ClientConfig cc = new ClientConfig().connectorProvider(connectorProvider);
-        final Client client = ClientBuilder.newBuilder()
-            .withConfig(cc)
+        int numThreads = 10;
+        ExecutorService service = Executors.newFixedThreadPool(numThreads);
+        List<Exception> exceptions = new CopyOnWriteArrayList<>();
+        try (Client client = ClientBuilder.newBuilder()
+            .withConfig(new ClientConfig().connectorProvider(connectorProvider))
             .sslContext(sslContext)
             .register(HttpAuthenticationFeature.basic("user", "password"))
             .register(LoggingFeature.class)
-            .build();
+            .build()) {
 
-        int numThreads = 5;
-        CyclicBarrier barrier = new CyclicBarrier(numThreads);
-        ExecutorService service = Executors.newFixedThreadPool(numThreads);
-        List<Exception> exceptions = new CopyOnWriteArrayList<>();
-
-        for (int i = 0; i < numThreads; i++) {
-            service.submit(() -> {
-                try {
-                    barrier.await(1, TimeUnit.MINUTES);
-                    for (int call = 0; call < 10; call++) {
-                        final Response response = client.target(Server.BASE_URI).path("/").request().get();
-                        assertEquals(200, response.getStatus());
+            CyclicBarrier barrier = new CyclicBarrier(numThreads);
+            for (int i = 0; i < numThreads; i++) {
+                service.submit(() -> {
+                    try {
+                        barrier.await(5, TimeUnit.SECONDS);
+                        for (int call = 0; call < 10; call++) {
+                            final Response response = client.target(Server.BASE_URI).path("/").request().get();
+                            assertEquals(200, response.getStatus());
+                        }
+                    } catch (Exception ex) {
+                        exceptions.add(ex);
                     }
-                } catch (Exception ex) {
-                    exceptions.add(ex);
-                }
-            });
+                });
+            }
+            service.shutdown();
+            assertTrue(service.awaitTermination(15, TimeUnit.SECONDS), "Requests did not finish in time.");
+            assertTrue(exceptions.isEmpty(), toString(exceptions));
+        } finally {
+            service.shutdownNow();
         }
-
-        service.shutdown();
-
-        assertTrue(service.awaitTermination(1, TimeUnit.MINUTES));
-
-        assertTrue(exceptions.isEmpty(), toString(exceptions));
     }
 
     private String toString(List<Exception> exceptions) {

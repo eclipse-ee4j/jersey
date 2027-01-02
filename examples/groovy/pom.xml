@@ -136,7 +136,7 @@
                             <goal>groovydoc</goal>
                         </goals>
                         <configuration>
-                            <targetBytecode>11</targetBytecode>
+                            <targetBytecode>17</targetBytecode>
                         </configuration>
                     </execution>
                 </executions>

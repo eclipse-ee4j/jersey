@@ -62,12 +62,6 @@
             <groupId>org.ops4j.pax.exam</groupId>
             <artifactId>pax-exam-junit4</artifactId>
             <scope>test</scope>
-            <exclusions>
-                <exclusion>
-                    <groupId>commons-logging</groupId>
-                    <artifactId>commons-logging</artifactId>
-                </exclusion>
-            </exclusions>
         </dependency>
         <dependency>
             <groupId>org.ops4j.pax.exam</groupId>
@@ -82,8 +76,14 @@
         <dependency>
             <groupId>org.ops4j.pax.tinybundles</groupId>
             <artifactId>tinybundles</artifactId>
+            <version>4.0.1</version>
             <scope>test</scope>
-            <version>2.0.0</version>
+        </dependency>
+        <dependency>
+            <groupId>biz.aQute.bnd</groupId>
+            <artifactId>biz.aQute.bndlib</artifactId>
+            <version>6.4.1</version>
+            <scope>test</scope>
         </dependency>
         <dependency>
             <groupId>org.ops4j.pax.exam</groupId>
@@ -104,11 +104,38 @@
             <scope>test</scope>
         </dependency>
 
-
-        <!-- logging -->
+        <dependency>
+            <groupId>org.ow2.asm</groupId>
+            <artifactId>asm</artifactId>
+            <version>9.11.1</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.ow2.asm</groupId>
+            <artifactId>asm-commons</artifactId>
+            <version>9.11.1</version>
+            <scope>test</scope>
+        </dependency>        <dependency>
+            <groupId>org.ow2.asm</groupId>
+            <artifactId>asm-util</artifactId>
+            <version>9.11.1</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.aries.spifly</groupId>
+            <artifactId>org.apache.aries.spifly.dynamic.bundle</artifactId>
+            <version>1.3.8</version>
+            <scope>test</scope>
+        </dependency>
         <dependency>
             <groupId>org.slf4j</groupId>
-            <artifactId>slf4j-reload4j</artifactId>
+            <artifactId>slf4j-jdk14</artifactId>
+            <version>${slf4j.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.slf4j</groupId>
+            <artifactId>slf4j-api</artifactId>
             <version>${slf4j.version}</version>
             <scope>test</scope>
         </dependency>
@@ -149,7 +176,7 @@
             <plugin>
                 <groupId>org.codehaus.mojo</groupId>
                 <artifactId>jaxb2-maven-plugin</artifactId>
-                <version>3.2.0</version>
+                <version>4.3.1</version>
                 <executions>
                     <execution>
                         <id>xjc</id>
@@ -164,7 +191,6 @@
                     </sources>
                     <packageName>org.glassfish.jersey.examples.extendedwadl</packageName>
                     <extension>true</extension>
-                    <strict>false</strict>
                     <verbose>true</verbose>
                 </configuration>
                 <dependencies>
@@ -188,7 +214,6 @@
                         <artifactId>jaxb-impl</artifactId>
                         <version>${jaxb.ri.version}</version>
                     </dependency>
-
                 </dependencies>
             </plugin>
             <!-- Extended Wadl Config: javadoc plugin generates resourcedoc.xml during the compilation using doclet.
@@ -211,6 +236,7 @@
                     <subpackages>org.glassfish.jersey.examples.extendedwadl</subpackages>
                     <doclet>org.glassfish.jersey.wadl.doclet.ResourceDoclet</doclet>
                     <docletPath>${path.separator}${project.build.outputDirectory}</docletPath>
+                    <useStandardDocletOptions>false</useStandardDocletOptions>
                     <docletArtifacts>
                         <!-- jersey doclet generator -->
                         <docletArtifact>
@@ -243,10 +269,6 @@
                             <version>${jakarta.jaxb.api.version}</version>
                         </docletArtifact>
                     </docletArtifacts>
-                    <!-- the following option is required as a work around for
-                         version 2.5 of the javadoc plugin which will be used
-                         by a maven version > 2.0.9 -->
-                    <useStandardDocletOptions>false</useStandardDocletOptions>
                     <additionalOptions>
                         <additionalOption>-output ${project.build.outputDirectory}/resourcedoc.xml</additionalOption>
                     </additionalOptions>
@@ -260,9 +282,6 @@
                     <forkCount>1</forkCount>
                     <reuseForks>false</reuseForks>
                     <enableAssertions>false</enableAssertions>
-                    <excludes>
-                        <exclude>org/glassfish/jersey/examples/extendedwadl/ExtendedWadlWebappOsgiTest.java</exclude>
-                    </excludes>
                 </configuration>
             </plugin>
             <plugin>
@@ -281,57 +300,6 @@
     </build>
 
     <profiles>
-        <profile>
-            <id>javadocAndTestsSkipJDK13</id>
-            <activation>
-                <jdk>[13,)</jdk>
-            </activation>
-            <build>
-            <plugins>
-                <plugin>
-                    <groupId>org.apache.maven.plugins</groupId>
-                    <artifactId>maven-javadoc-plugin</artifactId>
-                    <configuration>
-                        <skip>true</skip>
-                    </configuration>
-                </plugin>
-                <plugin>
-                    <groupId>org.apache.maven.plugins</groupId>
-                    <artifactId>maven-surefire-plugin</artifactId>
-                    <configuration>
-                        <skip>true</skip>
-                    </configuration>
-                </plugin>
-                <plugin>
-                    <artifactId>maven-antrun-plugin</artifactId>
-                    <executions>
-                        <execution>
-                            <phase>generate-resources</phase>
-                            <goals>
-                                <goal>run</goal>
-                            </goals>
-                            <configuration>
-                                <target>
-                                    <echo>****************************************************</echo>
-                                    <echo>****THIS EXAMPLE WORKS ONLY ON JDKs PRIOR to 13!****</echo>
-                                    <echo>********CURRENT JDK IS NOT SUPPORTED!***************</echo>
-                                    <echo>****************************************************</echo>
-                                </target>
-                            </configuration>
-                        </execution>
-                    </executions>
-                </plugin>
-                <plugin>
-                    <groupId>org.jvnet.jaxb2.maven2</groupId>
-                    <artifactId>maven-jaxb2-plugin</artifactId>
-                    <version>0.14.0</version>
-                    <configuration>
-                        <verbose>false</verbose>
-                    </configuration>
-                </plugin>
-            </plugins>
-            </build>
-        </profile>
         <profile>
             <id>pre-release</id>
             <build>

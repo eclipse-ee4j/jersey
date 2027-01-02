@@ -185,7 +185,7 @@
               as it is scoped as provided in the jersey-common module -->
         <dependency>
             <groupId>org.osgi</groupId>
-            <artifactId>org.osgi.core</artifactId>
+            <artifactId>osgi.core</artifactId>
         </dependency>
         <!-- CONNECTORS -->
         <dependency>

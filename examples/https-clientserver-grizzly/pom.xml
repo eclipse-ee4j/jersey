@@ -24,9 +24,12 @@
     <artifactId>https-clientserver-grizzly</artifactId>
     <name>jersey-examples-https-clientserver-grizzly</name>
     <packaging>jar</packaging>
-
     <description>Jersey HTTPS Client/Server example on Grizzly.</description>
 
+    <properties>
+        <!-- https://bugs.openjdk.java.net/browse/JDK-8211426 -->
+        <surefire.security.argline>-Djdk.tls.server.protocols=TLSv1.2</surefire.security.argline>
+    </properties>
     <dependencies>
         <dependency>
             <groupId>jakarta.annotation</groupId>
@@ -43,7 +46,6 @@
         <dependency>
             <groupId>org.glassfish.jersey.connectors</groupId>
             <artifactId>jersey-grizzly-connector</artifactId>
-            <version>${project.version}</version>
         </dependency>
         <dependency>
             <groupId>org.glassfish.jersey.inject</groupId>
@@ -91,10 +93,4 @@
             </build>
         </profile>
     </profiles>
-
-    <properties>
-        <!-- https://bugs.openjdk.java.net/browse/JDK-8211426 -->
-        <surefire.security.argline>-Djdk.tls.server.protocols=TLSv1.2</surefire.security.argline>
-    </properties>
-
 </project>
